@@ -94,7 +94,6 @@
       text-align: center;
     }
 
-    /* لوگو بدون کادر و پس‌زمینه */
     .logo-wrap {
       width: 132px;
       height: 132px;
@@ -128,7 +127,6 @@
       background: #fff;
     }
 
-    /* گالری طرح‌های سرمایه‌گذاری */
     .gallery {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -249,7 +247,6 @@
       padding-bottom: 42px;
     }
 
-    /* تمام بخش‌ها بدون کادر و پس‌زمینه سفید */
     .section {
       margin-top: 16px;
       padding: 21px 0;
@@ -276,6 +273,66 @@
       border-radius: 4px;
       background: var(--gold);
     }
+
+    /* --- استایل‌های جدید و متمایز برای بخش کشویی درباره ما --- */
+    .about-details {
+      width: 100%;
+      background: rgba(198, 161, 91, 0.12); /* پس‌زمینه طلایی ملایم */
+      border: 1px solid rgba(198, 161, 91, 0.4); /* حاشیه طلایی */
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(198, 161, 91, 0.15); /* سایه ملایم */
+      padding: 0 20px; /* فاصله داخلی */
+      transition: all 0.3s ease;
+      margin-top: 25px; /* فاصله از بخش قبلی */
+    }
+
+    .about-details[open] {
+      background: rgba(198, 161, 91, 0.18); /* کمی پررنگ‌تر شدن پس‌زمینه هنگام باز شدن */
+      box-shadow: 0 8px 25px rgba(198, 161, 91, 0.25);
+    }
+
+    .about-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* قرار دادن فلش در سمت چپ */
+      cursor: pointer;
+      list-style: none;
+      margin: 0;
+      padding: 20px 0; /* فاصله بالا و پایین دکمه */
+      font-size: 1.15rem; /* فونت کمی بزرگ‌تر */
+      font-weight: 800;
+      color: var(--purple) !important;
+      user-select: none;
+    }
+
+    /* حذف فلش پیش‌فرض مرورگر */
+    .about-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* استایل فلش بزرگ */
+    .about-summary::after {
+      content: "▼";
+      font-size: 1.3rem; /* فلش بزرگتر */
+      color: var(--gold);
+      transition: transform 0.4s ease; /* انیمیشن چرخش */
+    }
+
+    /* چرخش فلش وقتی باز است */
+    .about-details[open] .about-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .about-text {
+      color: var(--text-green);
+      font-size: .95rem;
+      line-height: 2.2;
+      margin: 0;
+      text-align: justify;
+      padding: 20px 0; /* فاصله متن از بالا و پایین */
+      border-top: 1px dashed rgba(198, 161, 91, 0.6); /* خط‌چین جداکننده طلایی */
+    }
+    /* -------------------------------------------------------- */
 
     .info-list {
       display: grid;
@@ -321,7 +378,6 @@
       word-break: break-word;
     }
 
-    /* نمایش شماره موبایل و ایمیل از چپ به راست */
     .phone-number,
     .email-address {
       direction: ltr;
@@ -465,7 +521,6 @@
       display: block;
     }
 
-    /* رنگ آیکون‌ها سفید برای هماهنگی با دکمه سبز */
     .telegram-icon,
     .bale-icon,
     .eitaa-icon,
@@ -477,14 +532,6 @@
 
     .address-label-hidden {
       display: none !important;
-    }
-
-    .about-text {
-      color: var(--text-green);
-      font-size: .95rem;
-      line-height: 2.2;
-      margin: 0;
-      text-align: justify;
     }
 
     .about-text strong {
@@ -664,24 +711,25 @@
       </div>
     </section>
 
-    <!-- بخش درباره ما -->
+    <!-- بخش درباره ما (کشویی با طراحی جدید) -->
     <section class="section">
-      <h2 class="section-title">درباره ما</h2>
+      <details class="about-details">
+        <summary class="about-summary">درباره ما</summary>
+        <div class="about-text">
+          <strong>✨ کارگزاری مویرگ؛ همراه مطمئن آینده مالی شما ✨</strong>
+          <br><br>
 
-      <div class="about-text">
-        <strong>✨ کارگزاری مویرگ؛ همراه مطمئن آینده مالی شما ✨</strong>
-        <br><br>
+          سازمان لوتوس به عنوان یکی از سازمان‌های برجسته و در حال رشد صنعت بیمه کشور، مفتخر است که در بستر کارگزاری معظم و برخط مویرگ، با شعبات فعال در شهرهای مختلف کشور، در کنار شما عزیزان حضور دارد 🌹
+          <br><br>
 
-        سازمان لوتوس به عنوان یکی از سازمان‌های برجسته و در حال رشد صنعت بیمه کشور، مفتخر است که در بستر کارگزاری معظم و برخط مویرگ، با شعبات فعال در شهرهای مختلف کشور، در کنار شما عزیزان حضور دارد 🌹
-        <br><br>
+          ما باور داریم اعتماد شما، بزرگ‌ترین سرمایه ماست؛
+          به همین دلیل تمام تلاش خود را به کار گرفته‌ایم تا با ارائه خدمات حرفه‌ای، محصولات به‌روز و راهکارهای کاربردی مالی و بیمه‌ای، تجربه‌ای مطمئن، متفاوت و ارزشمند برای شما عزیزان رقم بزنیم ✨
+          <br><br>
 
-        ما باور داریم اعتماد شما، بزرگ‌ترین سرمایه ماست؛
-        به همین دلیل تمام تلاش خود را به کار گرفته‌ایم تا با ارائه خدمات حرفه‌ای، محصولات به‌روز و راهکارهای کاربردی مالی و بیمه‌ای، تجربه‌ای مطمئن، متفاوت و ارزشمند برای شما عزیزان رقم بزنیم ✨
-        <br><br>
-
-        هدف ما فقط ارائه یک بیمه‌نامه نیست…
-        بلکه ساختن آرامش، امنیت مالی و همراهی بلندمدت با شما و خانواده‌های ارزشمندتان است 🤝
-      </div>
+          هدف ما فقط ارائه یک بیمه‌نامه نیست…
+          بلکه ساختن آرامش، امنیت مالی و همراهی بلندمدت با شما و خانواده‌های ارزشمندتان است 🤝
+        </div>
+      </details>
     </section>
 
   </main>
