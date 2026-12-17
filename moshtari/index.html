@@ -220,10 +220,7 @@
       transform: none;
     }
 
-    .btn-text {
-      flex-grow: 1;
-      color: var(--text-green);
-    }
+    .btn-text { flex-grow: 1; color: var(--text-green); }
 
     .btn-text small {
       display: block;
@@ -262,7 +259,6 @@
       box-shadow: 0 6px 14px rgba(201,154,61,.38);
     }
 
-    /* ---------- کشویی و فرم ---------- */
     .accordion {
       grid-column: 1 / -1;
       background: rgba(198,161,91,.14);
@@ -325,21 +321,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .address-line {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin: 0;
-    }
-
+    .address-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
     .address-pin { flex-shrink: 0; font-size: 1.15rem; line-height: 1.6; }
     .address-text { flex: 1; }
 
-    .map-buttons {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .map-buttons { display: flex; gap: 8px; margin-top: 14px; }
 
     .map-buttons a {
       flex: 1;
@@ -360,12 +346,7 @@
       box-shadow: 0 6px 14px rgba(201,154,61,.38);
     }
 
-    /* فرم درخواست مشاوره */
-    .consult-form {
-      display: grid;
-      gap: 12px;
-    }
-
+    .consult-form { display: grid; gap: 12px; }
     .form-field { display: grid; gap: 6px; }
 
     .form-field label {
@@ -387,16 +368,8 @@
       transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
     }
 
-    .form-field input::placeholder {
-      color: #9a9aa6;
-      font-size: .88rem;
-    }
-
-    .form-field input:focus {
-      border-color: var(--gold);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
-    }
+    .form-field input::placeholder { color: #9a9aa6; font-size: .88rem; }
+    .form-field input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
 
     .form-submit {
       width: 100%;
@@ -415,16 +388,8 @@
       box-shadow: 0 4px 12px rgba(201,154,61,.28);
     }
 
-    .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(201,154,61,.40);
-    }
-
-    .form-submit:disabled {
-      opacity: .65;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+    .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
 
     .form-message {
       margin: 4px 0 0;
@@ -456,18 +421,105 @@
       font-size: .78rem;
       padding: 4px 0 30px;
     }
+
+    /* ---------- پنجره رمز همکاران ---------- */
+    .pwd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20,20,25,.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .pwd-overlay[hidden] { display: none; }
+
+    .pwd-box {
+      width: min(100%, 360px);
+      background: linear-gradient(160deg, #f7f7f9, #ececf0);
+      border: 1.5px solid rgba(198,161,91,.65);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.30);
+      text-align: center;
+      animation: pwdPop .22s ease;
+    }
+
+    @keyframes pwdPop {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pwd-box h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--text-green); }
+
+    .pwd-box .pwd-desc {
+      margin: 0 0 14px;
+      font-size: .84rem;
+      line-height: 1.9;
+      color: var(--text-purple);
+    }
+
+    .pwd-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: #fff;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--text-green);
+      text-align: center;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .pwd-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
+
+    .pwd-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+    .pwd-actions button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .pwd-actions button[type="submit"] {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      box-shadow: 0 4px 12px rgba(201,154,61,.30);
+    }
+
+    .pwd-actions button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+
+    #teamPwdCancel {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      color: var(--text-green);
+    }
+
+    #teamPwdCancel:hover { background: rgba(198,161,91,.25); }
+
+    .pwd-error { margin: 10px 0 0; font-size: .8rem; font-weight: 700; color: #b71c1c; }
   </style>
 </head>
 <body>
 
-  <!-- نوار منوی بالا -->
   <nav class="top-nav" aria-label="منوی اصلی">
     <div class="container">
       <ul class="nav-list">
         <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
         <li><a class="nav-link active" href="index.html">باشگاه مشتریان</a></li>
         <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
-        <li><a class="nav-link" href="../index.html?team=1">همکاران</a></li>
+        <li><a class="nav-link" href="#" id="teamLink">همکاران</a></li>
       </ul>
     </div>
   </nav>
@@ -489,7 +541,6 @@
   <main class="container">
     <div class="grid">
 
-      <!-- فرصت سرمایه‌گذاری -->
       <div class="btn full about-style inv-card">
         <div class="btn-text">
           فرصت سرمایه‌گذاری
@@ -500,7 +551,6 @@
         </div>
       </div>
 
-      <!-- محصولات بیمه‌ای -->
       <a href="../insurance/" class="btn gold">
         <div class="btn-text">
           محصولات و خدمات بیمه‌ای
@@ -508,7 +558,6 @@
         </div>
       </a>
 
-      <!-- درخواست مشاوره — کشویی با فرم -->
       <details class="accordion">
         <summary>درخواست مشاوره</summary>
         <div class="accordion-content">
@@ -534,7 +583,6 @@
         </div>
       </details>
 
-      <!-- جلسه مشاوره -->
       <a href="https://meet.google.com/ghy-noom-fzy" class="btn gold" target="_blank" rel="noopener noreferrer">
         <div class="btn-text">
           جلسه مشاوره
@@ -542,7 +590,6 @@
         </div>
       </a>
 
-      <!-- آدرس دفتر -->
       <details class="accordion">
         <summary>آدرس دفتر</summary>
         <div class="accordion-content">
@@ -567,17 +614,30 @@
 
   <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
 
+  <div class="pwd-overlay" id="teamModal" hidden>
+    <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+      <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
+      <p class="pwd-desc">برای دسترسی به این بخش، رمز عبور را وارد کنید.</p>
+      <form id="teamPwdForm" novalidate>
+        <input type="password" id="teamPwdInput" placeholder="رمز عبور" autocomplete="off" required>
+        <div class="pwd-actions">
+          <button type="submit">ورود</button>
+          <button type="button" id="teamPwdCancel">انصراف</button>
+        </div>
+        <p class="pwd-error" id="teamPwdError" hidden>رمز عبور نادرست است.</p>
+      </form>
+    </div>
+  </div>
+
   <script>
     (function () {
       var form = document.getElementById('consultationForm');
       var msg = document.getElementById('consultFormMessage');
       var btn = document.getElementById('consultSubmitBtn');
-
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-
         var name = document.getElementById('consultFullName').value.trim();
         var phone = document.getElementById('consultPhone').value.trim();
 
@@ -602,11 +662,7 @@
 
         fetch(SCRIPT_URL, {
           method: 'POST',
-          body: JSON.stringify({
-            fullName: name,
-            phone: phone,
-            type: 'consultation'
-          }),
+          body: JSON.stringify({ fullName: name, phone: phone, type: 'consultation' }),
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }
         })
         .then(function () {
@@ -626,6 +682,45 @@
         msg.textContent = text;
         msg.className = 'form-message ' + type;
       }
+    })();
+
+    /* ---------- پنجره رمز همکاران ---------- */
+    (function () {
+      var TEAM_PASSWORD = 'imo';
+      var TEAM_URL = '../team/index.html';
+      var teamLink = document.getElementById('teamLink');
+      var overlay = document.getElementById('teamModal');
+      var form = document.getElementById('teamPwdForm');
+      var input = document.getElementById('teamPwdInput');
+      var cancel = document.getElementById('teamPwdCancel');
+      var error = document.getElementById('teamPwdError');
+      if (!teamLink || !overlay || !form) return;
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        error.hidden = true;
+        input.value = '';
+        overlay.hidden = false;
+        setTimeout(function () { input.focus(); }, 60);
+      }
+      function closeModal() {
+        overlay.hidden = true;
+        input.value = '';
+        error.hidden = true;
+      }
+      teamLink.addEventListener('click', openModal);
+      cancel.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
+          window.location.href = TEAM_URL;
+        } else {
+          error.hidden = false;
+          input.select();
+        }
+      });
     })();
   </script>
 </body>
