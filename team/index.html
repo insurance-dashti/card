@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="پنل همکاران | مشاوران بیمه مویرگ">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>مشاوران بیمه مویرگ | پنل همکاران</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    /* ---------- نوار منوی بالا ---------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(198,161,91,.12);
+      border-bottom: 1px solid rgba(198,161,91,.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-list li { flex: 1; display: flex; }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 4px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text-green);
+      border-radius: 12px;
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-link:hover { background: rgba(198,161,91,.22); }
+
+    .nav-link.active {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(198,161,91,.22);
+      box-shadow: inset 0 -3px 0 var(--gold);
+    }
+
+    @media (max-width: 430px) {
+      .nav-link { font-size: .76rem; padding: 10px 2px; }
+    }
+
+    /* ---------- هدر ---------- */
+    header { padding: 22px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    .alpha-logo-wrap {
+      width: 130px;
+      height: 130px;
+      margin: 6px auto 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
+
+    /* ---------- بدنه ---------- */
+    main { padding: 8px 0 42px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 620px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ---------- پایه دکمه ---------- */
+    .btn {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: .94rem;
+      transition: .2s ease;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-green);
+    }
+
+    .btn.full { grid-column: 1 / -1; }
+
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      box-shadow: 0 4px 12px rgba(201,154,61,.25);
+      color: var(--text-green);
+    }
+
+    .btn.gold:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 10px 24px rgba(201,154,61,.35);
+    }
+
+    .btn.about-style {
+      color: var(--text-green);
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      box-shadow: none;
+    }
+
+    .btn.about-style:hover {
+      background: rgba(198,161,91,.22);
+      border-color: rgba(198,161,91,.75);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-text { flex-grow: 1; color: var(--text-green); }
+
+    .btn-text small {
+      display: block;
+      font-weight: 500;
+      font-size: .78rem;
+      color: var(--text-purple);
+      margin-top: 3px;
+    }
+
+    .btn.gold .btn-text small { color: var(--text-purple); }
+
+    /* ---------- فرصت سرمایه‌گذاری ---------- */
+    .inv-card .btn-text { width: 100%; }
+
+    .sub-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sub-btns a {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--text-purple);
+      transition: .2s ease;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+    }
+
+    .sub-btns a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    /* ---------- کشویی ---------- */
+    .accordion {
+      grid-column: 1 / -1;
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      box-sizing: border-box;
+      font-weight: 700;
+      font-size: .94rem;
+      color: var(--text-green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover { background: rgba(198,161,91,.10); }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::marker { display: none; content: ""; }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      color: var(--text-purple);
+      font-weight: 500;
+      font-size: .9rem;
+      line-height: 2;
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- آدرس ---------- */
+    .address-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .address-pin { flex-shrink: 0; font-size: 1.15rem; line-height: 1.6; }
+    .address-text { flex: 1; }
+
+    .map-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .map-buttons a {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text-purple);
+      transition: .2s ease;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+    }
+
+    .map-buttons a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    /* ---------- دکمه‌های جلسات ---------- */
+    .session-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .session-buttons a {
+      text-align: center;
+      padding: 11px 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--text-purple);
+      transition: .2s ease;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+    }
+
+    .session-buttons a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوار منوی بالا -->
+  <nav class="top-nav" aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link active" href="index.html">همکاران</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+      <div class="alpha-logo-wrap">
+        <img class="alpha-logo" src="../alphalotus.png" alt="لوگوی آلفا لوتوس">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+
+      <!-- جلسات — کشویی با ۵ دکمه -->
+      <details class="accordion">
+        <summary>جلسات</summary>
+        <div class="accordion-content">
+          <div class="session-buttons">
+            <a href="https://meet.google.com/onj-grog-xsb" target="_blank" rel="noopener noreferrer">جلسه تیم</a>
+            <a href="https://meet.google.com/azg-moqp-emn" target="_blank" rel="noopener noreferrer">جلسه آموزش</a>
+            <a href="https://meet.google.com/rrd-brpv-rtd" target="_blank" rel="noopener noreferrer">جلسه راهبران</a>
+            <a href="https://meet.google.com/mru-siwy-nzj" target="_blank" rel="noopener noreferrer">جلسه مصاحبه</a>
+            <a href="https://meet.google.com/ghy-noom-fzy" target="_blank" rel="noopener noreferrer">جلسه مشاوره</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- آموزش‌ها و فایل‌ها -->
+      <a href="../file/index.html" class="btn gold" target="_blank" rel="noopener noreferrer">
+        <div class="btn-text">
+          آموزش‌ها و فایل‌ها
+        </div>
+      </a>
+
+      <!-- فرصت سرمایه‌گذاری -->
+      <div class="btn full about-style inv-card">
+        <div class="btn-text">
+          فرصت سرمایه‌گذاری
+          <div class="sub-btns">
+            <a href="https://melico.ir/products/counter-insurance" target="_blank" rel="noopener noreferrer">کانتر</a>
+            <a href="https://mooyrag.ir/products/life-insurance-based-on-gold" target="_blank" rel="noopener noreferrer">طلا و نقره</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- محصولات بیمه‌ای -->
+      <a href="../insurance/index.html" class="btn gold">
+        <div class="btn-text">
+          محصولات و خدمات بیمه‌ای
+          <small>مشاهده انواع بیمه‌ها و تمام شرکت‌ها</small>
+        </div>
+      </a>
+
+      <!-- آدرس دفتر — کشویی -->
+      <details class="accordion">
+        <summary>آدرس دفتر</summary>
+        <div class="accordion-content">
+          <p class="address-line">
+            <span class="address-pin" aria-hidden="true">📍</span>
+            <span class="address-text">
+              یزد، صفائیه، بلوار جهاد، نرسیده به چهارراه ریاضی<br>
+              مابین سالن زیبایی نلی و کافه اردیبهشت
+            </span>
+          </p>
+
+          <div class="map-buttons">
+            <a href="https://nshn.ir/QbXNRk2GAB7X" target="_blank" rel="noopener noreferrer">نشان</a>
+            <a href="https://balad.ir/location?latitude=31.828737&amp;longitude=54.380620&amp;zoom=16.500000" target="_blank" rel="noopener noreferrer">بلد</a>
+            <a href="https://maps.me/link/ge0/8zLZkZW-Jt/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C_%D8%A8%DB%8C%D9%85%D9%87" target="_blank" rel="noopener noreferrer">maps</a>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+</body>
+</html>
