@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="فایل‌ها، آموزش‌ها و آزمون‌های اختصاصی همکاران | مشاوران بیمه مویرگ">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>مشاوران بیمه مویرگ | فایل‌ها، آموزش‌ها و آزمون‌ها</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    header { padding: 28px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    .alpha-logo-wrap {
+      width: 130px;
+      height: 130px;
+      margin: 6px auto 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 1.35rem;
+      color: var(--green);
+      margin: 14px 0 8px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .page-guide {
+      text-align: center;
+      font-size: .86rem;
+      color: var(--purple);
+      margin: 0 0 22px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    main { padding: 8px 0 42px; }
+
+    .accordion {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      font-weight: 800;
+      font-size: .98rem;
+      color: var(--green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover { background: rgba(198,161,91,.10); }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::marker { display: none; content: ""; }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] > summary::after { transform: rotate(180deg); }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-accordion > summary {
+      font-size: 1.05rem;
+      min-height: 66px;
+    }
+
+    .sub-accordion {
+      background: rgba(198,161,91,.10);
+      border-color: rgba(198,161,91,.40);
+      margin-bottom: 10px;
+    }
+
+    .sub-accordion summary {
+      min-height: 54px;
+      font-size: .94rem;
+      padding: 13px 16px;
+    }
+
+    .sub-accordion .accordion-content {
+      padding: 12px 16px 16px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-size: .84rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+      border: 2px solid transparent;
+      user-select: none;
+      font-family: inherit;
+      text-align: right;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    .badge.unlocked {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #fff;
+      border-color: #0d3d10;
+    }
+
+    .badge.unlocked::before {
+      content: "✓ ";
+      font-weight: 900;
+    }
+
+    .category-lock {
+      display: block;
+    }
+
+    .category-lock.hidden {
+      display: none;
+    }
+
+    .lock-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lock-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.78);
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--green);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .lock-input::placeholder { color: #9a9aa6; font-size: .86rem; }
+    .lock-input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
+
+    .lock-btn {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 4px 12px rgba(201,154,61,.28);
+      white-space: nowrap;
+    }
+
+    .lock-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+
+    .lock-msg {
+      margin: 8px 0 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .lock-msg.error {
+      display: block;
+      background: rgba(198,40,40,.08);
+      border: 1px solid rgba(198,40,40,.30);
+      color: #b71c1c;
+    }
+
+    .category-items {
+      display: none;
+    }
+
+    .category-items.show {
+      display: block;
+      animation: slideDown .25s ease;
+    }
+
+    .training-item {
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .training-item:last-child { margin-bottom: 0; }
+
+    .drive-unlocked {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.58);
+      border: 1px dashed rgba(198,161,91,.55);
+    }
+
+    .drive-unlocked.show { display: block; animation: slideDown .25s ease; }
+
+    .drive-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drive-link {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .83rem;
+      font-weight: 800;
+      transition: .2s ease;
+    }
+
+    .drive-link.view {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+    }
+
+    .drive-link.download {
+      background: linear-gradient(135deg, var(--green-light), var(--green));
+      color: #fff;
+      box-shadow: 0 3px 8px rgba(23,107,67,.22);
+    }
+
+    .drive-link:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .empty-note {
+      margin: 0;
+      font-size: .85rem;
+      color: var(--text-purple);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+
+      <div class="alpha-logo-wrap">
+        <img class="alpha-logo" src="../alphalotus.png" alt="لوگوی آلفا لوتوس">
+      </div>
+
+      <p class="page-subtitle">فایل‌ها، آموزش‌ها و آزمون‌ها</p>
+      <p class="page-guide">
+        برای مشاهده آموزش‌ها و آزمون‌ها، ابتدا رمز را وارد کنید.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- بخش اصلی ۱: فایل‌ها (بدون رمز) -->
+    <details class="accordion top-accordion">
+      <summary>فایل‌ها</summary>
+      <div class="accordion-content">
+        <div id="filesRoot" class="badge-list"></div>
+      </div>
+    </details>
+
+    <!-- بخش اصلی ۲: آموزش‌ها -->
+    <details class="accordion top-accordion">
+      <summary>آموزش‌ها</summary>
+      <div class="accordion-content">
+        <div id="trainingsRoot"></div>
+      </div>
+    </details>
+
+    <!-- بخش اصلی ۳: آزمون‌ها -->
+    <details class="accordion top-accordion">
+      <summary>آزمون‌ها</summary>
+      <div class="accordion-content">
+        <div id="quizzesRoot"></div>
+      </div>
+    </details>
+
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <script>
+    (function () {
+      var TRAINING_CATEGORIES = [
+        {
+          title: 'آموزش پایه',
+          pass: 'ap000',
+          items: [
+            { title: 'جزوه آموزشی اول', link: 'https://drive.google.com/file/d/1XBvBsd122pYfdNHALmVeaMnsaS_jWOis/view?usp=drivesdk' },
+            { title: 'جزوه آموزشی دوم', link: 'https://drive.google.com/file/d/1PyI8lB13YHlpkIPij6BGAYWGJnjiIAIx/view?usp=drivesdk' },
+            { title: 'خط لوله', link: 'https://drive.google.com/file/d/1zbGhadmolOtER2YXMWNpiyH2QdmRckx1/view?usp=drivesdk' },
+            { title: 'دکتر مهدی فخارزاده', link: 'https://drive.google.com/file/d/1rYLAiRU8WoO-P3K1IMrivnMbKsAWSinD/view?usp=drivesdk' }
+          ]
+        },
+        {
+          title: 'آموزش مشاور فروش',
+          pass: 'amf01',
+          items: [
+            { title: 'جزوه آموزشی سوم', link: 'https://drive.google.com/file/d/1kHBmnHbluAfQ7taef-R-rBOoy_dviy-y/view?usp=drivesdk' }
+          ]
+        },
+        {
+          title: 'آموزش مدیر جذب',
+          pass: 'amj02',
+          items: [
+            { title: '14 نکته مشاوران جذب', link: 'https://drive.google.com/file/d/1nD7zFffEVrCPox0MZNt1IzzpmWyAWp0Z/view?usp=drivesdk' }
+          ]
+        },
+        {
+          title: 'آموزش مدیر فروش سوم',
+          pass: 'amfs3',
+          items: []
+        },
+        {
+          title: 'آموزش مدیر فروش دوم',
+          pass: 'amfd2',
+          items: []
+        },
+        {
+          title: 'آموزش مدیر فروش اول',
+          pass: 'amfa1',
+          items: []
+        }
+      ];
+
+      var QUIZ_CATEGORIES = [
+        { title: 'آزمون پایه', pass: 'pa000', items: [] },
+        { title: 'آزمون مشاور فروش', pass: 'fma01', items: [] },
+        { title: 'آزمون مدیر جذب', pass: 'jma02', items: [] },
+        { title: 'آزمون مدیر فروش سوم', pass: 'sfma3', items: [] },
+        { title: 'آزمون مدیر فروش دوم', pass: 'dfma2', items: [] },
+        { title: 'آزمون مدیر فروش اول', pass: 'afma1', items: [] }
+      ];
+
+      var FILES = [
+        { title: 'فرم مصاحبه', link: 'https://drive.google.com/file/d/1v8vnUe07oCBR_6-jM852CJLqnzRRLwvk/view?usp=drivesdk' },
+        { title: 'فرم اخذ کد نماینده', link: 'https://drive.google.com/file/d/1ET2g90LTij1h8KwosNyiL9Eez2R2--Z3/view?usp=drivesdk' },
+        { title: 'فرم معرفی مشاور', link: 'https://drive.google.com/file/d/1Bmq1VF1-ztGylqBMCQMoVeZY6uCeTLWP/view?usp=drivesdk' }
+      ];
+
+      function getDriveId(url) {
+        var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m) return m[1];
+        return null;
+      }
+
+      function normalizeDigits(str) {
+        return str
+          .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+          .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+      }
+
+      function renderCategories(containerId, categories, prefix) {
+        var root = document.getElementById(containerId);
+        var html = '';
+
+        categories.forEach(function (cat, ci) {
+          var catId = prefix + 'cat' + ci;
+
+          html += '<details class="accordion sub-accordion" data-cat="' + catId + '">';
+          html += '<summary>' + cat.title + '</summary>';
+          html += '<div class="accordion-content">';
+
+          html += '<div class="category-lock" id="lock_' + catId + '">';
+          html += '<div class="lock-row">';
+          html += '<input type="password" class="lock-input" placeholder="رمز این دسته‌بندی را وارد کنید">';
+          html += '<button type="button" class="lock-btn" data-cat="' + catId + '">باز کردن دسته</button>';
+          html += '</div>';
+          html += '<p class="lock-msg"></p>';
+          html += '</div>';
+
+          html += '<div class="category-items" id="items_' + catId + '">';
+
+          if (cat.items && cat.items.length > 0) {
+            cat.items.forEach(function (item, ii) {
+              var itemId = catId + 'i' + ii;
+              html += '<div class="training-item">';
+              html += '<button type="button" class="badge training-btn" data-target="' + itemId + '">' + item.title + '</button>';
+              html += '<div class="drive-unlocked" id="' + itemId + '">';
+              html += '<div class="drive-actions">';
+              html += '<a href="' + item.link + '" class="drive-link view" target="_blank" rel="noopener noreferrer">مشاهده آنلاین</a>';
+              html += '<a href="' + item.link + '" class="drive-link download" target="_blank" rel="noopener noreferrer">دانلود فایل</a>';
+              html += '</div>';
+              html += '</div>';
+              html += '</div>';
+            });
+          } else {
+            html += '<p class="empty-note">به‌زودی در این بخش محتوا اضافه می‌شود.</p>';
+          }
+
+          html += '</div>';
+          html += '</div></details>';
+        });
+
+        root.innerHTML = html;
+      }
+
+      renderCategories('trainingsRoot', TRAINING_CATEGORIES, 't_');
+      renderCategories('quizzesRoot', QUIZ_CATEGORIES, 'q_');
+
+      var filesRoot = document.getElementById('filesRoot');
+      var filesHtml = '';
+      FILES.forEach(function (file) {
+        filesHtml += '<a class="badge" href="' + file.link + '" target="_blank" rel="noopener noreferrer">' + file.title + '</a>';
+      });
+      filesRoot.innerHTML = filesHtml;
+
+      document.querySelectorAll('.sub-accordion > summary').forEach(function (s) {
+        s.addEventListener('click', function (e) { e.stopPropagation(); });
+      });
+
+      var categoryPassMap = {};
+      TRAINING_CATEGORIES.forEach(function (cat, ci) {
+        categoryPassMap['t_cat' + ci] = cat;
+      });
+      QUIZ_CATEGORIES.forEach(function (cat, ci) {
+        categoryPassMap['q_cat' + ci] = cat;
+      });
+
+      document.querySelectorAll('.lock-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var catId = btn.getAttribute('data-cat');
+          var cat = categoryPassMap[catId];
+          if (!cat) return;
+
+          var lockBox = document.getElementById('lock_' + catId);
+          var input = lockBox.querySelector('.lock-input');
+          var msg = lockBox.querySelector('.lock-msg');
+          var itemsBox = document.getElementById('items_' + catId);
+
+          var val = normalizeDigits(input.value).trim();
+          if (!val) {
+            msg.className = 'lock-msg error';
+            msg.textContent = 'لطفاً رمز دسته‌بندی را وارد کنید.';
+            return;
+          }
+
+          if (val === String(cat.pass)) {
+            lockBox.classList.add('hidden');
+            itemsBox.classList.add('show');
+          } else {
+            msg.className = 'lock-msg error';
+            msg.textContent = 'رمز اشتباه است. لطفاً دوباره تلاش کنید.';
+          }
+        });
+      });
+
+      document.querySelectorAll('.lock-input').forEach(function (input) {
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            var row = input.closest('.lock-row');
+            if (row) row.querySelector('.lock-btn').click();
+          }
+        });
+      });
+
+      document.querySelectorAll('.training-btn').forEach(function (btn) {
+        var targetId = btn.getAttribute('data-target');
+        var box = document.getElementById(targetId);
+        if (!box) return;
+
+        var viewLink = box.querySelector('.drive-link.view');
+        var downloadLink = box.querySelector('.drive-link.download');
+        if (viewLink) {
+          var driveId = getDriveId(viewLink.href);
+          if (driveId) {
+            downloadLink.href = 'https://drive.google.com/uc?export=download&id=' + driveId;
+          }
+        }
+
+        btn.addEventListener('click', function () {
+          var isOpen = box.classList.contains('show');
+          document.querySelectorAll('.drive-unlocked.show').forEach(function (b) {
+            if (b !== box) b.classList.remove('show');
+          });
+          if (isOpen) {
+            box.classList.remove('show');
+          } else {
+            box.classList.add('show');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
