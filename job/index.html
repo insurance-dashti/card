@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="پنل اختصاصی جویندگان کار | مشاوران بیمه مویرگ">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>مشاوران بیمه مویرگ | جویاکار</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    /* ---------- نوار منوی بالا ---------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(198,161,91,.12);
+      border-bottom: 1px solid rgba(198,161,91,.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-list li { flex: 1; display: flex; }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 4px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text-green);
+      border-radius: 12px;
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-link:hover { background: rgba(198,161,91,.22); }
+
+    .nav-link.active {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(198,161,91,.22);
+      box-shadow: inset 0 -3px 0 var(--gold);
+    }
+
+    @media (max-width: 430px) {
+      .nav-link { font-size: .76rem; padding: 10px 2px; }
+    }
+
+    header { padding: 22px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    .alpha-logo-wrap {
+      width: 130px;
+      height: 130px;
+      margin: 6px auto 0;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
+
+    main { padding: 8px 0 42px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 620px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .btn {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: .94rem;
+      transition: .2s ease;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-green);
+    }
+
+    .btn.full { grid-column: 1 / -1; }
+
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      box-shadow: 0 4px 12px rgba(201,154,61,.25);
+      color: var(--text-green);
+    }
+
+    .btn.gold:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 10px 24px rgba(201,154,61,.35);
+    }
+
+    .btn-text { flex-grow: 1; color: var(--text-green); }
+
+    .btn-text small {
+      display: block;
+      font-weight: 500;
+      font-size: .78rem;
+      color: var(--text-purple);
+      margin-top: 3px;
+    }
+
+    .btn.gold .btn-text small { color: var(--text-purple); }
+
+    .accordion {
+      grid-column: 1 / -1;
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      box-sizing: border-box;
+      font-weight: 700;
+      font-size: .94rem;
+      color: var(--text-green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover { background: rgba(198,161,91,.10); }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::marker { display: none; content: ""; }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      color: var(--text-purple);
+      font-weight: 500;
+      font-size: .9rem;
+      line-height: 2;
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .address-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .address-pin { flex-shrink: 0; font-size: 1.15rem; line-height: 1.6; }
+    .address-text { flex: 1; }
+
+    .map-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .map-buttons a {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text-purple);
+      transition: .2s ease;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+    }
+
+    .map-buttons a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    .interview-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-field { display: grid; gap: 6px; }
+
+    .form-field label {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--text-green);
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.72);
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--text-green);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .form-field input::placeholder {
+      color: #9a9aa6;
+      font-size: .88rem;
+    }
+
+    .form-field input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
+    }
+
+    .form-submit {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 4px;
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 4px 12px rgba(201,154,61,.28);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(201,154,61,.40);
+    }
+
+    .form-submit:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .form-message.success {
+      display: block;
+      background: rgba(23,107,67,.10);
+      border: 1px solid rgba(23,107,67,.35);
+      color: var(--text-green);
+    }
+
+    .form-message.error {
+      display: block;
+      background: rgba(198,40,40,.08);
+      border: 1px solid rgba(198,40,40,.30);
+      color: #b71c1c;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوار منوی بالا -->
+  <nav class="top-nav" aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link active" href="index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="../index.html?team=1">همکاران</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+      <div class="alpha-logo-wrap">
+        <img class="alpha-logo" src="../alphalotus.png" alt="لوگوی آلفا لوتوس">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+
+      <!-- فرصت شغلی — لینک به پوشه infojob -->
+      <a href="../infojob/index.html" class="btn gold">
+        <div class="btn-text">
+          فرصت شغلی
+          <small>توضیحات کامل شغل</small>
+        </div>
+      </a>
+
+      <!-- درخواست مصاحبه — کشویی با فرم -->
+      <details class="accordion">
+        <summary>درخواست مصاحبه</summary>
+        <div class="accordion-content">
+          <p style="margin:0 0 12px; font-size:.88rem;">
+            لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مصاحبه با شما تماس بگیرند.
+          </p>
+
+          <form class="interview-form" id="interviewForm" novalidate>
+            <div class="form-field">
+              <label for="fullName">نام و نام‌خانوادگی</label>
+              <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">شماره تماس</label>
+              <input type="tel" id="phone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
+            </div>
+
+            <button type="submit" class="form-submit" id="submitBtn">ثبت درخواست</button>
+          </form>
+
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+
+      <!-- جلسه مصاحبه -->
+      <a href="https://meet.google.com/mru-siwy-nzj" class="btn gold" target="_blank" rel="noopener noreferrer">
+        <div class="btn-text">
+          جلسه مصاحبه
+          <small>لینک مصاحبه آنلاین | Google Meet</small>
+        </div>
+      </a>
+
+      <!-- آدرس دفتر -->
+      <details class="accordion">
+        <summary>آدرس دفتر</summary>
+        <div class="accordion-content">
+          <p class="address-line">
+            <span class="address-pin" aria-hidden="true">📍</span>
+            <span class="address-text">
+              یزد، صفائیه، بلوار جهاد، نرسیده به چهارراه ریاضی<br>
+              مابین سالن زیبایی نلی و کافه اردیبهشت
+            </span>
+          </p>
+
+          <div class="map-buttons">
+            <a href="https://nshn.ir/QbXNRk2GAB7X" target="_blank" rel="noopener noreferrer">نشان</a>
+            <a href="https://balad.ir/location?latitude=31.828737&amp;longitude=54.380620&amp;zoom=16.500000" target="_blank" rel="noopener noreferrer">بلد</a>
+            <a href="https://maps.me/link/ge0/8zLZkZW-Jt/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C_%D8%A8%DB%8C%D9%85%D9%87" target="_blank" rel="noopener noreferrer">maps</a>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('interviewForm');
+      var msg = document.getElementById('formMessage');
+      var btn = document.getElementById('submitBtn');
+
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('fullName').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+
+        if (!name || name.length < 3) {
+          showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
+          return;
+        }
+
+        var normalized = phone.replace(/[۰-۹]/g, function (d) {
+          return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
+        }).replace(/[٠-٩]/g, function (d) {
+          return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
+        }).replace(/[^0-9]/g, '');
+
+        if (normalized.length < 10) {
+          showMessage('شماره تماس معتبر نیست. لطفاً شماره را کامل وارد کنید.', 'error');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'در حال ثبت...';
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            fullName: name,
+            phone: phone,
+            type: 'interview'
+          }),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = 'ثبت درخواست';
+          showMessage('درخواست شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم. ✅', 'success');
+          form.reset();
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'ثبت درخواست';
+          showMessage('خطا در ثبت. لطفاً دوباره تلاش کنید.', 'error');
+        });
+      });
+
+      function showMessage(text, type) {
+        msg.textContent = text;
+        msg.className = 'form-message ' + type;
+      }
+    })();
+  </script>
+</body>
+</html>
