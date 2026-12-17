@@ -69,7 +69,57 @@
       margin: auto;
     }
 
-    header { padding: 28px 0 14px; }
+    /* ---------- نوار منوی بالا ---------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(198,161,91,.12);
+      border-bottom: 1px solid rgba(198,161,91,.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-list li { flex: 1; display: flex; }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 4px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text-green);
+      border-radius: 12px;
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-link:hover { background: rgba(198,161,91,.22); }
+
+    .nav-link.active {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(198,161,91,.22);
+      box-shadow: inset 0 -3px 0 var(--gold);
+    }
+
+    @media (max-width: 430px) {
+      .nav-link { font-size: .76rem; padding: 10px 2px; }
+    }
+
+    header { padding: 22px 0 14px; }
 
     .brand-row {
       display: flex;
@@ -103,7 +153,6 @@
 
     .logo { width: 88%; height: 88%; object-fit: contain; }
 
-    /* زیرعنوان بزرگ‌تر شده */
     .page-subtitle {
       text-align: center;
       font-size: 1.35rem;
@@ -333,9 +382,130 @@
       font-size: .78rem;
       padding: 4px 0 30px;
     }
+
+    /* ---------- پنجره رمز عبور همکاران ---------- */
+    .pwd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20,20,25,.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .pwd-overlay[hidden] { display: none; }
+
+    .pwd-box {
+      width: min(100%, 360px);
+      background: linear-gradient(160deg, #f7f7f9, #ececf0);
+      border: 1.5px solid rgba(198,161,91,.65);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.30);
+      text-align: center;
+      animation: pwdPop .22s ease;
+    }
+
+    @keyframes pwdPop {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pwd-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-green);
+    }
+
+    .pwd-box .pwd-desc {
+      margin: 0 0 14px;
+      font-size: .84rem;
+      line-height: 1.9;
+      color: var(--text-purple);
+    }
+
+    .pwd-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: #fff;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--text-green);
+      text-align: center;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .pwd-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
+    }
+
+    .pwd-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pwd-actions button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .pwd-actions button[type="submit"] {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      box-shadow: 0 4px 12px rgba(201,154,61,.30);
+    }
+
+    .pwd-actions button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(201,154,61,.40);
+    }
+
+    #teamPwdCancel {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      color: var(--text-green);
+    }
+
+    #teamPwdCancel:hover { background: rgba(198,161,91,.25); }
+
+    .pwd-error {
+      margin: 10px 0 0;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #b71c1c;
+    }
   </style>
 </head>
 <body>
+
+  <!-- نوار منوی بالا (این صفحه جزو صفحات اصلی منو نیست؛ بدون گزینه فعال) -->
+  <nav class="top-nav" aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="#" id="teamLink">همکاران</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <header>
     <div class="container">
       <div class="brand-row">
@@ -353,7 +523,6 @@
 
   <main class="container">
 
-    <!-- بیمه شخص ثالث -->
     <details class="accordion">
       <summary>بیمه شخص ثالث</summary>
       <div class="accordion-content">
@@ -369,7 +538,6 @@
       </div>
     </details>
 
-    <!-- بیمه بدنه -->
     <details class="accordion">
       <summary>بیمه بدنه</summary>
       <div class="accordion-content">
@@ -385,7 +553,6 @@
       </div>
     </details>
 
-    <!-- بیمه آتش‌سوزی -->
     <details class="accordion">
       <summary>بیمه آتش‌سوزی</summary>
       <div class="accordion-content">
@@ -401,7 +568,6 @@
       </div>
     </details>
 
-    <!-- بیمه مسئولیت -->
     <details class="accordion">
       <summary>بیمه مسئولیت</summary>
       <div class="accordion-content">
@@ -417,7 +583,6 @@
       </div>
     </details>
 
-    <!-- بیمه حوادث -->
     <details class="accordion">
       <summary>بیمه حوادث</summary>
       <div class="accordion-content">
@@ -431,7 +596,6 @@
       </div>
     </details>
 
-    <!-- بیمه درمان تکمیلی -->
     <details class="accordion">
       <summary>بیمه درمان تکمیلی</summary>
       <div class="accordion-content">
@@ -442,7 +606,6 @@
       </div>
     </details>
 
-    <!-- بیمه زندگی -->
     <details class="accordion">
       <summary>بیمه زندگی</summary>
       <div class="accordion-content">
@@ -452,7 +615,6 @@
       </div>
     </details>
 
-    <!-- بیمه مسافرتی -->
     <details class="accordion">
       <summary>بیمه مسافرتی</summary>
       <div class="accordion-content">
@@ -468,7 +630,6 @@
       </div>
     </details>
 
-    <!-- فرم ثبت درخواست -->
     <div class="request-box" id="requestBox">
       <h3>ثبت درخواست صدور</h3>
       <p>بیمه‌های انتخابی شما در کادر زیر نمایش داده می‌شوند. پس از وارد کردن نام و شماره تماس، درخواست برای کارشناسان ما ارسال می‌شود.</p>
@@ -495,6 +656,22 @@
   </main>
 
   <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <!-- پنجره رمز عبور همکاران -->
+  <div class="pwd-overlay" id="teamModal" hidden>
+    <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+      <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
+      <p class="pwd-desc">برای دسترسی به این بخش، رمز عبور را وارد کنید.</p>
+      <form id="teamPwdForm" novalidate>
+        <input type="password" id="teamPwdInput" placeholder="رمز عبور" autocomplete="off" required>
+        <div class="pwd-actions">
+          <button type="submit">ورود</button>
+          <button type="button" id="teamPwdCancel">انصراف</button>
+        </div>
+        <p class="pwd-error" id="teamPwdError" hidden>رمز عبور نادرست است.</p>
+      </form>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -526,9 +703,7 @@
           return;
         }
         var html = '<strong>بیمه‌های انتخاب‌شده:</strong><br>';
-        selected.forEach(function (item) {
-          html += '• ' + item + '<br>';
-        });
+        selected.forEach(function (item) { html += '• ' + item + '<br>'; });
         selectedListEl.innerHTML = html;
       }
 
@@ -542,7 +717,6 @@
           showMessage('لطفاً حداقل یک بیمه را انتخاب کنید.', 'error');
           return;
         }
-
         if (!name || name.length < 3) {
           showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
           return;
@@ -594,6 +768,49 @@
         msg.textContent = text;
         msg.className = 'form-message ' + type;
       }
+    })();
+
+    /* ---------- پنجره رمز همکاران ---------- */
+    (function () {
+      var TEAM_PASSWORD = 'imo';
+      var TEAM_URL = '../team/index.html';
+
+      var teamLink = document.getElementById('teamLink');
+      var overlay = document.getElementById('teamModal');
+      var form = document.getElementById('teamPwdForm');
+      var input = document.getElementById('teamPwdInput');
+      var cancel = document.getElementById('teamPwdCancel');
+      var error = document.getElementById('teamPwdError');
+
+      if (!teamLink || !overlay || !form) return;
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        error.hidden = true;
+        input.value = '';
+        overlay.hidden = false;
+        setTimeout(function () { input.focus(); }, 60);
+      }
+      function closeModal() {
+        overlay.hidden = true;
+        input.value = '';
+        error.hidden = true;
+      }
+
+      teamLink.addEventListener('click', openModal);
+      cancel.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
+          window.location.href = TEAM_URL;
+        } else {
+          error.hidden = false;
+          input.select();
+        }
+      });
     })();
   </script>
 </body>
