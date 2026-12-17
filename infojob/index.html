@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="فرصت شغلی کارگزاری بیمه مویرگ | دعوت به همکاری">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>مشاوران بیمه مویرگ | فرصت شغلی</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    /* ---------- هدر ---------- */
+    header { padding: 28px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    /* ---------- بدنه ---------- */
+    main { padding: 8px 0 42px; }
+
+    /* کارت‌ها */
+    .card {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-green);
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: .92rem;
+      line-height: 2;
+      color: var(--text-purple);
+    }
+
+    .card p:last-child { margin-bottom: 0; }
+
+    .card strong {
+      color: var(--text-green);
+      font-weight: 800;
+    }
+
+    /* هیرو */
+    .hero {
+      text-align: center;
+      padding: 14px 4px 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-weight: 800;
+      color: var(--text-green);
+      line-height: 1.4;
+    }
+
+    .hero .sub {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-weight: 800;
+      font-size: .85rem;
+      box-shadow: 0 3px 8px rgba(201,154,61,.30);
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      font-size: .93rem;
+      line-height: 2;
+      color: var(--text-purple);
+    }
+
+    /* لیست مزایا */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(198,161,91,.35);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-green);
+      line-height: 1.8;
+    }
+
+    .feature-list li .check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-green);
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .feature-list li small {
+      display: block;
+      font-weight: 500;
+      font-size: .8rem;
+      color: var(--text-purple);
+      margin-top: 2px;
+    }
+
+    /* شبکه دو ستونه */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* کادر شعار پایانی */
+    .highlight {
+      background: rgba(201,154,61,.20);
+      border: 1.5px dashed rgba(201,154,61,.75);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text-green);
+      line-height: 2;
+    }
+
+    /* کشویی */
+    .accordion {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      font-weight: 700;
+      font-size: .94rem;
+      color: var(--text-green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover { background: rgba(198,161,91,.10); }
+
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::marker { display: none; content: ""; }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      color: var(--text-purple);
+      font-size: .9rem;
+      line-height: 2;
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <!-- اصلاح مسیر لوگو: از ریشه سایت -->
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- هیرو -->
+    <div class="hero">
+      <h1>فرصت طلایی همکاری در صنعت بیمه</h1>
+      <div class="sub">از یک شغل پاره‌وقت تا ساختن کسب‌وکار شخصی</div>
+      <p>
+        <strong>کارگزاری بیمه مویرگ</strong> در راستای توسعه تیم فروش خود، از افراد باانگیزه و متعهد دعوت به همکاری می‌کند.
+        این یک شغل معمولی نیست؛ یک <strong>مسیر واقعی برای آزادی مالی، رشد شخصی و ساختن آینده‌ای مطمئن</strong> است.
+      </p>
+    </div>
+
+    <!-- شغل نماینده کارگزاری بیمه دقیقاً چیست؟ -->
+    <div class="card">
+      <h2 class="card-title">شغل نماینده کارگزاری بیمه دقیقاً چیست؟</h2>
+      <p>
+        شما به‌عنوان <strong>مشاور و نماینده رسمی بیمه</strong>، با دریافت کد رسمی نمایندگی از سازمان بیمه مرکزی (پس از قبولی در آزمون)، به خانواده بزرگ فروش بیمه می‌پیوندید. کار شما معرفی و فروش محصولات بیمه‌ای در تمام رشته‌ها به مشتریان و دریافت کارمزد از شرکت‌های بیمه است و نکته مهم این است که این شغل <strong>سقف درآمدی ندارد</strong>؛ کارمزد شما به نرخ روز طلا و نقره محاسبه می‌شود و هرچه بیشتر یاد بگیرید، ارتباط مؤثرتری برقرار کنید و خدمات بهتری ارائه دهید، درآمدتان به‌طور مستقیم رشد می‌کند.
+      </p>
+      <p>
+        نماینده رسمی بیمه بودن، یک <strong>عنوان حرفه‌ای و معتبر اجتماعی</strong> است؛ شما در یک سازمان مستقل و معتبر فعالیت می‌کنید و با طیف گسترده‌ای از مشتریان و مدیران در ارتباط خواهید بود. مسیر <strong>ارتقای شغلی</strong> از کارشناس فروش تا مدیریت تیم و سپس تأسیس دفتر رسمی کارگزاری در هر شهر یا شهرستان، کاملاً روشن و قابل دسترس است.
+      </p>
+      <p>
+        این شغل به شما یاد می‌دهد چطور برای خودتان کار کنید، مسئولیت مالی خود را بپذیرید و <strong>طرز فکر کارآفرینی</strong> پیدا کنید؛ تغییری که فراتر از درآمد، سطح زندگی و نگاه شما و خانواده‌تان را متحول می‌کند. شما کارمند نیستید؛ <strong>کارآفرین و صاحب کسب‌وکار خودتان</strong> هستید.
+      </p>
+    </div>
+
+    <!-- چرا مویرگ؟ -->
+    <div class="card">
+      <h2 class="card-title">چرا کارگزاری مویرگ؟</h2>
+      <ul class="feature-list">
+        <li>
+          <span class="check">✓</span>
+          <span>اولین سازمان فروش مستقل کشور<small>با صدور کد نمایندگی فعال و مستقل، نه وابسته به یک شرکت بیمه</small></span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>دسترسی به بهترین محصولات تمام شرکت‌های بیمه<small>انتخاب آزادانه بهترین گزینه برای هر مشتری</small></span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>امکان طراحی محصولات بیمه‌ای اختصاصی<small>متناسب با نیاز مشتریان خاص</small></span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>استقلال کامل از شرکت‌های بیمه<small>با مجوز رسمی از بیمه مرکزی</small></span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>امنیت اطلاعات و شبکه فروش + سهولت صدور آنلاین<small>پشتیبانی سراسری در کل کشور</small></span>
+        </li>
+        <li>
+          <span class="check">✓</span>
+          <span>محیط کاری حرفه‌ای و حمایتی<small>همراهی و آموزش مستمر</small></span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- مزایای بی‌نظیر همکاری (کشویی) -->
+    <details class="accordion">
+      <summary>مزایای بی‌نظیر همکاری</summary>
+      <div class="accordion-content">
+        <div class="two-col">
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>آموزش تخصصی کاملاً رایگان<small>از صفر تا حرفه‌ای شدن</small></span></li>
+            <li><span class="check">✓</span><span>درآمد به نرخ روز طلا و نقره<small>بدون سقف درآمد</small></span></li>
+            <li><span class="check">✓</span><span>امکان تأسیس دفتر رسمی کارگزاری بیمه<small>در سراسر کشور پس از ارتقای شغلی</small></span></li>
+            <li><span class="check">✓</span><span>تمام‌وقت یا پاره‌وقت / حضوری یا غیرحضوری<small>مناسب همه اقشار با هر سبک زندگی</small></span></li>
+            <li><span class="check">✓</span><span>بدون نیاز به سابقه کاری<small>شروع آسان از همان روز اول</small></span></li>
+          </ul>
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>پشتیبانی و همراهی برای رشد سریع‌تر<small>در کنار شما تا رسیدن به نتیجه</small></span></li>
+            <li><span class="check">✓</span><span>امکان ارتقا شغلی تا سطوح مدیریتی<small>مسیر روشن و قابل دسترس</small></span></li>
+            <li><span class="check">✓</span><span>یادگیری مهارت‌های فروش، مذاکره، بازاریابی و ارتباط با مشتری<small>مهارت‌هایی که در تمام زندگی به کار می‌آیند</small></span></li>
+            <li><span class="check">✓</span><span>مناسب خانم‌ها و آقایان<small>دانشجویان، بازنشستگان، خانه‌داران و ...</small></span></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- شرایط همکاری (کشویی) -->
+    <details class="accordion">
+      <summary>شرایط همکاری</summary>
+      <div class="accordion-content">
+        <div class="two-col">
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>حداقل سن ۱۸ سال</span></li>
+            <li><span class="check">✓</span><span>حداقل مدرک دیپلم</span></li>
+          </ul>
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>کارت پایان خدمت یا معافیت (برای آقایان)</span></li>
+            <li><span class="check">✓</span><span>علاقه‌مند به یادگیری و فعالیت در حوزه فروش و بیمه</span></li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <!-- مدارک لازم (کشویی) -->
+    <details class="accordion">
+      <summary>مدارک مورد نیاز برای شروع همکاری</summary>
+      <div class="accordion-content">
+        <ul class="feature-list">
+          <li><span class="check">✓</span><span>عکس شناسنامه</span></li>
+          <li><span class="check">✓</span><span>عکس کارت‌ملی</span></li>
+          <li><span class="check">✓</span><span>عکس آخرین مدرک تحصیلی</span></li>
+          <li><span class="check">✓</span><span>عکس کارت پایان خدمت یا معافیت (برای آقایان)</span></li>
+          <li><span class="check">✓</span><span>عکس از چهره (جهت صدور کارت)</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- کادر شعار پایانی -->
+    <div class="highlight">
+      ✨ امروز یاد بگیر، درآمد کسب کن؛ فردا کسب‌وکار خودت را داشته باش! ✨
+    </div>
+
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+</body>
+</html>
