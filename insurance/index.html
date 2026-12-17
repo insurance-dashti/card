@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="راهنمای صدور بیمه‌نامه در کارگزاری برخط مویرگ">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>مشاوران بیمه مویرگ | محصولات و خدمات بیمه‌ای</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    header { padding: 28px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    /* زیرعنوان بزرگ‌تر شده */
+    .page-subtitle {
+      text-align: center;
+      font-size: 1.35rem;
+      color: var(--green);
+      margin: 14px 0 8px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .page-guide {
+      text-align: center;
+      font-size: .86rem;
+      color: var(--purple);
+      margin: 0 0 22px;
+      font-weight: 600;
+      line-height: 1.8;
+    }
+
+    main { padding: 8px 0 42px; }
+
+    .accordion {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      font-weight: 800;
+      font-size: .98rem;
+      color: var(--green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover { background: rgba(198,161,91,.10); }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::marker { display: none; content: ""; }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] summary::after { transform: rotate(180deg); }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-size: .84rem;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+      border: 2px solid transparent;
+      user-select: none;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    .badge.selected {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #fff;
+      border-color: #0d3d10;
+      box-shadow: 0 0 0 3px rgba(46,125,50,.25);
+      transform: scale(1.03);
+    }
+
+    .badge.selected::before {
+      content: "✓ ";
+      font-weight: 900;
+    }
+
+    .request-box {
+      margin-top: 22px;
+      background: rgba(198,161,91,.16);
+      border: 1px solid rgba(198,161,91,.55);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .request-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--green);
+    }
+
+    .request-box p {
+      margin: 0 0 12px;
+      font-size: .86rem;
+      color: var(--text-purple);
+    }
+
+    .selected-list {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(198,161,91,.4);
+      border-radius: 12px;
+      min-height: 44px;
+      font-size: .86rem;
+      color: var(--green);
+      line-height: 1.9;
+    }
+
+    .selected-list:empty::before {
+      content: "هنوز موردی انتخاب نشده است.";
+      color: #9a9aa6;
+    }
+
+    .consult-form { display: grid; gap: 12px; }
+
+    .form-field { display: grid; gap: 6px; }
+
+    .form-field label {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--green);
+    }
+
+    .form-field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.72);
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--green);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .form-field input::placeholder { color: #9a9aa6; font-size: .88rem; }
+    .form-field input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
+
+    .form-submit {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 4px;
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 4px 12px rgba(201,154,61,.28);
+    }
+
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+    .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+    .form-message {
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .85rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .form-message.success {
+      display: block;
+      background: rgba(23,107,67,.10);
+      border: 1px solid rgba(23,107,67,.35);
+      color: var(--text-green);
+    }
+
+    .form-message.error {
+      display: block;
+      background: rgba(198,40,40,.08);
+      border: 1px solid rgba(198,40,40,.30);
+      color: #b71c1c;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+      <p class="page-subtitle">انواع رشته‌های بیمه و شرکت‌های بیمه‌گر</p>
+      <p class="page-guide">
+        لطفاً روی بیمه‌های موردنیاز خود کلیک کنید تا انتخاب شوند، سپس در پایین صفحه درخواست خود را ثبت کنید.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- بیمه شخص ثالث -->
+    <details class="accordion">
+      <summary>بیمه شخص ثالث</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="شخص ثالث - بیمه ایران">بیمه ایران</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه آسیا">بیمه آسیا</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="شخص ثالث - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه بدنه -->
+    <details class="accordion">
+      <summary>بیمه بدنه</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="بدنه - بیمه ایران">بیمه ایران</span>
+          <span class="badge" data-ins="بدنه - بیمه آسیا">بیمه آسیا</span>
+          <span class="badge" data-ins="بدنه - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="بدنه - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="بدنه - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="بدنه - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="بدنه - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه آتش‌سوزی -->
+    <details class="accordion">
+      <summary>بیمه آتش‌سوزی</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="آتش‌سوزی - بیمه ایران">بیمه ایران</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه آسیا">بیمه آسیا</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="آتش‌سوزی - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه مسئولیت -->
+    <details class="accordion">
+      <summary>بیمه مسئولیت</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="مسئولیت - بیمه ایران">بیمه ایران</span>
+          <span class="badge" data-ins="مسئولیت - بیمه آسیا">بیمه آسیا</span>
+          <span class="badge" data-ins="مسئولیت - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="مسئولیت - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="مسئولیت - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="مسئولیت - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="مسئولیت - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه حوادث -->
+    <details class="accordion">
+      <summary>بیمه حوادث</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="حوادث - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="حوادث - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="حوادث - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="حوادث - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="حوادث - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه درمان تکمیلی -->
+    <details class="accordion">
+      <summary>بیمه درمان تکمیلی</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="درمان تکمیلی - بیمه دی (انفرادی)">بیمه دی (انفرادی)</span>
+          <span class="badge" data-ins="درمان تکمیلی - بیمه دی (گروهی)">بیمه دی (گروهی)</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه زندگی -->
+    <details class="accordion">
+      <summary>بیمه زندگی</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="زندگی - بیمه خاورمیانه">بیمه خاورمیانه</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بیمه مسافرتی -->
+    <details class="accordion">
+      <summary>بیمه مسافرتی</summary>
+      <div class="accordion-content">
+        <div class="badge-list">
+          <span class="badge" data-ins="مسافرتی - بیمه ایران">بیمه ایران</span>
+          <span class="badge" data-ins="مسافرتی - بیمه آسیا">بیمه آسیا</span>
+          <span class="badge" data-ins="مسافرتی - بیمه دی">بیمه دی</span>
+          <span class="badge" data-ins="مسافرتی - بیمه سینا">بیمه سینا</span>
+          <span class="badge" data-ins="مسافرتی - بیمه رازی">بیمه رازی</span>
+          <span class="badge" data-ins="مسافرتی - بیمه پارسیان">بیمه پارسیان</span>
+          <span class="badge" data-ins="مسافرتی - بیمه پردیس">بیمه پردیس</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- فرم ثبت درخواست -->
+    <div class="request-box" id="requestBox">
+      <h3>ثبت درخواست صدور</h3>
+      <p>بیمه‌های انتخابی شما در کادر زیر نمایش داده می‌شوند. پس از وارد کردن نام و شماره تماس، درخواست برای کارشناسان ما ارسال می‌شود.</p>
+
+      <div class="selected-list" id="selectedList"></div>
+
+      <form class="consult-form" id="insuranceForm" novalidate>
+        <div class="form-field">
+          <label for="fullName">نام و نام‌خانوادگی</label>
+          <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">شماره تماس</label>
+          <input type="tel" id="phone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">ثبت درخواست صدور بیمه‌نامه</button>
+      </form>
+
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+    </div>
+
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <script>
+    (function () {
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
+
+      var selected = new Set();
+      var selectedListEl = document.getElementById('selectedList');
+      var form = document.getElementById('insuranceForm');
+      var msg = document.getElementById('formMessage');
+      var btn = document.getElementById('submitBtn');
+
+      document.querySelectorAll('.badge[data-ins]').forEach(function (badge) {
+        badge.addEventListener('click', function () {
+          var val = badge.getAttribute('data-ins');
+          if (selected.has(val)) {
+            selected.delete(val);
+            badge.classList.remove('selected');
+          } else {
+            selected.add(val);
+            badge.classList.add('selected');
+          }
+          renderSelected();
+        });
+      });
+
+      function renderSelected() {
+        if (selected.size === 0) {
+          selectedListEl.innerHTML = '';
+          return;
+        }
+        var html = '<strong>بیمه‌های انتخاب‌شده:</strong><br>';
+        selected.forEach(function (item) {
+          html += '• ' + item + '<br>';
+        });
+        selectedListEl.innerHTML = html;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('fullName').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+
+        if (selected.size === 0) {
+          showMessage('لطفاً حداقل یک بیمه را انتخاب کنید.', 'error');
+          return;
+        }
+
+        if (!name || name.length < 3) {
+          showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
+          return;
+        }
+
+        var normalized = phone.replace(/[۰-۹]/g, function (d) {
+          return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
+        }).replace(/[٠-٩]/g, function (d) {
+          return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
+        }).replace(/[^0-9]/g, '');
+
+        if (normalized.length < 10) {
+          showMessage('شماره تماس معتبر نیست. لطفاً شماره را کامل وارد کنید.', 'error');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'در حال ثبت...';
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            fullName: name,
+            phone: phone,
+            type: 'insurance',
+            insurances: Array.from(selected)
+          }),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = 'ثبت درخواست صدور بیمه‌نامه';
+          showMessage('درخواست شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم. ✅', 'success');
+          form.reset();
+          selected.clear();
+          document.querySelectorAll('.badge.selected').forEach(function (b) {
+            b.classList.remove('selected');
+          });
+          renderSelected();
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'ثبت درخواست صدور بیمه‌نامه';
+          showMessage('خطا در ثبت. لطفاً دوباره تلاش کنید.', 'error');
+        });
+      });
+
+      function showMessage(text, type) {
+        msg.textContent = text;
+        msg.className = 'form-message ' + type;
+      }
+    })();
+  </script>
+</body>
+</html>
