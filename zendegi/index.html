@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="معرفی بیمه‌نامه‌های سرمایه‌گذاری طلا و نقره">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>بیمه طلا و نقره | معرفی طرح‌های سرمایه‌گذاری</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --border: rgba(90,78,110,.20);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from {
+        transform: translate3d(-1%, -1%, 0);
+        opacity: .72;
+      }
+      to {
+        transform: translate3d(1%, 1%, 0);
+        opacity: 1;
+      }
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(100% - 28px, 720px);
+      margin: auto;
+    }
+
+    /* ---------- نوار منوی بالا ---------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(198,161,91,.12);
+      border-bottom: 1px solid rgba(198,161,91,.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-list li {
+      flex: 1;
+      display: flex;
+    }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 4px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text-green);
+      border-radius: 12px;
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(198,161,91,.22);
+    }
+
+    @media (max-width: 430px) {
+      .nav-link {
+        font-size: .76rem;
+        padding: 10px 2px;
+      }
+    }
+
+    /* ---------- هدر ---------- */
+    header {
+      padding: 22px 0 14px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+    }
+
+    main {
+      padding: 8px 0 42px;
+    }
+
+    /* ---------- کارت‌ها ---------- */
+    .card {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-green);
+    }
+
+    .card-title::before {
+      content: "";
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: .92rem;
+      line-height: 2.1;
+      color: var(--text-purple);
+      text-align: justify;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .card strong {
+      color: var(--text-green);
+      font-weight: 800;
+    }
+
+    /* ---------- هیرو ---------- */
+    .hero {
+      text-align: center;
+      padding: 14px 4px 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-weight: 800;
+      color: var(--text-green);
+      line-height: 1.5;
+    }
+
+    .hero .sub {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-weight: 800;
+      font-size: .85rem;
+      box-shadow: 0 3px 8px rgba(201,154,61,.30);
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      font-size: .93rem;
+      line-height: 2.1;
+      color: var(--text-purple);
+    }
+
+    .hero strong {
+      color: var(--text-green);
+    }
+
+    /* ---------- لیست ویژگی‌ها ---------- */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(198,161,91,.35);
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-green);
+      line-height: 1.8;
+    }
+
+    .feature-list li .check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-green);
+      display: grid;
+      place-items: center;
+      font-size: .8rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .feature-list li small {
+      display: block;
+      font-weight: 500;
+      font-size: .8rem;
+      color: var(--text-purple);
+      margin-top: 2px;
+    }
+
+    /* ---------- کشویی ---------- */
+    .accordion {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .accordion[open] {
+      background: rgba(198,161,91,.18);
+      border-color: rgba(198,161,91,.70);
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      font-weight: 800;
+      font-size: .96rem;
+      color: var(--text-green);
+      transition: background .2s ease;
+    }
+
+    .accordion summary:hover {
+      background: rgba(198,161,91,.10);
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary::marker {
+      display: none;
+      content: "";
+    }
+
+    .accordion summary::after {
+      content: "▾";
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--text-purple);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(198,161,91,.30);
+      color: var(--text-purple);
+      font-size: .9rem;
+      line-height: 2.1;
+      animation: slideDown .25s ease;
+    }
+
+    .accordion-content strong {
+      color: var(--text-green);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- کادر شعار پایانی ---------- */
+    .highlight {
+      background: rgba(201,154,61,.20);
+      border: 1.5px dashed rgba(201,154,61,.75);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      text-align: center;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text-green);
+      line-height: 2;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+
+    /* ---------- پنجره رمز همکاران ---------- */
+    .pwd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20,20,25,.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .pwd-overlay[hidden] {
+      display: none;
+    }
+
+    .pwd-box {
+      width: min(100%, 360px);
+      background: linear-gradient(160deg, #f7f7f9, #ececf0);
+      border: 1.5px solid rgba(198,161,91,.65);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.30);
+      text-align: center;
+      animation: pwdPop .22s ease;
+    }
+
+    @keyframes pwdPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .pwd-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-green);
+    }
+
+    .pwd-box .pwd-desc {
+      margin: 0 0 14px;
+      font-size: .84rem;
+      line-height: 1.9;
+      color: var(--text-purple);
+    }
+
+    .pwd-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: #fff;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--text-green);
+      text-align: center;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .pwd-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
+    }
+
+    .pwd-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pwd-actions button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .pwd-actions button[type="submit"] {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      box-shadow: 0 4px 12px rgba(201,154,61,.30);
+    }
+
+    .pwd-actions button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(201,154,61,.40);
+    }
+
+    #teamPwdCancel {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      color: var(--text-green);
+    }
+
+    #teamPwdCancel:hover {
+      background: rgba(198,161,91,.25);
+    }
+
+    .pwd-error {
+      margin: 10px 0 0;
+      font-size: .8rem;
+      font-weight: 700;
+      color: #b71c1c;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- نوار منوی بالا -->
+  <nav class="top-nav" aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="#" id="teamLink">همکاران</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- هدر -->
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- معرفی اصلی -->
+    <div class="hero">
+      <h1>بیمه زندگی و سرمایه‌گذاری طلا و نقره</h1>
+      <div class="sub">پس‌انداز امروز، با نگاهی به ارزش طلای ۲۴ عیار و نقره ۹۹۹</div>
+      <p>
+        در بیمه‌های زندگی متداول، اندوخته و تعهدات بیمه‌نامه معمولاً بر پایه مبالغ ریالی تعیین می‌شوند؛
+        اما در بیمه‌نامه‌های زندگی مبتنی بر طلا و نقره، ارزش اندوخته بر اساس
+        <strong>قیمت مرجع شمش طلای ۲۴ عیار یا نقره ۹۹۹</strong> محاسبه می‌شود.
+      </p>
+      <p>
+        این ساختار به شما امکان می‌دهد بدون خرید و نگهداری فیزیکی طلا و نقره،
+        از سرمایه‌گذاری مبتنی بر ارزش این دارایی‌ها بهره‌مند شوید و در کنار آن،
+        <strong>پوشش‌های بیمه‌ای زندگی</strong> را نیز داشته باشید؛ ترکیبی از سرمایه‌گذاری
+        و حمایت بیمه‌ای در قالب یک بیمه‌نامه.
+      </p>
+    </div>
+
+    <!-- بیمه زندگی و سرمایه‌گذاری طلا و نقره -->
+    <div class="card">
+      <h2 class="card-title">بیمه زندگی و سرمایه‌گذاری بر پایهٔ طلا و نقره</h2>
+      <p>
+        این طرح در دو نسخه ارائه می‌شود که ساختار کلی آن‌ها مشترک است: یکی بر پایهٔ
+        <strong>طلای ۲۴ عیار</strong> و دیگری بر پایهٔ <strong>نقره ۹۹۹</strong>.
+        تفاوت اصلی در دارایی مبنای محاسبه است؛ تمام اجزای بیمه‌نامه شامل حق بیمه،
+        پوشش‌ها و بازخرید، بر اساس مقدار گرم یا سوت طلا یا نقرهٔ انتخابی و بنرخ روز
+        همان دارایی محاسبه می‌شود.
+      </p>
+      <p>
+        <strong>نسخهٔ طلا:</strong> بر پایهٔ طلای ۲۴ عیار طراحی شده و اندوخته، پوشش‌ها
+        و تعهدات آن با تغییر قیمت طلا هماهنگ است. از آنجا که طلای ۲۴ عیار در بلندمدت
+        روند صعودی داشته و در برابر تورم حفظ ارزش می‌کند، این نسخه به‌عنوان یکی از
+        مطمئن‌ترین راه‌های پس‌انداز بلندمدت شناخته می‌شود. طرح شاخص این حوزه،
+        <strong>«گنجینه زندگی»</strong> است؛ نخستین بیمه‌نامه زندگی در ایران که با مجوز
+        بیمه مرکزی و به‌صورت کاملاً آنلاین صادر می‌شود و علاوه بر سرمایه‌گذاری روی طلا،
+        پوشش‌های ارزشمند بیمه‌ای (فوت، حادثه، بیماری‌های خاص، سرطان و...) را نیز ارائه می‌دهد.
+      </p>
+      <p>
+        <strong>نسخهٔ نقره:</strong> همین ساختار را بر پایهٔ نقره ۹۹۹ پیاده می‌کند و
+        برای کسانی مناسب است که می‌خواهند با سرمایه‌ای کمتر وارد این حوزه شوند و
+        سبد سرمایه‌گذاری خود را تنوع ببخشند. قیمت پایین‌تر نقره ۹۹۹ نسبت به طلای
+        ۲۴ عیار، این امکان را فراهم می‌کند که با مبالغ کمتر نیز از این طرح بهره‌مند شد.
+        نقره ۹۹۹ نیز مانند طلای ۲۴ عیار در بلندمدت ارزش خود را حفظ کرده و در شرایط تورمی،
+        پناهگاه امنی برای اندوخته به شمار می‌رود.
+      </p>
+    </div>
+
+    <!-- مزایای کلیدی -->
+    <details class="accordion">
+      <summary>مزایای کلیدی طرح طلا و نقره</summary>
+      <div class="accordion-content">
+        <ul class="feature-list">
+          <li>
+            <span class="check">✓</span>
+            <span>
+              سرمایه‌گذاری مطمئن بر روی طلای ۲۴ عیار یا نقره ۹۹۹ و حذف ریسک سرقت و نگهداری
+              <small>دارایی در صندوق بیمه‌نامه نگهداری می‌شود</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              معافیت از مالیات بر ارزش افزوده در زمان خرید
+              <small>هیچ اجرت و مالیاتی در زمان صدور کسر نمی‌شود</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              معافیت از مالیات بر عایدی در زمان فروش (بازخرید یا اتمام مدت)
+              <small>تمام سود سرمایه‌گذاری به بیمه‌گذار می‌رسد</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              معافیت از مالیات بر ارث
+              <small>سرمایهٔ فوت در صورت فوت بیمه‌شده، معاف از مالیات بر ارث به ذی‌نفعان پرداخت می‌شود</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              بهره‌مندی از سود مشارکت در منافع سرمایه‌گذاری
+              <small>سود مربوطه به‌صورت سوت طلا یا نقرهٔ مازاد در اندوختهٔ بیمه‌گذار لحاظ می‌شود</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              امکان بازخرید بیمه‌نامه در هر زمان
+              <small>در سال‌های اولیه نیز مشمول جریمهٔ بازخرید زودرس نمی‌شود</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              امکان پرداخت حق بیمه به‌صورت سالانه، شش‌ماهه، سه‌ماهه و ماهانه
+              <small>انعطاف کامل در روش پرداخت</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              امکان کاهش یا افزایش سالانه سرمایه عمر و حق بیمه
+              <small>هماهنگی با رشد قیمت طلا و نقره</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- پوشش‌های بیمه‌ای -->
+    <details class="accordion">
+      <summary>پوشش‌های بیمه‌ای طرح طلا و نقره</summary>
+      <div class="accordion-content">
+        <p style="margin:0 0 12px; font-size:.86rem;">
+          میزان تمامی پوشش‌ها و تعهدات این بیمه‌نامه بر اساس مقدار سوت یا گرم طلا یا
+          نقرهٔ انتخابی و بنرخ روز همان دارایی محاسبه و پرداخت می‌شوند.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش فوت به هر علت
+              <small>معادل ۱۰ تا ۴۰ برابر حق بیمهٔ سالانه (بسته به سن و شرایط)</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش فوت در اثر حادثه
+              <small>تا ۳ برابر سرمایهٔ عمر، علاوه بر سرمایهٔ فوت</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش بیماری‌های خاص
+              <small>۱۸ نوع بیماری شامل سکته قلبی، سکته مغزی، جراحی قلب باز،
+              پیوند اعضا و... معادل ۳۰٪ سرمایهٔ عمر</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش انواع سرطان
+              <small>در سال اول ۱۰٪ سرمایهٔ فوت و با افزایش چشمگیر در سال‌های بعد</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش نقص عضو و از کارافتادگی در اثر حادثه
+              <small>تا ۲۰۰٪ سرمایهٔ عمر حادثه</small>
+            </span>
+          </li>
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش هزینه‌های پزشکی ناشی از حادثه
+              <small>معادل ۲۰٪ سرمایهٔ عمر حادثه</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- شرایط و ضوابط طرح طلا و نقره -->
+    <details class="accordion">
+      <summary>شرایط و ضوابط طرح طلا و نقره</summary>
+      <div class="accordion-content">
+        <ul class="feature-list">
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              تشکیل اندوخته با مبنای طلای ۲۴ عیار یا نقره ۹۹۹
+              <small>
+                ارزش‌گذاری بر اساس قیمت مرجع شمش طلای ۲۴ عیار یا نقره ۹۹۹ و مفاد طرح انجام می‌شود.
+              </small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              پوشش‌های بیمه‌ای در کنار اندوخته
+              <small>
+                امکان انتخاب پوشش‌های تکمیلی برای حمایت از بیمه‌شده و خانوادهٔ او، طبق شرایط صدور.
+              </small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              مدت پرداخت حق بیمه
+              <small>
+                طبق اطلاعات آموزشی طرح، امکان انتخاب مدت‌های ۵ تا ۳۰ سال وجود دارد؛
+                مدت قابل صدور به شرایط بیمه‌شده و ضوابط نهایی بستگی دارد.
+              </small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              امکان انتخاب ذی‌نفعان و سهم ایشان به دلخواه
+              <small>
+                در صورت وجود چند ذی‌نفع، درصد سهم هر یک قابل تعیین است.
+              </small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              سن بیمه‌شده: از بدو تولد تا ۸۰ سال
+              <small>حداکثر سن بیمه‌شده: ۹۰ سال</small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              سن بهره‌مندی پوشش: از بدو تولد تا ۷۴ سال (بسته به نوع پوشش)
+              <small>حداکثر سن مشمول پوشش: ۷۵ سال</small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              امکان فسخ بیمه‌نامه تا ۳۰ روز پس از صدور
+              <small>
+                در این حالت تمام مبلغ واریزی بیمه‌گذار، به‌صورت ریالی عیناً به حساب ایشان بازگردانده می‌شود.
+              </small>
+            </span>
+          </li>
+
+          <li>
+            <span class="check">✓</span>
+            <span>
+              ارائهٔ گواهی سلامت برای کودکان زیر ۲ سال الزامی است
+              <small>و رضایت کتبی پدر برای بیمه‌شدگان زیر ۱۸ سال</small>
+            </span>
+          </li>
+
+        </ul>
+      </div>
+    </details>
+
+    <!-- کادر شعار پایانی -->
+    <div class="highlight">
+      ✨ یک بیمه‌نامه زندگی با دو مبنای سرمایه‌گذاری؛ انتخاب میان طلای ۲۴ عیار و نقره ۹۹۹، متناسب با هدف و برنامهٔ مالی شما. ✨
+    </div>
+
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <!-- پنجره رمز همکاران -->
+  <div class="pwd-overlay" id="teamModal" hidden>
+    <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+      <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
+      <p class="pwd-desc">برای دسترسی به این بخش، رمز عبور را وارد کنید.</p>
+      <form id="teamPwdForm" novalidate>
+        <input type="password" id="teamPwdInput" placeholder="رمز عبور" autocomplete="off" required>
+        <div class="pwd-actions">
+          <button type="submit">ورود</button>
+          <button type="button" id="teamPwdCancel">انصراف</button>
+        </div>
+        <p class="pwd-error" id="teamPwdError" hidden>رمز عبور نادرست است.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- پنجره رمز همکاران ---------- */
+    (function () {
+      var TEAM_PASSWORD = 'imo';
+      var TEAM_URL = '../team/index.html';
+      var teamLink = document.getElementById('teamLink');
+      var overlay = document.getElementById('teamModal');
+      var form = document.getElementById('teamPwdForm');
+      var input = document.getElementById('teamPwdInput');
+      var cancel = document.getElementById('teamPwdCancel');
+      var error = document.getElementById('teamPwdError');
+
+      if (!teamLink || !overlay || !form) return;
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        error.hidden = true;
+        input.value = '';
+        overlay.hidden = false;
+        setTimeout(function () {
+          input.focus();
+        }, 60);
+      }
+
+      function closeModal() {
+        overlay.hidden = true;
+        input.value = '';
+        error.hidden = true;
+      }
+
+      teamLink.addEventListener('click', openModal);
+      cancel.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeModal();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
+          window.location.href = TEAM_URL;
+        } else {
+          error.hidden = false;
+          input.select();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
