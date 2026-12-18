@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -59,7 +60,7 @@
 
     @keyframes softShine {
       from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+      to { transform: translate3d(1%, 1%, 0); opacity: 1; }
     }
 
     a { text-decoration: none; color: inherit; }
@@ -69,7 +70,6 @@
       margin: auto;
     }
 
-    /* ---------- نوار منوی بالا ---------- */
     .top-nav {
       position: sticky;
       top: 0;
@@ -248,7 +248,12 @@
       margin-bottom: 10px;
     }
 
-    .sub-accordion summary { min-height: 54px; font-size: .94rem; padding: 13px 16px; }
+    .sub-accordion summary {
+      min-height: 54px;
+      font-size: .94rem;
+      padding: 13px 16px;
+    }
+
     .sub-accordion .accordion-content { padding: 12px 16px 16px; }
 
     .badge-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -271,8 +276,17 @@
       text-align: right;
     }
 
-    .badge:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(201,154,61,.38); }
-    .badge.unlocked { background: linear-gradient(135deg, #2e7d32, #1b5e20); color: #fff; border-color: #0d3d10; }
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(201,154,61,.38);
+    }
+
+    .badge.unlocked {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #fff;
+      border-color: #0d3d10;
+    }
+
     .badge.unlocked::before { content: "✓ "; font-weight: 900; }
     .category-lock { display: block; }
     .category-lock.hidden { display: none; }
@@ -293,7 +307,12 @@
     }
 
     .lock-input::placeholder { color: #9a9aa6; font-size: .86rem; }
-    .lock-input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
+
+    .lock-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
+    }
 
     .lock-btn {
       padding: 12px 18px;
@@ -310,7 +329,10 @@
       white-space: nowrap;
     }
 
-    .lock-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+    .lock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(201,154,61,.40);
+    }
 
     .lock-msg {
       margin: 8px 0 0;
@@ -343,7 +365,6 @@
     }
 
     .drive-unlocked.show { display: block; animation: slideDown .25s ease; }
-
     .drive-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .drive-link {
@@ -385,7 +406,6 @@
       padding: 4px 0 30px;
     }
 
-    /* ---------- پنجره رمز همکاران ---------- */
     .pwd-overlay {
       position: fixed;
       inset: 0;
@@ -413,7 +433,7 @@
 
     @keyframes pwdPop {
       from { opacity: 0; transform: translateY(10px) scale(.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .pwd-box h3 {
@@ -490,6 +510,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <nav class="top-nav" aria-label="منوی اصلی">
@@ -634,7 +655,15 @@
             { title: 'بی‌اعتنایی به موشک جواب رد', link: 'https://drive.google.com/file/d/188xTCLoHYt2YteazJOMv6KOp3cWkSoFe/view?usp=drivesdk' },
             { title: '90 روز نخست در بازاریابی شبکه‌ای', link: 'https://drive.google.com/file/d/1CQxohCc5bQxrTzbqogkUzHElu1cxjmTK/view?usp=drivesdk' },
             { title: 'آماتور باشيم یا حرفه‌ای', link: 'https://drive.google.com/file/d/1aBQ0xxcWzOjgiCB7VJH-Pm3NxjGeXUw6/view?usp=drivesdk' },
-            { title: 'جزوه توجیهی', link: 'https://drive.google.com/file/d/1sWlStWVFyIW9I1r1INhJVmJKi9o7EjYT/view?usp=drivesdk' }
+            { title: 'جزوه توجیهی', link: 'https://drive.google.com/file/d/1sWlStWVFyIW9I1r1INhJVmJKi9o7EjYT/view?usp=drivesdk' },
+
+            /* ---------- فایل‌های جدید آزمون مدیر فروش دوم ---------- */
+            { title: 'رویاهایت را زندگی کن', link: 'https://drive.google.com/file/d/1iPNGWA3WjWtX3YtJYGVl8o4yHYWu8Bs8/view?usp=drivesdk' },
+            { title: 'ظهور کارآفرینان', link: 'https://drive.google.com/file/d/1kd4uW0dtuGeH2i-0IaYXpdk3LVhfAC_n/view?usp=drivesdk' },
+            { title: 'نگرش پیگیری', link: 'https://drive.google.com/file/d/1GLZe9S-IiB4t54NQEH4bzB_V7ShNZ64D/view?usp=drivesdk' },
+            { title: 'کتاب یخ شکن ها', link: 'https://drive.google.com/file/d/1oorSjlZPB98q23bu2AJ03cvGa7DfxfAR/view?usp=drivesdk' },
+            { title: 'کتاب حکایت دولت و فرزانگی', link: 'https://drive.google.com/file/d/1TzRKDui4lKtwm8MV_lNJUZ0gWyrwwp_b/view?usp=drivesdk' },
+            { title: 'DMO', link: 'https://drive.google.com/file/d/1F4n5YDO-igaFETQAzBV0bCUNOWYDFubA/view?usp=drivesdk' }
           ]
         },
         {
@@ -654,15 +683,21 @@
       function getDriveId(url) {
         var m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
         if (m) return m[1];
+
         m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         if (m) return m[1];
+
         return null;
       }
 
       function normalizeDigits(str) {
         return str
-          .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
-          .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+          .replace(/[۰-۹]/g, function (d) {
+            return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
+          })
+          .replace(/[٠-٩]/g, function (d) {
+            return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
+          });
       }
 
       function renderCategories(containerId, categories, prefix) {
@@ -789,7 +824,7 @@
         var viewLink = box.querySelector('.drive-link.view');
         var downloadLink = box.querySelector('.drive-link.download');
 
-        if (viewLink) {
+        if (viewLink && downloadLink) {
           var driveId = getDriveId(viewLink.href);
 
           if (driveId) {
