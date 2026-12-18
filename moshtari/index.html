@@ -59,7 +59,7 @@
 
     @keyframes softShine {
       from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+      to   { transform: translate3d(1%, 1%, 0); opacity: 1; }
     }
 
     a { text-decoration: none; color: inherit; }
@@ -69,7 +69,6 @@
       margin: auto;
     }
 
-    /* ---------- نوار منوی بالا ---------- */
     .top-nav {
       position: sticky;
       top: 0;
@@ -422,7 +421,6 @@
       padding: 4px 0 30px;
     }
 
-    /* ---------- پنجره رمز همکاران ---------- */
     .pwd-overlay {
       position: fixed;
       inset: 0;
@@ -541,12 +539,13 @@
   <main class="container">
     <div class="grid">
 
+      <!-- فرصت سرمایه‌گذاری -->
       <div class="btn full about-style inv-card">
         <div class="btn-text">
           فرصت سرمایه‌گذاری
           <div class="sub-btns">
-            <a href="https://melico.ir/products/counter-insurance" target="_blank" rel="noopener noreferrer">کانتر</a>
-            <a href="https://mooyrag.ir/products/life-insurance-based-on-gold" target="_blank" rel="noopener noreferrer">طلا و نقره</a>
+            <a href="../count/index.html">کانتر</a>
+            <a href="../zendegi/index.html">طلا و نقره</a>
           </div>
         </div>
       </div>
@@ -703,15 +702,23 @@
         overlay.hidden = false;
         setTimeout(function () { input.focus(); }, 60);
       }
+
       function closeModal() {
         overlay.hidden = true;
         input.value = '';
         error.hidden = true;
       }
+
       teamLink.addEventListener('click', openModal);
       cancel.addEventListener('click', closeModal);
-      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeModal();
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
