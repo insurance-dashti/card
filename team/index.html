@@ -59,7 +59,7 @@
 
     @keyframes softShine {
       from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+      to   { transform: translate3d(1%, 1%, 0); opacity: 1; }
     }
 
     a { text-decoration: none; color: inherit; }
@@ -69,7 +69,6 @@
       margin: auto;
     }
 
-    /* ---------- نوار منوی بالا ---------- */
     .top-nav {
       position: sticky;
       top: 0;
@@ -119,7 +118,6 @@
       .nav-link { font-size: .76rem; padding: 10px 2px; }
     }
 
-    /* ---------- هدر ---------- */
     header { padding: 22px 0 14px; }
 
     .brand-row {
@@ -165,7 +163,6 @@
 
     .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
 
-    /* ---------- بدنه ---------- */
     main { padding: 8px 0 42px; }
 
     .grid {
@@ -178,7 +175,6 @@
       .grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* ---------- پایه دکمه ---------- */
     .btn {
       min-height: 64px;
       display: flex;
@@ -235,7 +231,6 @@
 
     .btn.gold .btn-text small { color: var(--text-purple); }
 
-    /* ---------- فرصت سرمایه‌گذاری ---------- */
     .inv-card .btn-text { width: 100%; }
 
     .sub-btns {
@@ -263,7 +258,6 @@
       box-shadow: 0 6px 14px rgba(201,154,61,.38);
     }
 
-    /* ---------- کشویی ---------- */
     .accordion {
       grid-column: 1 / -1;
       background: rgba(198,161,91,.14);
@@ -326,7 +320,6 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* ---------- آدرس ---------- */
     .address-line {
       display: flex;
       align-items: flex-start;
@@ -362,7 +355,6 @@
       box-shadow: 0 6px 14px rgba(201,154,61,.38);
     }
 
-    /* ---------- دکمه‌های جلسات ---------- */
     .session-buttons {
       display: grid;
       grid-template-columns: 1fr;
@@ -398,7 +390,6 @@
 </head>
 <body>
 
-  <!-- نوار منوی بالا -->
   <nav class="top-nav" aria-label="منوی اصلی">
     <div class="container">
       <ul class="nav-list">
@@ -427,7 +418,6 @@
   <main class="container">
     <div class="grid">
 
-      <!-- جلسات — کشویی با ۵ دکمه -->
       <details class="accordion">
         <summary>جلسات</summary>
         <div class="accordion-content">
@@ -441,7 +431,6 @@
         </div>
       </details>
 
-      <!-- آموزش‌ها و فایل‌ها -->
       <a href="../file/index.html" class="btn gold" target="_blank" rel="noopener noreferrer">
         <div class="btn-text">
           آموزش‌ها و فایل‌ها
@@ -453,13 +442,12 @@
         <div class="btn-text">
           فرصت سرمایه‌گذاری
           <div class="sub-btns">
-            <a href="https://melico.ir/products/counter-insurance" target="_blank" rel="noopener noreferrer">کانتر</a>
-            <a href="https://mooyrag.ir/products/life-insurance-based-on-gold" target="_blank" rel="noopener noreferrer">طلا و نقره</a>
+            <a href="../count/index.html">کانتر</a>
+            <a href="../zendegi/index.html">طلا و نقره</a>
           </div>
         </div>
       </div>
 
-      <!-- محصولات بیمه‌ای -->
       <a href="../insurance/index.html" class="btn gold">
         <div class="btn-text">
           محصولات و خدمات بیمه‌ای
@@ -467,7 +455,6 @@
         </div>
       </a>
 
-      <!-- آدرس دفتر — کشویی -->
       <details class="accordion">
         <summary>آدرس دفتر</summary>
         <div class="accordion-content">
