@@ -567,6 +567,8 @@
 
   <script>
     (function () {
+
+      /* ---------- دسته‌بندی آموزش‌ها ---------- */
       var TRAINING_CATEGORIES = [
         {
           title: 'آموزش پایه',
@@ -582,14 +584,17 @@
           title: 'آموزش مشاور فروش',
           pass: 'amf01',
           items: [
-            { title: 'جزوه آموزشی سوم', link: 'https://drive.google.com/file/d/1kHBmnHbluAfQ7taef-R-rBOoy_dviy-y/view?usp=drivesdk' }
+            { title: 'جزوه آموزشی سوم', link: 'https://drive.google.com/file/d/1kHBmnHbluAfQ7taef-R-rBOoy_dviy-y/view?usp=drivesdk' },
+            { title: 'بسته شروع به کار', link: 'https://drive.google.com/file/d/1gezAVHLfn49zWxbs2Hhr-YgshrKlZEBn/view?usp=drivesdk' },
+            { title: 'تهیه لیست', link: 'https://drive.google.com/file/d/1XzcSq8y-fl4AhLw7LR9I7CmUWeV28uGv/view?usp=drivesdk' }
           ]
         },
         {
           title: 'آموزش مدیر جذب',
           pass: 'amj02',
           items: [
-            { title: '14 نکته مشاوران جذب', link: 'https://drive.google.com/file/d/1nD7zFffEVrCPox0MZNt1IzzpmWyAWp0Z/view?usp=drivesdk' }
+            { title: '14 نکته مشاوران جذب', link: 'https://drive.google.com/file/d/1nD7zFffEVrCPox0MZNt1IzzpmWyAWp0Z/view?usp=drivesdk' },
+            { title: 'آموزش مصاحبه و جذب همکار', link: 'https://drive.google.com/file/d/1XqSDwievCRxTfYg-lVTeD3ff8EY3-iSa/view?usp=drivesdk' }
           ]
         },
         { title: 'آموزش مدیر فروش سوم', pass: 'amfs3', items: [] },
@@ -597,15 +602,49 @@
         { title: 'آموزش مدیر فروش اول', pass: 'amfa1', items: [] }
       ];
 
+      /* ---------- دسته‌بندی آزمون‌ها ---------- */
       var QUIZ_CATEGORIES = [
-        { title: 'آزمون پایه', pass: 'pa000', items: [] },
-        { title: 'آزمون مشاور فروش', pass: 'fma01', items: [] },
-        { title: 'آزمون مدیر جذب', pass: 'jma02', items: [] },
-        { title: 'آزمون مدیر فروش سوم', pass: 'sfma3', items: [] },
-        { title: 'آزمون مدیر فروش دوم', pass: 'dfma2', items: [] },
-        { title: 'آزمون مدیر فروش اول', pass: 'afma1', items: [] }
+        {
+          title: 'آزمون پایه',
+          pass: 'pa000',
+          items: []
+        },
+        {
+          title: 'آزمون مشاور فروش',
+          pass: 'fma01',
+          items: []
+        },
+        {
+          title: 'آزمون مدیر جذب',
+          pass: 'jma02',
+          items: []
+        },
+        {
+          title: 'آزمون مدیر فروش سوم',
+          pass: 'sfma3',
+          items: []
+        },
+        {
+          title: 'آزمون مدیر فروش دوم',
+          pass: 'dfma2',
+          items: [
+            { title: 'زندگی‌نامه الهام دریک', link: 'https://drive.google.com/file/d/17wYcHaqiWWoP7DMFSibnoZmYSHV9ggUW/view?usp=drivesdk' },
+            { title: 'دانشکده کسب‌وکار', link: 'https://drive.google.com/file/d/1-vFSsn8Bv4pxafvBfW3JoJXoz7_QDu47/view?usp=drivesdk' },
+            { title: 'بعد از پرزنت چه بگوییم', link: 'https://drive.google.com/file/d/1-hygpu_tK_QWRiwa15oQGFmhlAcqpFTv/view?usp=drivesdk' },
+            { title: 'بی‌اعتنایی به موشک جواب رد', link: 'https://drive.google.com/file/d/188xTCLoHYt2YteazJOMv6KOp3cWkSoFe/view?usp=drivesdk' },
+            { title: '90 روز نخست در بازاریابی شبکه‌ای', link: 'https://drive.google.com/file/d/1CQxohCc5bQxrTzbqogkUzHElu1cxjmTK/view?usp=drivesdk' },
+            { title: 'آماتور باشيم یا حرفه‌ای', link: 'https://drive.google.com/file/d/1aBQ0xxcWzOjgiCB7VJH-Pm3NxjGeXUw6/view?usp=drivesdk' },
+            { title: 'جزوه توجیهی', link: 'https://drive.google.com/file/d/1sWlStWVFyIW9I1r1INhJVmJKi9o7EjYT/view?usp=drivesdk' }
+          ]
+        },
+        {
+          title: 'آزمون مدیر فروش اول',
+          pass: 'afma1',
+          items: []
+        }
       ];
 
+      /* ---------- فایل‌های عمومی ---------- */
       var FILES = [
         { title: 'فرم مصاحبه', link: 'https://drive.google.com/file/d/1v8vnUe07oCBR_6-jM852CJLqnzRRLwvk/view?usp=drivesdk' },
         { title: 'فرم اخذ کد نماینده', link: 'https://drive.google.com/file/d/1ET2g90LTij1h8KwosNyiL9Eez2R2--Z3/view?usp=drivesdk' },
@@ -632,6 +671,7 @@
 
         categories.forEach(function (cat, ci) {
           var catId = prefix + 'cat' + ci;
+
           html += '<details class="accordion sub-accordion" data-cat="' + catId + '">';
           html += '<summary>' + cat.title + '</summary>';
           html += '<div class="accordion-content">';
@@ -647,6 +687,7 @@
           if (cat.items && cat.items.length > 0) {
             cat.items.forEach(function (item, ii) {
               var itemId = catId + 'i' + ii;
+
               html += '<div class="training-item">';
               html += '<button type="button" class="badge training-btn" data-target="' + itemId + '">' + item.title + '</button>';
               html += '<div class="drive-unlocked" id="' + itemId + '">';
@@ -668,40 +709,57 @@
         root.innerHTML = html;
       }
 
+      /* ---------- نمایش دسته‌بندی‌ها ---------- */
       renderCategories('trainingsRoot', TRAINING_CATEGORIES, 't_');
       renderCategories('quizzesRoot', QUIZ_CATEGORIES, 'q_');
 
+      /* ---------- نمایش فایل‌های عمومی ---------- */
       var filesRoot = document.getElementById('filesRoot');
       var filesHtml = '';
+
       FILES.forEach(function (file) {
         filesHtml += '<a class="badge" href="' + file.link + '" target="_blank" rel="noopener noreferrer">' + file.title + '</a>';
       });
+
       filesRoot.innerHTML = filesHtml;
 
       document.querySelectorAll('.sub-accordion > summary').forEach(function (s) {
-        s.addEventListener('click', function (e) { e.stopPropagation(); });
+        s.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
       });
 
+      /* ---------- مدیریت رمز دسته‌بندی‌ها ---------- */
       var categoryPassMap = {};
-      TRAINING_CATEGORIES.forEach(function (cat, ci) { categoryPassMap['t_cat' + ci] = cat; });
-      QUIZ_CATEGORIES.forEach(function (cat, ci) { categoryPassMap['q_cat' + ci] = cat; });
+
+      TRAINING_CATEGORIES.forEach(function (cat, ci) {
+        categoryPassMap['t_cat' + ci] = cat;
+      });
+
+      QUIZ_CATEGORIES.forEach(function (cat, ci) {
+        categoryPassMap['q_cat' + ci] = cat;
+      });
 
       document.querySelectorAll('.lock-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var catId = btn.getAttribute('data-cat');
           var cat = categoryPassMap[catId];
+
           if (!cat) return;
+
           var lockBox = document.getElementById('lock_' + catId);
           var input = lockBox.querySelector('.lock-input');
           var msg = lockBox.querySelector('.lock-msg');
           var itemsBox = document.getElementById('items_' + catId);
 
           var val = normalizeDigits(input.value).trim();
+
           if (!val) {
             msg.className = 'lock-msg error';
             msg.textContent = 'لطفاً رمز دسته‌بندی را وارد کنید.';
             return;
           }
+
           if (val === String(cat.pass)) {
             lockBox.classList.add('hidden');
             itemsBox.classList.add('show');
@@ -721,59 +779,87 @@
         });
       });
 
+      /* ---------- عملکرد دکمه‌های مشاهده و دانلود ---------- */
       document.querySelectorAll('.training-btn').forEach(function (btn) {
         var targetId = btn.getAttribute('data-target');
         var box = document.getElementById(targetId);
+
         if (!box) return;
+
         var viewLink = box.querySelector('.drive-link.view');
         var downloadLink = box.querySelector('.drive-link.download');
+
         if (viewLink) {
           var driveId = getDriveId(viewLink.href);
+
           if (driveId) {
             downloadLink.href = 'https://drive.google.com/uc?export=download&id=' + driveId;
           }
         }
+
         btn.addEventListener('click', function () {
           var isOpen = box.classList.contains('show');
+
           document.querySelectorAll('.drive-unlocked.show').forEach(function (b) {
             if (b !== box) b.classList.remove('show');
           });
-          if (isOpen) box.classList.remove('show');
-          else box.classList.add('show');
+
+          if (isOpen) {
+            box.classList.remove('show');
+          } else {
+            box.classList.add('show');
+          }
         });
       });
+
     })();
 
     /* ---------- پنجره رمز همکاران ---------- */
     (function () {
       var TEAM_PASSWORD = 'imo';
       var TEAM_URL = '../team/index.html';
+
       var teamLink = document.getElementById('teamLink');
       var overlay = document.getElementById('teamModal');
       var form = document.getElementById('teamPwdForm');
       var input = document.getElementById('teamPwdInput');
       var cancel = document.getElementById('teamPwdCancel');
       var error = document.getElementById('teamPwdError');
+
       if (!teamLink || !overlay || !form) return;
 
       function openModal(e) {
         if (e) e.preventDefault();
+
         error.hidden = true;
         input.value = '';
         overlay.hidden = false;
-        setTimeout(function () { input.focus(); }, 60);
+
+        setTimeout(function () {
+          input.focus();
+        }, 60);
       }
+
       function closeModal() {
         overlay.hidden = true;
         input.value = '';
         error.hidden = true;
       }
+
       teamLink.addEventListener('click', openModal);
       cancel.addEventListener('click', closeModal);
-      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeModal();
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+
         if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
           window.location.href = TEAM_URL;
         } else {
