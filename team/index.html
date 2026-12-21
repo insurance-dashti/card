@@ -258,6 +258,83 @@
       box-shadow: 0 6px 14px rgba(201,154,61,.38);
     }
 
+    /* ---------- بخش فرصت سرمایه‌گذاری (مطابق صفحه اصلی) ---------- */
+    .section {
+      margin-top: 16px;
+      padding: 21px 0;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      color: var(--purple) !important;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--gold);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      direction: rtl;
+    }
+
+    .gallery-item {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: clamp(120px, 35vw, 240px);
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .gallery-item > a {
+      display: block;
+      height: 100%;
+    }
+
+    .gallery-item figcaption {
+      padding: 0 4px 10px;
+      color: var(--text-silver);
+      font-size: .95rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .gallery-item figcaption a {
+      display: block;
+      padding: 10px 4px 8px;
+      color: var(--text-green) !important;
+      text-decoration: none;
+    }
+
+    .gallery-item figcaption a:hover {
+      color: var(--gold) !important;
+      text-decoration: underline;
+    }
+
     .accordion {
       grid-column: 1 / -1;
       background: rgba(198,161,91,.14);
@@ -437,16 +514,36 @@
         </div>
       </a>
 
-      <!-- فرصت سرمایه‌گذاری -->
-      <div class="btn full about-style inv-card">
-        <div class="btn-text">
-          فرصت سرمایه‌گذاری
-          <div class="sub-btns">
-            <a href="../count/index.html">کانتر</a>
-            <a href="../zendegi/index.html">طلا و نقره</a>
-          </div>
+      <!-- بخش فرصت سرمایه‌گذاری (مطابق صفحه اصلی) -->
+      <section class="section" style="grid-column: 1 / -1;">
+        <h2 class="section-title">فرصت سرمایه‌گذاری</h2>
+
+        <div class="gallery">
+
+          <!-- طرح طلا و نقره -->
+          <figure class="gallery-item">
+            <figcaption>
+              <a href="../zendegi/index.html">طلا و نقره</a>
+            </figcaption>
+
+            <a href="../zendegi/index.html" aria-label="مشاهده طرح طلا و نقره">
+              <img src="../gands.png" alt="طرح سرمایه‌گذاری طلا و نقره">
+            </a>
+          </figure>
+
+          <!-- طرح کانتر -->
+          <figure class="gallery-item">
+            <figcaption>
+              <a href="../count/index.html">کانتر</a>
+            </figcaption>
+
+            <a href="../count/index.html" aria-label="مشاهده طرح بیمه کانتر">
+              <img src="../gallery-1.png" alt="طرح بیمه کانتر">
+            </a>
+          </figure>
+
         </div>
-      </div>
+      </section>
 
       <a href="../insurance/index.html" class="btn gold">
         <div class="btn-text">
