@@ -307,18 +307,23 @@
       grid-column: 1 / -1;
     }
 
-    /* دکمه محصولات و خدمات بیمه‌ای */
+    /* دکمه محصولات و خدمات بیمه‌ای — راست‌چین */
     .insurance-btn {
       flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
       gap: 2px;
       min-height: 66px;
-      text-align: center;
+      text-align: right;
       line-height: 1.6;
+      padding: 12px 18px;
     }
 
     .insurance-btn .insurance-title {
+      display: block;
       font-weight: 800;
       font-size: .98rem;
+      color: var(--green) !important;
     }
 
     .insurance-btn small {
@@ -785,7 +790,7 @@
 
     <!-- بخش محصولات و خدمات بیمه‌ای -->
     <section class="section">
-      <a href="https://mooyrag.ir/" class="btn gold full insurance-btn" target="_blank" rel="noopener noreferrer">
+      <a href="https://filemall.ir/insurance/" class="btn gold full insurance-btn" target="_blank" rel="noopener noreferrer">
         <span class="insurance-title">محصولات و خدمات بیمه‌ای</span>
         <small>مشاهده انواع بیمه‌ها و تمام شرکت‌ها</small>
       </a>
