@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="فرم ثبت بیمه‌های فعلی و نیازسنجی بیمه مشتریان - مشاوران بیمه مویرگ">
+  <meta name="theme-color" content="#c8c8cc">
+  <title>فرم ثبت بیمه‌های فعلی و نیازسنجی | مشاوران بیمه مویرگ</title>
+
+  <style>
+    :root {
+      --silver: #c8c8cc;
+      --silver-light: #e6e6ea;
+      --silver-dark: #8d8d96;
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --purple-light: #8b5aa5;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --gold-dark: #8a6316;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+      --muted: #666673;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
+        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
+        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
+        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
+        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
+        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
+      animation: softShine 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes softShine {
+      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(100% - 24px, 900px);
+      margin: auto;
+    }
+
+    /* ---------- نوار منوی بالا ---------- */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(198,161,91,.12);
+      border-bottom: 1px solid rgba(198,161,91,.40);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    .nav-list li { flex: 1; display: flex; }
+
+    .nav-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 4px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text-green);
+      border-radius: 12px;
+      line-height: 1.5;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-link:hover { background: rgba(198,161,91,.22); }
+
+    .nav-link.active {
+      color: var(--gold);
+      font-weight: 800;
+      background: rgba(198,161,91,.22);
+      box-shadow: inset 0 -3px 0 var(--gold);
+    }
+
+    @media (max-width: 430px) {
+      .nav-link { font-size: .76rem; padding: 10px 2px; }
+    }
+
+    header { padding: 22px 0 14px; }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 0 auto 10px;
+      direction: ltr;
+    }
+
+    .brand-company {
+      flex: 1;
+      text-align: left;
+      direction: rtl;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -.4px;
+    }
+
+    .brand-row .logo-wrap {
+      flex: 0 0 92px;
+      width: 92px;
+      height: 92px;
+      margin: 0;
+      order: 2;
+      display: grid;
+      place-items: center;
+      background: transparent;
+    }
+
+    .logo { width: 88%; height: 88%; object-fit: contain; }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+      color: var(--green);
+      margin: 14px 0 12px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    /* لیست راهنما */
+    .guide-list {
+      list-style: none;
+      margin: 0 auto 20px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      max-width: 720px;
+    }
+
+    .guide-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: .86rem;
+      line-height: 1.95;
+      color: var(--text-purple);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .step-num {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #fff;
+      font-weight: 800;
+      font-size: .78rem;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(201,154,61,.38);
+      line-height: 1;
+    }
+
+    main { padding: 8px 0 42px; }
+
+    /* بنر هدیه */
+    .incentive-banner {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: .92rem;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(201,154,61,.38);
+      border: 1px solid rgba(255,255,255,.4);
+      text-shadow: 0 1px 3px rgba(0,0,0,.25);
+      animation: pulseGold 2.5s ease-in-out infinite;
+      line-height: 1.7;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); box-shadow: 0 6px 18px rgba(201,154,61,.38); }
+      50% { transform: scale(1.015); box-shadow: 0 10px 26px rgba(201,154,61,.55); }
+    }
+
+    /* بخش‌ها بدون پس‌زمینه و کادر */
+    .personal-box,
+    .request-box {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin-bottom: 24px;
+    }
+
+    .box-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .box-title::before {
+      content: "";
+      width: 4px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .personal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .form-field { display: grid; gap: 6px; }
+    .form-field.full-width { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--green);
+    }
+
+    .form-field input,
+    .cell-input,
+    .cell-date,
+    .custom-title-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.78);
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--green);
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .form-field input::placeholder,
+    .cell-input::placeholder,
+    .cell-date::placeholder,
+    .custom-title-input::placeholder {
+      color: #8c8c98;
+      font-size: .82rem;
+    }
+
+    .form-field input:focus,
+    .cell-input:focus,
+    .cell-date:focus,
+    .custom-title-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(201,154,61,.20);
+    }
+
+    /* جدول بیمه‌ها (طلایی) */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(198,161,91,.65);
+      background: rgba(255,255,255,.45);
+      margin-bottom: 16px;
+    }
+
+    table.insurance-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: center;
+    }
+
+    table.insurance-table thead th {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #4d3410;
+      padding: 12px 8px;
+      font-size: .88rem;
+      font-weight: 800;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--gold-dark);
+      text-shadow: 0 1px 0 rgba(255,255,255,.35);
+    }
+
+    table.insurance-table tbody tr {
+      border-bottom: 1px solid rgba(198,161,91,.35);
+      transition: background .15s ease;
+    }
+
+    table.insurance-table tbody tr:nth-child(odd) { background: rgba(255,255,255,.55); }
+    table.insurance-table tbody tr:nth-child(even) { background: rgba(198,161,91,.11); }
+    table.insurance-table tbody tr:hover { background: rgba(198,161,91,.24); }
+
+    table.insurance-table td {
+      padding: 9px 7px;
+      font-size: .86rem;
+      vertical-align: middle;
+      color: var(--text-green);
+    }
+
+    .insurance-title {
+      text-align: right;
+      font-weight: 700;
+      min-width: 190px;
+      color: var(--green);
+      padding-right: 12px !important;
+    }
+
+    .cell-input { width: 120px; padding: 7px 8px; font-size: .82rem; }
+    .cell-date  { width: 130px; padding: 7px 8px; font-size: .82rem; }
+
+    .checkbox-cell input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* دکمه حذف ردیف */
+    .delete-btn {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(198,40,40,.12);
+      color: #b71c1c;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+      transition: .15s;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .delete-btn:hover { background: rgba(198,40,40,.3); }
+
+    /* انتخاب تاریخ (روز و ماه) */
+    .date-selects {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .date-selects select {
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.78);
+      font-family: inherit;
+      font-size: .8rem;
+      color: var(--text-green);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .date-selects select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,154,61,.2);
+    }
+
+    .date-day { width: 56px; }
+    .date-month { width: 82px; }
+
+    /* دکمه افزودن سایر بیمه‌ها */
+    .add-other-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--gold);
+      background: rgba(201,154,61,.14);
+      color: var(--purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .92rem;
+      cursor: pointer;
+      transition: .2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .add-other-btn:hover {
+      background: rgba(201,154,61,.26);
+      transform: translateY(-1px);
+    }
+
+    .custom-title-input {
+      width: 155px;
+      padding: 7px 8px;
+      font-size: .82rem;
+      border-style: dashed;
+    }
+
+    /* دکمه‌های ارسال و کپی */
+    .submit-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .form-submit {
+      flex: 1;
+      min-width: 220px;
+      min-height: 52px;
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .96rem;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 4px 12px rgba(201,154,61,.28);
+    }
+
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
+    .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+
+    .btn-copy {
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background: rgba(255,255,255,.65);
+      color: var(--green);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .btn-copy:hover { background: #fff; }
+
+    .form-message {
+      margin: 12px 0 0;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .form-message.success {
+      display: block;
+      background: rgba(23,107,67,.12);
+      border: 1px solid rgba(23,107,67,.38);
+      color: var(--text-green);
+    }
+
+    .form-message.error {
+      display: block;
+      background: rgba(198,40,40,.09);
+      border: 1px solid rgba(198,40,40,.32);
+      color: #b71c1c;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-silver);
+      font-size: .78rem;
+      padding: 4px 0 30px;
+    }
+
+    /* پنجره رمز عبور همکاران */
+    .pwd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20,20,25,.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .pwd-overlay[hidden] { display: none; }
+
+    .pwd-box {
+      width: min(100%, 360px);
+      background: linear-gradient(160deg, #f7f7f9, #ececf0);
+      border: 1.5px solid rgba(198,161,91,.65);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,.30);
+      text-align: center;
+      animation: pwdPop .22s ease;
+    }
+
+    @keyframes pwdPop {
+      from { opacity: 0; transform: translateY(10px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pwd-box h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--text-green); }
+    .pwd-box .pwd-desc { margin: 0 0 14px; font-size: .84rem; line-height: 1.9; color: var(--text-purple); }
+
+    .pwd-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: #fff;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--text-green);
+      text-align: center;
+      outline: none;
+    }
+
+    .pwd-actions { display: flex; gap: 10px; margin-top: 14px; }
+
+    .pwd-actions button {
+      flex: 1;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .pwd-actions button[type="submit"] {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+    }
+
+    #teamPwdCancel {
+      background: rgba(198,161,91,.14);
+      border: 1px solid rgba(198,161,91,.50);
+      color: var(--text-green);
+    }
+
+    .pwd-error { margin: 10px 0 0; font-size: .8rem; font-weight: 700; color: #b71c1c; }
+
+    /* پنجره هدیه کانتر */
+    .counter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(20,20,25,.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .counter-overlay[hidden] { display: none; }
+
+    .counter-box {
+      width: min(100%, 500px);
+      background: linear-gradient(160deg, #ffffff, #f7f4ea);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      position: relative;
+      text-align: center;
+      animation: counterPop .3s ease;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    @keyframes counterPop {
+      from { opacity: 0; transform: scale(.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .counter-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(198,161,91,.2);
+      color: var(--purple);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      transition: .15s ease;
+    }
+
+    .counter-close:hover { background: rgba(198,161,91,.4); }
+
+    .counter-icon {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+      animation: iconBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .counter-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .counter-desc {
+      margin: 0 0 16px;
+      font-size: .86rem;
+      line-height: 1.85;
+      color: var(--text-purple);
+      font-weight: 600;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      text-align: right;
+    }
+
+    .counter-grid .form-field label {
+      font-size: .8rem;
+      color: var(--green);
+    }
+
+    .counter-grid .form-field input {
+      padding: 9px 11px;
+      font-size: .86rem;
+    }
+
+    .counter-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .counter-submit {
+      flex: 1;
+      min-width: 160px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 4px 12px rgba(201,154,61,.35);
+    }
+
+    .counter-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.45); }
+    .counter-submit:disabled { opacity: .65; cursor: not-allowed; }
+
+    .counter-skip {
+      flex: 1;
+      min-width: 120px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(198,161,91,.6);
+      background: rgba(255,255,255,.7);
+      color: var(--text-purple);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .counter-skip:hover { background: rgba(198,161,91,.2); }
+
+    .counter-message {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: .84rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .counter-message.success {
+      display: block;
+      background: rgba(23,107,67,.12);
+      border: 1px solid rgba(23,107,67,.38);
+      color: var(--text-green);
+    }
+
+    .counter-message.error {
+      display: block;
+      background: rgba(198,40,40,.09);
+      border: 1px solid rgba(198,40,40,.32);
+      color: #b71c1c;
+    }
+
+    @media (max-width: 600px) {
+      .brand-company { font-size: 1.1rem; }
+      .custom-title-input { width: 100%; }
+      .guide-list li { font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- نوار منوی بالا -->
+  <nav class="top-nav" aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="#" id="teamLink">همکاران</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-company">مشاوران بیمه مویرگ</div>
+        <div class="logo-wrap">
+          <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
+        </div>
+      </div>
+      <p class="page-subtitle">بیمه‌های فعلی خود را ثبت کنید، نیازهای بیمه‌ای خود را اعلام کنید</p>
+
+      <ol class="guide-list">
+        <li>
+          <span class="step-num">۱</span>
+          <span>بیمه‌هایی که در حال حاضر دارید و از آن‌ها استفاده می‌کنید را در جدول‌های زیر وارد کنید: نام شرکت بیمه و تاریخ اتمام (روز و ماه) — برای بیمه‌های زندگی به‌جای تاریخ، تعداد سال پرداخت را وارد کنید.</span>
+        </li>
+        <li>
+          <span class="step-num">۲</span>
+          <span>اگر به بیمه‌ای نیاز دارید، در ستون «نیاز دارم» تیک بزنید. اگر بیمه موردنظر شما در لیست نیست، با دکمه «افزودن سایر بیمه‌ها» آن را به لیست اضافه کرده و سپس تیک «نیاز دارم» را بزنید.</span>
+        </li>
+        <li>
+          <span class="step-num">۳</span>
+          <span>با تکمیل این فرم، یک بیمه‌نامه کانتر به‌صورت رایگان از ما هدیه دریافت می‌کنید.</span>
+        </li>
+      </ol>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- بنر هدیه بیمه کانتر رایگان -->
+    <div class="incentive-banner">
+      🎁 هدیه ویژه: با تکمیل این فرم، یک بیمه‌نامه کانتر به‌صورت رایگان برای شما صادر می‌شود!
+    </div>
+
+    <!-- مشخصات فردی -->
+    <section class="personal-box">
+      <h2 class="box-title">مشخصات فردی</h2>
+      <div class="personal-grid">
+        <div class="form-field">
+          <label for="fullName">نام و نام خانوادگی *</label>
+          <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">شماره همراه *</label>
+          <input type="tel" id="phone" name="phone" placeholder="09131527153" inputmode="tel" autocomplete="tel" required>
+        </div>
+      </div>
+    </section>
+
+    <!-- فرم بیمه‌های زندگی (جداگانه) -->
+    <section class="request-box">
+      <h2 class="box-title">بیمه‌های زندگی و سرمایه‌گذاری</h2>
+      <div class="table-wrapper">
+        <table class="insurance-table">
+          <thead>
+            <tr>
+              <th>نوع بیمه</th>
+              <th>نام شرکت</th>
+              <th>تعداد سال پرداخت</th>
+              <th>نیاز دارم</th>
+            </tr>
+          </thead>
+          <tbody id="lifeRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- فرم سایر بیمه‌ها -->
+    <section class="request-box">
+      <h2 class="box-title">سایر بیمه‌ها</h2>
+
+      <div class="table-wrapper">
+        <table class="insurance-table">
+          <thead>
+            <tr>
+              <th>نوع بیمه</th>
+              <th>نام شرکت</th>
+              <th>تاریخ اتمام</th>
+              <th>نیاز دارم</th>
+            </tr>
+          </thead>
+          <tbody id="insuranceRows"></tbody>
+        </table>
+      </div>
+
+      <button type="button" class="add-other-btn" id="addOtherBtn">
+        + افزودن سایر بیمه‌ها
+      </button>
+
+      <div class="submit-area">
+        <button type="button" class="form-submit" id="submitBtn">ثبت و ارسال اطلاعات</button>
+        <button type="button" class="btn-copy" id="copyBtn">کپی خلاصه فرم</button>
+      </div>
+
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
+
+  <!-- پنجره رمز عبور همکاران -->
+  <div class="pwd-overlay" id="teamModal" hidden>
+    <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+      <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
+      <p class="pwd-desc">برای دسترسی به این بخش، رمز عبور را وارد کنید.</p>
+      <form id="teamPwdForm" novalidate>
+        <input type="password" id="teamPwdInput" placeholder="رمز عبور" autocomplete="off" required>
+        <div class="pwd-actions">
+          <button type="submit">ورود</button>
+          <button type="button" id="teamPwdCancel">انصراف</button>
+        </div>
+        <p class="pwd-error" id="teamPwdError" hidden>رمز عبور نادرست است.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- پنجره هدیه بیمه کانتر رایگان -->
+  <div class="counter-overlay" id="counterModal" hidden>
+    <div class="counter-box" role="dialog" aria-modal="true" aria-labelledby="counterTitle">
+      <button type="button" class="counter-close" id="counterClose" aria-label="بستن">×</button>
+      <div class="counter-icon">🎁</div>
+      <h2 class="counter-title" id="counterTitle">صدور رایگان بیمه‌نامه کانتر</h2>
+      <p class="counter-desc">
+        اطلاعات فرم شما با موفقیت ثبت شد ✅<br>
+        برای صدور رایگان بیمه‌نامه کانتر، لطفاً اطلاعات زیر را تکمیل کنید:
+      </p>
+      <form id="counterForm" novalidate>
+        <div class="counter-grid">
+          <div class="form-field">
+            <label for="counterNationalId">کد ملی *</label>
+            <input type="text" id="counterNationalId" inputmode="numeric" placeholder="۱۰ رقم" required>
+          </div>
+          <div class="form-field">
+            <label for="counterJob">شغل *</label>
+            <input type="text" id="counterJob" placeholder="مثلاً: کارمند" required>
+          </div>
+          <div class="form-field">
+            <label for="counterBirthdate">تاریخ تولد *</label>
+            <input type="text" id="counterBirthdate" placeholder="مثلاً 1370/05/12" required>
+          </div>
+          <div class="form-field">
+            <label for="counterPostalCode">کدپستی *</label>
+            <input type="text" id="counterPostalCode" inputmode="numeric" placeholder="۱۰ رقم" required>
+          </div>
+          <div class="form-field full-width">
+            <label for="counterAddress">آدرس *</label>
+            <input type="text" id="counterAddress" placeholder="استان، شهر، خیابان..." required>
+          </div>
+        </div>
+        <div class="counter-actions">
+          <button type="submit" class="counter-submit" id="counterSubmitBtn">صدور بیمه کانتر</button>
+          <button type="button" class="counter-skip" id="counterSkipBtn">فعلاً نه، بستن</button>
+        </div>
+        <p class="counter-message" id="counterMessage"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       آدرس Google Apps Script
+       ============================================================ */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec";
+
+    /* ============================================================
+       بیمه‌های زندگی (فرم بالا)
+       ============================================================ */
+    const LIFE_INSURANCES = [
+      "بیمه عمر و سرمایه‌گذاری",
+      "بیمه زندگی و سرمایه‌گذاری طلا",
+      "بیمه زندگی و سرمایه‌گذاری نقره"
+    ];
+
+    /* ============================================================
+       بیمه‌های غیر زندگی (فرم پایین) - همه ساده
+       آتش‌سوزی و مسئولیت بعد از درمان تکمیلی
+       ============================================================ */
+    const MAIN_INSURANCES = [
+      "بیمه شخص ثالث خودرو",
+      "بیمه شخص ثالث موتور",
+      "بیمه بدنه خودرو",
+      "بیمه درمان تکمیلی",
+      "بیمه آتش‌سوزی",
+      "بیمه مسئولیت",
+      "بیمه حوادث",
+      "بیمه مسافرتی",
+      "بیمه مهندسی",
+      "بیمه باربری"
+    ];
+
+    const lifeTbody = document.getElementById("lifeRows");
+    const tbody = document.getElementById("insuranceRows");
+
+    /* ============================================================
+       سلکت‌های روز و ماه
+       ============================================================ */
+    const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+    const MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+
+    function dateSelectsHTML() {
+      let html = '<div class="date-selects">';
+      html += '<select class="date-day" aria-label="روز">';
+      html += '<option value="">روز</option>';
+      DAYS.forEach(d => { html += `<option value="${d}">${d}</option>`; });
+      html += '</select>';
+      html += '<select class="date-month" aria-label="ماه">';
+      html += '<option value="">ماه</option>';
+      MONTHS.forEach(m => { html += `<option value="${m}">${m}</option>`; });
+      html += '</select>';
+      html += '</div>';
+      return html;
+    }
+
+    /* ============================================================
+       ساخت ردیف‌های بیمه‌های زندگی
+       ============================================================ */
+    LIFE_INSURANCES.forEach((title) => {
+      const tr = document.createElement("tr");
+      tr.dataset.title = title;
+      tr.innerHTML = `
+        <td class="insurance-title">${title}</td>
+        <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
+        <td><input type="text" class="cell-input" data-field="years" placeholder="تعداد سال (مثلاً 5)"></td>
+        <td class="checkbox-cell"><input type="checkbox" data-field="wants"></td>
+      `;
+      lifeTbody.appendChild(tr);
+    });
+
+    /* ============================================================
+       ساخت ردیف‌های بیمه‌های غیر زندگی (همه ساده)
+       ============================================================ */
+    MAIN_INSURANCES.forEach((title) => {
+      const tr = document.createElement("tr");
+      tr.dataset.type = "normal";
+      tr.dataset.title = title;
+      tr.innerHTML = `
+        <td class="insurance-title">${title}</td>
+        <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
+        <td>${dateSelectsHTML()}</td>
+        <td class="checkbox-cell"><input type="checkbox" data-field="wants"></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    /* ============================================================
+       افزودن ردیف سایر بیمه‌ها (با دکمه ❌ برای حذف)
+       ============================================================ */
+    const addOtherBtn = document.getElementById("addOtherBtn");
+    addOtherBtn.addEventListener("click", () => {
+      const tr = document.createElement("tr");
+      tr.dataset.type = "custom";
+      tr.dataset.title = "سایر بیمه‌ها";
+      tr.innerHTML = `
+        <td class="insurance-title">
+          <input type="text" class="custom-title-input" data-field="customTitle" placeholder="نام بیمه دیگر...">
+        </td>
+        <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
+        <td>${dateSelectsHTML()}</td>
+        <td class="checkbox-cell">
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+            <input type="checkbox" data-field="wants">
+            <button type="button" class="delete-btn">❌</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+
+      tr.querySelector(".delete-btn").addEventListener("click", () => {
+        tr.remove();
+      });
+
+      tr.querySelector(".custom-title-input").focus();
+    });
+
+    /* ============================================================
+       خواندن تاریخ از سلکت‌ها
+       ============================================================ */
+    function getRowDate(tr) {
+      const daySel = tr.querySelector(".date-day");
+      const monthSel = tr.querySelector(".date-month");
+      if (!daySel || !monthSel) return "";
+      const day = daySel.value;
+      const month = monthSel.value;
+      if (!day && !month) return "";
+      return `${day || "-"}/${month || "-"}`;
+    }
+
+    /* ============================================================
+       جمع‌آوری اطلاعات فرم
+       ============================================================ */
+    function collectFormData() {
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const items = [];
+
+      // بیمه‌های زندگی
+      lifeTbody.querySelectorAll("tr").forEach((tr) => {
+        const title = tr.dataset.title;
+        const company = tr.querySelector('[data-field="company"]').value.trim();
+        const years = tr.querySelector('[data-field="years"]').value.trim();
+        const wants = tr.querySelector('[data-field="wants"]').checked;
+
+        if (!company && !years && !wants) return;
+        items.push(
+          `${title} | شرکت: ${company || "-"} | تعداد سال پرداخت: ${years || "-"} | نیاز دارم: ${wants ? "بله" : "خیر"}`
+        );
+      });
+
+      // بیمه‌های غیر زندگی
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        const type = tr.dataset.type;
+
+        if (type === "normal" || type === "custom") {
+          let title;
+          if (type === "normal") {
+            title = tr.dataset.title;
+          } else {
+            title = tr.querySelector('[data-field="customTitle"]').value.trim();
+          }
+          const company = tr.querySelector('[data-field="company"]').value.trim();
+          const date = getRowDate(tr);
+          const wantsEl = tr.querySelector('[data-field="wants"]');
+          const wants = wantsEl ? wantsEl.checked : false;
+
+          if (!title && !company && !date && !wants) return;
+          items.push(
+            `${type === "custom" ? "سایر: " : ""}${title || "نامشخص"} | شرکت: ${company || "-"} | تاریخ اتمام: ${date || "-"} | نیاز دارم: ${wants ? "بله" : "خیر"}`
+          );
+        }
+      });
+
+      const summaryText =
+        `📋 خلاصه فرم ثبت بیمه‌ها\n` +
+        `نام و نام خانوادگی: ${fullName}\n` +
+        `شماره همراه: ${phone}\n` +
+        `------------------------------\n` +
+        (items.length ? items.join("\n") : "هیچ موردی ثبت نشده است.");
+
+      return { fullName, phone, items, summaryText };
+    }
+
+    /* ============================================================
+       کپی خلاصه
+       ============================================================ */
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const { summaryText, fullName, phone, items } = collectFormData();
+      if (!fullName || !phone) {
+        showMessage("برای کپی خلاصه، لطفاً حداقل نام و شماره همراه را وارد کنید.", "error");
+        return;
+      }
+      if (items.length === 0) {
+        showMessage("هنوز هیچ بیمه‌ای در جدول پر یا انتخاب نشده است.", "error");
+        return;
+      }
+      navigator.clipboard.writeText(summaryText).then(() => {
+        showMessage("خلاصه فرم با موفقیت کپی شد. می‌توانید آن را در واتساپ یا تلگرام ارسال کنید. ✅", "success");
+      }).catch(() => {
+        showMessage("کپی خودکار انجام نشد.", "error");
+      });
+    });
+
+    /* ============================================================
+       ثبت اولیه فرم + باز کردن پنجره کانتر
+       ============================================================ */
+    const submitBtn = document.getElementById("submitBtn");
+    const formMessage = document.getElementById("formMessage");
+    let lastSubmission = null;
+
+    submitBtn.addEventListener("click", () => {
+      const data = collectFormData();
+
+      if (!data.fullName || data.fullName.length < 3) {
+        showMessage("لطفاً نام و نام خانوادگی خود را کامل وارد کنید.", "error");
+        return;
+      }
+
+      const normalizedPhone = data.phone
+        .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        .replace(/[^0-9]/g, "");
+
+      if (normalizedPhone.length < 10) {
+        showMessage("شماره همراه معتبر نیست. لطفاً شماره را کامل وارد کنید.", "error");
+        return;
+      }
+
+      if (data.items.length === 0) {
+        showMessage("لطفاً حداقل یک بیمه (وضعیت یا نیاز) را در جدول مشخص کنید.", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "در حال ثبت...";
+
+      const payload = {
+        fullName: data.fullName,
+        phone: data.phone,
+        type: "insurance",
+        insurances: data.items,
+        summary: data.summaryText
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }
+      })
+        .then(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "ثبت و ارسال اطلاعات";
+          showMessage("اطلاعات شما با موفقیت ثبت شد. به‌زودی برای هماهنگی با شما تماس می‌گیریم. ✅", "success");
+          lastSubmission = payload;
+          openCounterModal();
+        })
+        .catch(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "ثبت و ارسال اطلاعات";
+          showMessage("خطا در ثبت اطلاعات. لطفاً اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.", "error");
+        });
+    });
+
+    function showMessage(text, type) {
+      formMessage.textContent = text;
+      formMessage.className = "form-message " + type;
+    }
+
+    /* ============================================================
+       پنجره کانتر
+       ============================================================ */
+    const counterModal = document.getElementById("counterModal");
+    const counterForm = document.getElementById("counterForm");
+    const counterMessage = document.getElementById("counterMessage");
+    const counterSubmitBtn = document.getElementById("counterSubmitBtn");
+    const counterSkipBtn = document.getElementById("counterSkipBtn");
+    const counterCloseBtn = document.getElementById("counterClose");
+
+    function openCounterModal() {
+      counterMessage.className = "counter-message";
+      counterMessage.textContent = "";
+      counterForm.reset();
+      counterSubmitBtn.disabled = false;
+      counterSubmitBtn.textContent = "صدور بیمه کانتر";
+      counterModal.hidden = false;
+      setTimeout(() => document.getElementById("counterNationalId").focus(), 80);
+    }
+
+    function closeCounterModal() {
+      counterModal.hidden = true;
+      counterMessage.className = "counter-message";
+      counterMessage.textContent = "";
+    }
+
+    function showCounterMessage(text, type) {
+      counterMessage.textContent = text;
+      counterMessage.className = "counter-message " + type;
+    }
+
+    counterSkipBtn.addEventListener("click", closeCounterModal);
+    counterCloseBtn.addEventListener("click", closeCounterModal);
+    counterModal.addEventListener("click", (e) => {
+      if (e.target === counterModal) closeCounterModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !counterModal.hidden) closeCounterModal();
+    });
+
+    counterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!lastSubmission) return;
+
+      const nationalId = document.getElementById("counterNationalId").value.trim();
+      const job = document.getElementById("counterJob").value.trim();
+      const birthdate = document.getElementById("counterBirthdate").value.trim();
+      const address = document.getElementById("counterAddress").value.trim();
+      const postalCode = document.getElementById("counterPostalCode").value.trim();
+
+      if (!nationalId || !job || !birthdate || !address || !postalCode) {
+        showCounterMessage("لطفاً تمام فیلدها را تکمیل کنید.", "error");
+        return;
+      }
+
+      counterSubmitBtn.disabled = true;
+      counterSubmitBtn.textContent = "در حال صدور...";
+
+      const counterPayload = {
+        ...lastSubmission,
+        type: "counter",
+        counter: { nationalId, job, birthdate, address, postalCode },
+        summary:
+          lastSubmission.summary +
+          `\n------------------------------\n` +
+          `🎁 درخواست بیمه کانتر رایگان:\n` +
+          `کد ملی: ${nationalId}\n` +
+          `شغل: ${job}\n` +
+          `تاریخ تولد: ${birthdate}\n` +
+          `آدرس: ${address}\n` +
+          `کدپستی: ${postalCode}`
+      };
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify(counterPayload),
+        headers: { "Content-Type": "text/plain;charset=utf-8" }
+      })
+        .then(() => {
+          counterSubmitBtn.disabled = false;
+          counterSubmitBtn.textContent = "صدور بیمه کانتر";
+          showCounterMessage("بیمه‌نامه کانتر شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم. ✅", "success");
+          setTimeout(() => {
+            closeCounterModal();
+            counterForm.reset();
+          }, 2200);
+        })
+        .catch(() => {
+          counterSubmitBtn.disabled = false;
+          counterSubmitBtn.textContent = "صدور بیمه کانتر";
+          showCounterMessage("خطا در ثبت. لطفاً دوباره تلاش کنید.", "error");
+        });
+    });
+
+    /* ============================================================
+       پنجره رمز همکاران
+       ============================================================ */
+    (function () {
+      var TEAM_PASSWORD = "imo";
+      var TEAM_URL = "../team/index.html";
+
+      var teamLink = document.getElementById("teamLink");
+      var overlay = document.getElementById("teamModal");
+      var form = document.getElementById("teamPwdForm");
+      var input = document.getElementById("teamPwdInput");
+      var cancel = document.getElementById("teamPwdCancel");
+      var error = document.getElementById("teamPwdError");
+
+      if (!teamLink || !overlay || !form) return;
+
+      function openModal(e) {
+        if (e) e.preventDefault();
+        error.hidden = true;
+        input.value = "";
+        overlay.hidden = false;
+        setTimeout(function () { input.focus(); }, 60);
+      }
+      function closeModal() {
+        overlay.hidden = true;
+        input.value = "";
+        error.hidden = true;
+      }
+
+      teamLink.addEventListener("click", openModal);
+      cancel.addEventListener("click", closeModal);
+      overlay.addEventListener("click", function (e) { if (e.target === overlay) closeModal(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !overlay.hidden) closeModal();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
+          window.location.href = TEAM_URL;
+        } else {
+          error.hidden = false;
+          input.select();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
