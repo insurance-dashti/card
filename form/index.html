@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="فرم ثبت بیمه‌های فعلی و نیازسنجی بیمه مشتریان - مشاوران بیمه مویرگ">
+  <meta name="description" content="فرم ثبت بیمه‌های فعلی مشتریان - مشاوران بیمه مویرگ">
   <meta name="theme-color" content="#c8c8cc">
-  <title>فرم ثبت بیمه‌های فعلی و نیازسنجی | مشاوران بیمه مویرگ</title>
+  <title>فرم ثبت بیمه‌های فعلی | مشاوران بیمه مویرگ</title>
 
   <style>
     :root {
@@ -23,6 +23,7 @@
       --text-purple: #69417f;
       --text-silver: #686872;
       --muted: #666673;
+      --border: rgba(90,78,110,.20);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -70,7 +71,6 @@
       margin: auto;
     }
 
-    /* ---------- نوار منوی بالا ---------- */
     .top-nav {
       position: sticky;
       top: 0;
@@ -156,67 +156,62 @@
 
     .page-subtitle {
       text-align: center;
-      font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+      font-size: clamp(1.25rem, 4.4vw, 1.65rem);
       color: var(--green);
       margin: 14px 0 12px;
       font-weight: 800;
       line-height: 1.5;
     }
 
-    /* لیست راهنما */
-    .guide-list {
-      list-style: none;
+    .guide-text {
+      text-align: center;
+      font-size: .86rem;
+      line-height: 2;
+      color: var(--text-purple);
+      font-weight: 600;
       margin: 0 auto 20px;
-      padding: 0;
-      display: grid;
-      gap: 8px;
       max-width: 720px;
     }
 
-    .guide-list li {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-size: .86rem;
-      line-height: 1.95;
-      color: var(--text-purple);
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .step-num {
-      flex: 0 0 24px;
-      width: 24px;
-      height: 24px;
-      margin-top: 4px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #fff;
+    .guide-text strong {
+      color: var(--green);
       font-weight: 800;
-      font-size: .78rem;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 2px 6px rgba(201,154,61,.38);
-      line-height: 1;
+      font-size: .96rem;
     }
 
     main { padding: 8px 0 42px; }
 
-    /* بنر هدیه */
+    /* بنر هدیه — آیکون بزرگ‌تر و بیرون‌زده از بالا */
     .incentive-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #fff;
-      padding: 14px 18px;
+      padding: 20px 18px 14px;
       border-radius: 14px;
       font-weight: 800;
       font-size: .92rem;
       text-align: center;
       margin-bottom: 20px;
+      margin-top: 32px;
       box-shadow: 0 6px 18px rgba(201,154,61,.38);
       border: 1px solid rgba(255,255,255,.4);
       text-shadow: 0 1px 3px rgba(0,0,0,.25);
       animation: pulseGold 2.5s ease-in-out infinite;
       line-height: 1.7;
+      overflow: visible;
+    }
+
+    .gift-icon {
+      font-size: 4.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: -40px;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,.4));
+      transform: rotate(-8deg);
     }
 
     @keyframes pulseGold {
@@ -224,7 +219,6 @@
       50% { transform: scale(1.015); box-shadow: 0 10px 26px rgba(201,154,61,.55); }
     }
 
-    /* بخش‌ها بدون پس‌زمینه و کادر */
     .personal-box,
     .request-box {
       background: transparent;
@@ -238,8 +232,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 0 0 16px;
-      font-size: 1.05rem;
+      margin: 0 0 14px;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--purple);
     }
@@ -247,7 +241,7 @@
     .box-title::before {
       content: "";
       width: 4px;
-      height: 24px;
+      height: 22px;
       border-radius: 4px;
       background: var(--gold);
       flex-shrink: 0;
@@ -255,7 +249,7 @@
 
     .personal-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
@@ -270,7 +264,6 @@
 
     .form-field input,
     .cell-input,
-    .cell-date,
     .custom-title-input {
       width: 100%;
       padding: 10px 12px;
@@ -286,42 +279,39 @@
 
     .form-field input::placeholder,
     .cell-input::placeholder,
-    .cell-date::placeholder,
     .custom-title-input::placeholder {
       color: #8c8c98;
-      font-size: .82rem;
+      font-size: .78rem;
     }
 
     .form-field input:focus,
     .cell-input:focus,
-    .cell-date:focus,
     .custom-title-input:focus {
       border-color: var(--gold);
       background: #fff;
       box-shadow: 0 0 0 3px rgba(201,154,61,.20);
     }
 
-    /* جدول بیمه‌ها (طلایی) */
     .table-wrapper {
       overflow-x: auto;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid rgba(198,161,91,.65);
       background: rgba(255,255,255,.45);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     table.insurance-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
+      table-layout: fixed;
       text-align: center;
     }
 
     table.insurance-table thead th {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #4d3410;
-      padding: 12px 8px;
-      font-size: .88rem;
+      padding: 10px 4px;
+      font-size: .76rem;
       font-weight: 800;
       white-space: nowrap;
       border-bottom: 2px solid var(--gold-dark);
@@ -338,65 +328,53 @@
     table.insurance-table tbody tr:hover { background: rgba(198,161,91,.24); }
 
     table.insurance-table td {
-      padding: 9px 7px;
-      font-size: .86rem;
+      padding: 7px 4px;
+      font-size: .78rem;
       vertical-align: middle;
       color: var(--text-green);
     }
 
+    table.main-insurance-table .col-type    { width: 42%; }
+    table.main-insurance-table .col-company { width: 22%; }
+    table.main-insurance-table .col-date    { width: 36%; }
+
+    table.life-insurance-table .col-type    { width: 52%; }
+    table.life-insurance-table .col-company { width: 22%; }
+    table.life-insurance-table .col-date    { width: 26%; }
+
     .insurance-title {
       text-align: right;
       font-weight: 700;
-      min-width: 190px;
       color: var(--green);
-      padding-right: 12px !important;
+      padding-right: 8px !important;
+      line-height: 1.45;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .cell-input { width: 120px; padding: 7px 8px; font-size: .82rem; }
-    .cell-date  { width: 130px; padding: 7px 8px; font-size: .82rem; }
-
-    .checkbox-cell input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--gold);
-      cursor: pointer;
+    .cell-input {
+      width: 100%;
+      padding: 6px 5px;
+      font-size: .76rem;
+      border-radius: 8px;
     }
 
-    /* دکمه حذف ردیف */
-    .delete-btn {
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(198,40,40,.12);
-      color: #b71c1c;
-      font-weight: 900;
-      font-size: 1rem;
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-      line-height: 1;
-      transition: .15s;
-      padding: 0;
-      flex-shrink: 0;
-    }
-
-    .delete-btn:hover { background: rgba(198,40,40,.3); }
-
-    /* انتخاب تاریخ (روز و ماه) */
     .date-selects {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       justify-content: center;
       align-items: center;
     }
 
     .date-selects select {
-      padding: 6px 4px;
-      border-radius: 8px;
+      width: 100%;
+      padding: 5px 2px;
+      border-radius: 7px;
       border: 1.5px solid rgba(198,161,91,.55);
       background: rgba(255,255,255,.78);
       font-family: inherit;
-      font-size: .8rem;
+      font-size: .74rem;
       color: var(--text-green);
       outline: none;
       cursor: pointer;
@@ -407,20 +385,74 @@
       box-shadow: 0 0 0 2px rgba(201,154,61,.2);
     }
 
-    .date-day { width: 56px; }
-    .date-month { width: 82px; }
+    .date-day   { max-width: 46px; }
+    .date-month { max-width: 66px; }
 
-    /* دکمه افزودن سایر بیمه‌ها */
+    .year-select {
+      width: 100%;
+      max-width: 70px;
+      margin: 0 auto;
+      padding: 5px 3px;
+      border-radius: 7px;
+      border: 1.5px solid rgba(198,161,91,.55);
+      background: rgba(255,255,255,.78);
+      font-family: inherit;
+      font-size: .74rem;
+      color: var(--text-green);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .year-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201,154,61,.2);
+    }
+
+    .custom-title-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .custom-title-input {
+      flex: 1;
+      min-width: 0;
+      width: auto;
+      padding: 6px 5px;
+      font-size: .76rem;
+      border-radius: 8px;
+      border-style: dashed;
+    }
+
+    .delete-btn {
+      flex: 0 0 22px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(198,40,40,.12);
+      color: #b71c1c;
+      font-weight: 900;
+      font-size: .82rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+      transition: .15s;
+      padding: 0;
+    }
+
+    .delete-btn:hover { background: rgba(198,40,40,.3); }
+
     .add-other-btn {
       width: 100%;
-      min-height: 48px;
-      border-radius: 14px;
+      min-height: 46px;
+      border-radius: 12px;
       border: 1.5px dashed var(--gold);
       background: rgba(201,154,61,.14);
       color: var(--purple);
       font-family: inherit;
       font-weight: 800;
-      font-size: .92rem;
+      font-size: .88rem;
       cursor: pointer;
       transition: .2s ease;
       display: flex;
@@ -434,25 +466,17 @@
       transform: translateY(-1px);
     }
 
-    .custom-title-input {
-      width: 155px;
-      padding: 7px 8px;
-      font-size: .82rem;
-      border-style: dashed;
-    }
-
-    /* دکمه‌های ارسال و کپی */
     .submit-area {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .form-submit {
       flex: 1;
-      min-width: 220px;
-      min-height: 52px;
+      min-width: 200px;
+      min-height: 50px;
       padding: 12px;
       border: 0;
       border-radius: 12px;
@@ -460,7 +484,7 @@
       color: var(--text-purple);
       font-family: inherit;
       font-weight: 800;
-      font-size: .96rem;
+      font-size: .94rem;
       cursor: pointer;
       transition: .2s ease;
       box-shadow: 0 4px 12px rgba(201,154,61,.28);
@@ -470,15 +494,15 @@
     .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
 
     .btn-copy {
-      min-height: 52px;
-      padding: 12px 20px;
+      min-height: 50px;
+      padding: 12px 18px;
       border-radius: 12px;
       border: 1.5px solid var(--gold);
       background: rgba(255,255,255,.65);
       color: var(--green);
       font-family: inherit;
       font-weight: 800;
-      font-size: .9rem;
+      font-size: .88rem;
       cursor: pointer;
       transition: .2s ease;
     }
@@ -489,7 +513,7 @@
       margin: 12px 0 0;
       padding: 11px 14px;
       border-radius: 10px;
-      font-size: .86rem;
+      font-size: .84rem;
       font-weight: 700;
       text-align: center;
       display: none;
@@ -509,6 +533,46 @@
       color: #b71c1c;
     }
 
+    .cta-section { margin: 26px 0 8px; }
+
+    .cta-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      min-height: 74px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #72521d;
+      text-align: right;
+      line-height: 1.6;
+      box-shadow: 0 6px 18px rgba(201,154,61,.32);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(201,154,61,.45);
+    }
+
+    .cta-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--green);
+    }
+
+    .cta-btn small {
+      display: block;
+      font-weight: 600;
+      font-size: .82rem;
+      color: var(--text-purple);
+      margin-top: 2px;
+    }
+
     footer {
       text-align: center;
       color: var(--text-silver);
@@ -516,7 +580,6 @@
       padding: 4px 0 30px;
     }
 
-    /* پنجره رمز عبور همکاران */
     .pwd-overlay {
       position: fixed;
       inset: 0;
@@ -590,7 +653,6 @@
 
     .pwd-error { margin: 10px 0 0; font-size: .8rem; font-weight: 700; color: #b71c1c; }
 
-    /* پنجره هدیه کانتر */
     .counter-overlay {
       position: fixed;
       inset: 0;
@@ -760,14 +822,15 @@
 
     @media (max-width: 600px) {
       .brand-company { font-size: 1.1rem; }
-      .custom-title-input { width: 100%; }
-      .guide-list li { font-size: .82rem; }
+      .guide-text { font-size: .8rem; }
+      .guide-text strong { font-size: .88rem; }
+      .incentive-banner { font-size: .84rem; padding: 18px 12px 12px; margin-top: 28px; }
+      .gift-icon { font-size: 3.8rem; margin-top: -34px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- نوار منوی بالا -->
   <nav class="top-nav" aria-label="منوی اصلی">
     <div class="container">
       <ul class="nav-list">
@@ -787,58 +850,44 @@
           <img class="logo" src="../logo.png" alt="لوگوی مشاوران بیمه مویرگ">
         </div>
       </div>
-      <p class="page-subtitle">بیمه‌های فعلی خود را ثبت کنید، نیازهای بیمه‌ای خود را اعلام کنید</p>
+      <p class="page-subtitle">تکمیل فرم بیمه‌های تان</p>
 
-      <ol class="guide-list">
-        <li>
-          <span class="step-num">۱</span>
-          <span>بیمه‌هایی که در حال حاضر دارید و از آن‌ها استفاده می‌کنید را در جدول‌های زیر وارد کنید: نام شرکت بیمه و تاریخ اتمام (روز و ماه) — برای بیمه‌های زندگی به‌جای تاریخ، تعداد سال پرداخت را وارد کنید.</span>
-        </li>
-        <li>
-          <span class="step-num">۲</span>
-          <span>اگر به بیمه‌ای نیاز دارید، در ستون «نیاز دارم» تیک بزنید. اگر بیمه موردنظر شما در لیست نیست، با دکمه «افزودن سایر بیمه‌ها» آن را به لیست اضافه کرده و سپس تیک «نیاز دارم» را بزنید.</span>
-        </li>
-        <li>
-          <span class="step-num">۳</span>
-          <span>با تکمیل این فرم، یک بیمه‌نامه کانتر به‌صورت رایگان از ما هدیه دریافت می‌کنید.</span>
-        </li>
-      </ol>
+      <p class="guide-text">
+        لطفاً <strong>نام بیمه</strong>، <strong>تاریخ اتمام</strong> یا <strong>تعداد سال</strong> پرداختی بیمه‌هایی که در حال حاضر دارید را در جدول‌های زیر وارد کنید. اگر بیمه‌ای که دارید در لیست نیست، با دکمه «<strong>افزودن سایر بیمه‌ها</strong>» آن را اضافه کنید.
+      </p>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- بنر هدیه بیمه کانتر رایگان -->
     <div class="incentive-banner">
-      🎁 هدیه ویژه: با تکمیل این فرم، یک بیمه‌نامه کانتر به‌صورت رایگان برای شما صادر می‌شود!
+      <span class="gift-icon" aria-hidden="true">🎁</span>
+      <span>با تکمیل این فرم، یک بیمه‌نامه کانتر به‌صورت رایگان برای شما صادر می‌شود</span>
     </div>
 
-    <!-- مشخصات فردی -->
     <section class="personal-box">
       <h2 class="box-title">مشخصات فردی</h2>
       <div class="personal-grid">
         <div class="form-field">
-          <label for="fullName">نام و نام خانوادگی *</label>
+          <label for="fullName">نام و نام خانوادگی</label>
           <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
         </div>
         <div class="form-field">
-          <label for="phone">شماره همراه *</label>
+          <label for="phone">شماره همراه</label>
           <input type="tel" id="phone" name="phone" placeholder="09131527153" inputmode="tel" autocomplete="tel" required>
         </div>
       </div>
     </section>
 
-    <!-- فرم بیمه‌های زندگی (جداگانه) -->
     <section class="request-box">
       <h2 class="box-title">بیمه‌های زندگی و سرمایه‌گذاری</h2>
       <div class="table-wrapper">
-        <table class="insurance-table">
+        <table class="insurance-table life-insurance-table">
           <thead>
             <tr>
-              <th>نوع بیمه</th>
-              <th>نام شرکت</th>
-              <th>تعداد سال پرداخت</th>
-              <th>نیاز دارم</th>
+              <th class="col-type">نام بیمه</th>
+              <th class="col-company">نام شرکت</th>
+              <th class="col-date">تعداد سال</th>
             </tr>
           </thead>
           <tbody id="lifeRows"></tbody>
@@ -846,18 +895,16 @@
       </div>
     </section>
 
-    <!-- فرم سایر بیمه‌ها -->
     <section class="request-box">
       <h2 class="box-title">سایر بیمه‌ها</h2>
 
       <div class="table-wrapper">
-        <table class="insurance-table">
+        <table class="insurance-table main-insurance-table">
           <thead>
             <tr>
-              <th>نوع بیمه</th>
-              <th>نام شرکت</th>
-              <th>تاریخ اتمام</th>
-              <th>نیاز دارم</th>
+              <th class="col-type">نام بیمه</th>
+              <th class="col-company">نام شرکت</th>
+              <th class="col-date">تاریخ اتمام</th>
             </tr>
           </thead>
           <tbody id="insuranceRows"></tbody>
@@ -876,11 +923,17 @@
       <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="cta-section">
+      <a href="../insurance/index.html" class="cta-btn" aria-label="مشاهده محصولات و خدمات بیمه‌ای و ثبت درخواست">
+        <span class="cta-title">محصولات و خدمات بیمه‌ای</span>
+        <small>مشاهده انواع بیمه‌ها و ثبت درخواست</small>
+      </a>
+    </section>
+
   </main>
 
   <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
 
-  <!-- پنجره رمز عبور همکاران -->
   <div class="pwd-overlay" id="teamModal" hidden>
     <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
       <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
@@ -896,7 +949,6 @@
     </div>
   </div>
 
-  <!-- پنجره هدیه بیمه کانتر رایگان -->
   <div class="counter-overlay" id="counterModal" hidden>
     <div class="counter-box" role="dialog" aria-modal="true" aria-labelledby="counterTitle">
       <button type="button" class="counter-close" id="counterClose" aria-label="بستن">×</button>
@@ -939,24 +991,14 @@
   </div>
 
   <script>
-    /* ============================================================
-       آدرس Google Apps Script
-       ============================================================ */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec";
 
-    /* ============================================================
-       بیمه‌های زندگی (فرم بالا)
-       ============================================================ */
     const LIFE_INSURANCES = [
       "بیمه عمر و سرمایه‌گذاری",
       "بیمه زندگی و سرمایه‌گذاری طلا",
       "بیمه زندگی و سرمایه‌گذاری نقره"
     ];
 
-    /* ============================================================
-       بیمه‌های غیر زندگی (فرم پایین) - همه ساده
-       آتش‌سوزی و مسئولیت بعد از درمان تکمیلی
-       ============================================================ */
     const MAIN_INSURANCES = [
       "بیمه شخص ثالث خودرو",
       "بیمه شخص ثالث موتور",
@@ -973,9 +1015,6 @@
     const lifeTbody = document.getElementById("lifeRows");
     const tbody = document.getElementById("insuranceRows");
 
-    /* ============================================================
-       سلکت‌های روز و ماه
-       ============================================================ */
     const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
     const MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
 
@@ -993,40 +1032,39 @@
       return html;
     }
 
-    /* ============================================================
-       ساخت ردیف‌های بیمه‌های زندگی
-       ============================================================ */
+    const YEARS = Array.from({ length: 30 }, (_, i) => i + 1);
+
+    function yearSelectHTML() {
+      let html = '<select class="year-select" aria-label="تعداد سال">';
+      html += '<option value="">سال</option>';
+      YEARS.forEach(y => { html += `<option value="${y}">${y}</option>`; });
+      html += '</select>';
+      return html;
+    }
+
     LIFE_INSURANCES.forEach((title) => {
       const tr = document.createElement("tr");
       tr.dataset.title = title;
       tr.innerHTML = `
-        <td class="insurance-title">${title}</td>
+        <td class="insurance-title" title="${title}">${title}</td>
         <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
-        <td><input type="text" class="cell-input" data-field="years" placeholder="تعداد سال (مثلاً 5)"></td>
-        <td class="checkbox-cell"><input type="checkbox" data-field="wants"></td>
+        <td>${yearSelectHTML()}</td>
       `;
       lifeTbody.appendChild(tr);
     });
 
-    /* ============================================================
-       ساخت ردیف‌های بیمه‌های غیر زندگی (همه ساده)
-       ============================================================ */
     MAIN_INSURANCES.forEach((title) => {
       const tr = document.createElement("tr");
       tr.dataset.type = "normal";
       tr.dataset.title = title;
       tr.innerHTML = `
-        <td class="insurance-title">${title}</td>
+        <td class="insurance-title" title="${title}">${title}</td>
         <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
         <td>${dateSelectsHTML()}</td>
-        <td class="checkbox-cell"><input type="checkbox" data-field="wants"></td>
       `;
       tbody.appendChild(tr);
     });
 
-    /* ============================================================
-       افزودن ردیف سایر بیمه‌ها (با دکمه ❌ برای حذف)
-       ============================================================ */
     const addOtherBtn = document.getElementById("addOtherBtn");
     addOtherBtn.addEventListener("click", () => {
       const tr = document.createElement("tr");
@@ -1034,16 +1072,13 @@
       tr.dataset.title = "سایر بیمه‌ها";
       tr.innerHTML = `
         <td class="insurance-title">
-          <input type="text" class="custom-title-input" data-field="customTitle" placeholder="نام بیمه دیگر...">
+          <div class="custom-title-row">
+            <input type="text" class="custom-title-input" data-field="customTitle" placeholder="نام بیمه...">
+            <button type="button" class="delete-btn" aria-label="حذف">❌</button>
+          </div>
         </td>
         <td><input type="text" class="cell-input" data-field="company" placeholder="نام شرکت"></td>
         <td>${dateSelectsHTML()}</td>
-        <td class="checkbox-cell">
-          <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-            <input type="checkbox" data-field="wants">
-            <button type="button" class="delete-btn">❌</button>
-          </div>
-        </td>
       `;
       tbody.appendChild(tr);
 
@@ -1054,9 +1089,6 @@
       tr.querySelector(".custom-title-input").focus();
     });
 
-    /* ============================================================
-       خواندن تاریخ از سلکت‌ها
-       ============================================================ */
     function getRowDate(tr) {
       const daySel = tr.querySelector(".date-day");
       const monthSel = tr.querySelector(".date-month");
@@ -1067,28 +1099,23 @@
       return `${day || "-"}/${month || "-"}`;
     }
 
-    /* ============================================================
-       جمع‌آوری اطلاعات فرم
-       ============================================================ */
     function collectFormData() {
       const fullName = document.getElementById("fullName").value.trim();
       const phone = document.getElementById("phone").value.trim();
       const items = [];
 
-      // بیمه‌های زندگی
       lifeTbody.querySelectorAll("tr").forEach((tr) => {
         const title = tr.dataset.title;
         const company = tr.querySelector('[data-field="company"]').value.trim();
-        const years = tr.querySelector('[data-field="years"]').value.trim();
-        const wants = tr.querySelector('[data-field="wants"]').checked;
+        const yearSel = tr.querySelector(".year-select");
+        const years = yearSel ? yearSel.value : "";
 
-        if (!company && !years && !wants) return;
+        if (!company && !years) return;
         items.push(
-          `${title} | شرکت: ${company || "-"} | تعداد سال پرداخت: ${years || "-"} | نیاز دارم: ${wants ? "بله" : "خیر"}`
+          `${title} | شرکت: ${company || "-"} | تعداد سال: ${years || "-"}`
         );
       });
 
-      // بیمه‌های غیر زندگی
       tbody.querySelectorAll("tr").forEach((tr) => {
         const type = tr.dataset.type;
 
@@ -1101,12 +1128,10 @@
           }
           const company = tr.querySelector('[data-field="company"]').value.trim();
           const date = getRowDate(tr);
-          const wantsEl = tr.querySelector('[data-field="wants"]');
-          const wants = wantsEl ? wantsEl.checked : false;
 
-          if (!title && !company && !date && !wants) return;
+          if (!title && !company && !date) return;
           items.push(
-            `${type === "custom" ? "سایر: " : ""}${title || "نامشخص"} | شرکت: ${company || "-"} | تاریخ اتمام: ${date || "-"} | نیاز دارم: ${wants ? "بله" : "خیر"}`
+            `${type === "custom" ? "سایر: " : ""}${title || "نامشخص"} | شرکت: ${company || "-"} | تاریخ اتمام: ${date || "-"}`
           );
         }
       });
@@ -1121,9 +1146,6 @@
       return { fullName, phone, items, summaryText };
     }
 
-    /* ============================================================
-       کپی خلاصه
-       ============================================================ */
     document.getElementById("copyBtn").addEventListener("click", () => {
       const { summaryText, fullName, phone, items } = collectFormData();
       if (!fullName || !phone) {
@@ -1131,7 +1153,7 @@
         return;
       }
       if (items.length === 0) {
-        showMessage("هنوز هیچ بیمه‌ای در جدول پر یا انتخاب نشده است.", "error");
+        showMessage("هنوز هیچ بیمه‌ای در جدول پر نشده است.", "error");
         return;
       }
       navigator.clipboard.writeText(summaryText).then(() => {
@@ -1141,9 +1163,6 @@
       });
     });
 
-    /* ============================================================
-       ثبت اولیه فرم + باز کردن پنجره کانتر
-       ============================================================ */
     const submitBtn = document.getElementById("submitBtn");
     const formMessage = document.getElementById("formMessage");
     let lastSubmission = null;
@@ -1167,7 +1186,7 @@
       }
 
       if (data.items.length === 0) {
-        showMessage("لطفاً حداقل یک بیمه (وضعیت یا نیاز) را در جدول مشخص کنید.", "error");
+        showMessage("لطفاً حداقل اطلاعات یک بیمه را در جدول وارد کنید.", "error");
         return;
       }
 
@@ -1206,9 +1225,6 @@
       formMessage.className = "form-message " + type;
     }
 
-    /* ============================================================
-       پنجره کانتر
-       ============================================================ */
     const counterModal = document.getElementById("counterModal");
     const counterForm = document.getElementById("counterForm");
     const counterMessage = document.getElementById("counterMessage");
@@ -1300,9 +1316,6 @@
         });
     });
 
-    /* ============================================================
-       پنجره رمز همکاران
-       ============================================================ */
     (function () {
       var TEAM_PASSWORD = "imo";
       var TEAM_URL = "../team/index.html";
