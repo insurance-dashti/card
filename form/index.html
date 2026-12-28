@@ -181,7 +181,6 @@
 
     main { padding: 8px 0 42px; }
 
-    /* بنر هدیه — آیکون بزرگ‌تر و بیرون‌زده از بالا */
     .incentive-banner {
       position: relative;
       display: flex;
@@ -492,22 +491,6 @@
 
     .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
     .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
-
-    .btn-copy {
-      min-height: 50px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 1.5px solid var(--gold);
-      background: rgba(255,255,255,.65);
-      color: var(--green);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: .88rem;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .btn-copy:hover { background: #fff; }
 
     .form-message {
       margin: 12px 0 0;
@@ -917,7 +900,6 @@
 
       <div class="submit-area">
         <button type="button" class="form-submit" id="submitBtn">ثبت و ارسال اطلاعات</button>
-        <button type="button" class="btn-copy" id="copyBtn">کپی خلاصه فرم</button>
       </div>
 
       <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
@@ -955,8 +937,7 @@
       <div class="counter-icon">🎁</div>
       <h2 class="counter-title" id="counterTitle">صدور رایگان بیمه‌نامه کانتر</h2>
       <p class="counter-desc">
-        اطلاعات فرم شما با موفقیت ثبت شد ✅<br>
-        برای صدور رایگان بیمه‌نامه کانتر، لطفاً اطلاعات زیر را تکمیل کنید:
+        برای ثبت سند و صدور رایگان بیمه‌نامه کانتر، لطفاً اطلاعات زیر را تکمیل کنید:
       </p>
       <form id="counterForm" novalidate>
         <div class="counter-grid">
@@ -1146,23 +1127,6 @@
       return { fullName, phone, items, summaryText };
     }
 
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      const { summaryText, fullName, phone, items } = collectFormData();
-      if (!fullName || !phone) {
-        showMessage("برای کپی خلاصه، لطفاً حداقل نام و شماره همراه را وارد کنید.", "error");
-        return;
-      }
-      if (items.length === 0) {
-        showMessage("هنوز هیچ بیمه‌ای در جدول پر نشده است.", "error");
-        return;
-      }
-      navigator.clipboard.writeText(summaryText).then(() => {
-        showMessage("خلاصه فرم با موفقیت کپی شد. می‌توانید آن را در واتساپ یا تلگرام ارسال کنید. ✅", "success");
-      }).catch(() => {
-        showMessage("کپی خودکار انجام نشد.", "error");
-      });
-    });
-
     const submitBtn = document.getElementById("submitBtn");
     const formMessage = document.getElementById("formMessage");
     let lastSubmission = null;
@@ -1209,7 +1173,7 @@
         .then(() => {
           submitBtn.disabled = false;
           submitBtn.textContent = "ثبت و ارسال اطلاعات";
-          showMessage("اطلاعات شما با موفقیت ثبت شد. به‌زودی برای هماهنگی با شما تماس می‌گیریم. ✅", "success");
+          showMessage("پس از ثبت و صدور سند بیمه‌نامه، با شما تماس می‌گیریم. ✅", "success");
           lastSubmission = payload;
           openCounterModal();
         })
