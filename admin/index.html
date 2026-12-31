@@ -40,6 +40,11 @@
       box-shadow: 0 4px 12px rgba(201,154,61,.3);
     }
     .btn-primary:hover { transform: translateY(-2px); }
+    .btn-test {
+      background: rgba(255,255,255,.7);
+      border: 1.5px solid rgba(198,161,91,.6);
+      color: var(--green);
+    }
     .status-msg { flex: 1; font-size: .82rem; font-weight: 700; color: var(--purple); text-align: left; min-height: 20px; }
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
@@ -130,6 +135,33 @@
     }
 
     .empty-row td { color: var(--text-silver); font-style: italic; padding: 20px; text-align: center; }
+
+    /* نوار دیباگ: نمایش آخرین پاسخ سرور */
+    .debug-bar {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #1c1f25;
+      color: #c8f7d0;
+      font-family: Consolas, monospace;
+      font-size: .78rem;
+      direction: ltr;
+      text-align: left;
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow-y: auto;
+      border: 1px solid #2e6b34;
+    }
+    .debug-bar .err { color: #ff8080; }
+    .debug-bar .ok { color: #7ee88e; }
+    .debug-title {
+      font-weight: 800;
+      color: #e2bd65;
+      margin: 20px 0 6px;
+      font-size: .86rem;
+      direction: rtl;
+      text-align: right;
+    }
   </style>
 </head>
 <body>
@@ -141,6 +173,7 @@
 
     <div class="toolbar">
       <button class="btn btn-primary" id="addUserBtn">+ افزودن کاربر</button>
+      <button class="btn btn-test" id="testBtn">تست اتصال به سرور</button>
       <div class="status-msg" id="statusMsg"></div>
     </div>
 
@@ -161,6 +194,9 @@
         </tbody>
       </table>
     </div>
+
+    <div class="debug-title">لاگ پاسخ‌های سرور (برای عیب‌یابی):</div>
+    <div class="debug-bar" id="debugBar">هنوز درخواستی ارسال نشده است.</div>
   </div>
 
   <script>
@@ -207,19 +243,43 @@
     const PASSWORD_REGEX = /^\d{6,}$/;
 
     const $ = id => document.getElementById(id);
+    const debugEl = $('debugBar');
+    function logDebug(msg, isError) {
+      const time = new Date().toLocaleTimeString('fa-IR');
+      const line = `[${time}] ${msg}\n`;
+      debugEl.innerHTML += `<span class="${isError ? 'err' : 'ok'}">${line.replace(/\n/g, '<br>')}</span>`;
+      debugEl.scrollTop = debugEl.scrollHeight;
+    }
+
     function showStatus(text, type) {
       const el = $('statusMsg');
       el.textContent = text;
       el.className = 'status-msg' + (type ? ' ' + type : '');
-      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 5000);
+      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 8000);
+      logDebug(text, type === 'error');
     }
 
-    function api(action, data = {}) {
-      return fetch(SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({ action, ...data }),
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-      }).then(r => r.json());
+    async function api(action, data = {}) {
+      const payload = { action, ...data };
+      logDebug('→ ارسال: ' + JSON.stringify(payload));
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        });
+        const text = await res.text();
+        logDebug('← پاسخ خام: ' + text);
+        let json;
+        try { json = JSON.parse(text); }
+        catch (e) {
+          throw new Error('پاسخ سرور JSON نیست: ' + text.substring(0, 200));
+        }
+        return json;
+      } catch (e) {
+        logDebug('خطا در fetch: ' + e.message, true);
+        throw e;
+      }
     }
 
     let users = [];
@@ -231,6 +291,7 @@
         if (!res.ok) throw new Error(res.error || 'خطا');
         users = res.users || [];
         renderUsers();
+        logDebug(`✓ ${users.length} کاربر بارگذاری شد`);
       } catch (e) {
         $('usersBody').innerHTML = '<tr class="empty-row"><td colspan="6">خطا در بارگذاری</td></tr>';
         showStatus('خطا در بارگذاری: ' + e.message, 'error');
@@ -303,8 +364,7 @@
         if (state.access.size === 0) {
           summary.textContent = 'بدون دسترسی';
         } else {
-          const names = Array.from(state.access).map(k => ACCESS_MAP[k] || k).join(' ، ');
-          summary.textContent = names;
+          summary.textContent = Array.from(state.access).map(k => ACCESS_MAP[k] || k).join(' ، ');
         }
       }
       updateSummary();
@@ -329,7 +389,6 @@
 
       panel.addEventListener('click', (e) => e.stopPropagation());
       panel.addEventListener('scroll', (e) => e.stopPropagation());
-
       document.addEventListener('click', () => { panel.hidden = true; });
 
       tr.querySelector('.btn-save').addEventListener('click', async () => {
@@ -337,6 +396,8 @@
         const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
         const username = tr.querySelector('[data-field="username"]').value.trim();
         const password = tr.querySelector('[data-field="password"]').value.trim();
+
+        logDebug(`کلیک ذخیره: isNew=${isNew} username=${username} passwordLen=${password.length}`);
 
         if (!username || !password) {
           showStatus('کدکاربر و رمز عبور الزامی است.', 'error');
@@ -356,11 +417,13 @@
         try {
           if (isNew) {
             const res = await api('addUser', payload);
-            if (!res.ok) throw new Error(res.error);
+            logDebug('پاسخ addUser: ' + JSON.stringify(res));
+            if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
             showStatus('کاربر جدید ثبت شد ✅', 'success');
           } else {
             const res = await api('updateUser', { row: tr.dataset.row, ...payload });
-            if (!res.ok) throw new Error(res.error);
+            logDebug('پاسخ updateUser: ' + JSON.stringify(res));
+            if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
             showStatus('تغییرات ذخیره شد ✅', 'success');
           }
           panel.remove();
@@ -385,7 +448,7 @@
             return;
           }
           const res = await api('deleteUser', { row: tr.dataset.row });
-          if (!res.ok) throw new Error(res.error);
+          if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
           showStatus('کاربر حذف شد.', 'success');
           panel.remove();
           await loadUsers();
@@ -403,6 +466,16 @@
       const newRow = buildRow({ firstName: '', lastName: '', username: '', password: '', access: [] });
       $('usersBody').appendChild(newRow);
       newRow.querySelector('[data-field="firstName"]').focus();
+    });
+
+    $('testBtn').addEventListener('click', async () => {
+      logDebug('=== تست اتصال ===');
+      try {
+        const res = await api('listUsers');
+        logDebug('نتیجه تست: ' + JSON.stringify(res).substring(0, 300));
+      } catch (e) {
+        logDebug('تست ناموفق: ' + e.message, true);
+      }
     });
 
     loadUsers();
