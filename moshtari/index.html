@@ -12,226 +12,65 @@
   <link rel="apple-touch-icon" href="../alphalotus.png">
 
   <style>
-    :root {
-      --silver: #c8c8cc;
-      --silver-light: #e6e6ea;
-      --silver-dark: #8d8d96;
-      --green: #176b43;
-      --green-light: #23865a;
-      --purple: #6d3f88;
-      --purple-light: #8b5aa5;
-      --gold: #c99a3d;
-      --gold-light: #e2bd65;
-      --text-green: #185f3e;
-      --text-purple: #69417f;
-      --text-silver: #686872;
-      --border: rgba(90,78,110,.20);
-    }
-
+    :root { --green: #176b43; --green-light: #23865a; --purple: #6d3f88; --gold: #c99a3d; --gold-light: #e2bd65; --text-green: #185f3e; --text-purple: #69417f; --text-silver: #686872; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
-      color: var(--text-green);
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255,255,255,.72) 0 1px, transparent 2px),
-        radial-gradient(circle at 78% 13%, rgba(255,255,255,.55) 0 1px, transparent 2px),
-        radial-gradient(circle at 88% 44%, rgba(255,255,255,.62) 0 1.5px, transparent 3px),
-        radial-gradient(circle at 21% 71%, rgba(255,255,255,.48) 0 1px, transparent 2px),
-        radial-gradient(circle at 67% 82%, rgba(255,255,255,.58) 0 1px, transparent 2px),
-        radial-gradient(circle at 42% 38%, rgba(255,255,255,.35) 0 1px, transparent 2px),
-        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
-      background-attachment: fixed;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20%;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,.22), transparent 13%),
-        radial-gradient(circle at 82% 68%, rgba(255,255,255,.18), transparent 16%),
-        radial-gradient(circle at 55% 8%, rgba(255,255,255,.14), transparent 12%);
-      animation: softShine 10s ease-in-out infinite alternate;
-    }
-
-    @keyframes softShine {
-      from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to { transform: translate3d(1%, 1%, 0); opacity: 1; }
-    }
-
+    body { margin: 0; min-height: 100vh; font-family: Tahoma, Arial, sans-serif; color: var(--text-green); background: linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%); background-attachment: fixed; }
     a { text-decoration: none; color: inherit; }
     .container { width: min(100% - 28px, 720px); margin: auto; }
-
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(198,161,91,.12);
-      border-bottom: 1px solid rgba(198,161,91,.40);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
+    .top-nav { position: sticky; top: 0; z-index: 60; background: rgba(198,161,91,.12); border-bottom: 1px solid rgba(198,161,91,.40); backdrop-filter: blur(8px); }
     .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 4px; }
     .nav-list li { flex: 1; display: flex; }
-
-    .nav-link {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 11px 4px; font-size: .84rem;
-      font-weight: 700; color: var(--text-green);
-      border-radius: 12px; line-height: 1.5;
-      transition: background .2s ease, color .2s ease;
-    }
-    .nav-link:hover { background: rgba(198,161,91,.22); }
-    .nav-link.active {
-      color: var(--gold); font-weight: 800;
-      background: rgba(198,161,91,.22); box-shadow: inset 0 -3px 0 var(--gold);
-    }
-
+    .nav-link { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 11px 4px; font-size: .84rem; font-weight: 700; color: var(--text-green); border-radius: 12px; line-height: 1.5; }
+    .nav-link.active { color: var(--gold); font-weight: 800; background: rgba(198,161,91,.22); box-shadow: inset 0 -3px 0 var(--gold); }
     @media (max-width: 430px) { .nav-link { font-size: .76rem; padding: 10px 2px; } }
-
     header { padding: 22px 0 14px; }
-    .brand-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 18px; margin: 0 auto 10px; direction: ltr;
-    }
-    .brand-company {
-      flex: 1; text-align: left; direction: rtl;
-      font-size: 1.35rem; font-weight: 800; color: var(--text-green);
-    }
-    .brand-row .logo-wrap {
-      flex: 0 0 92px; width: 92px; height: 92px;
-      margin: 0; order: 2; display: grid; place-items: center;
-    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 auto 10px; direction: ltr; }
+    .brand-company { flex: 1; text-align: left; direction: rtl; font-size: 1.35rem; font-weight: 800; color: var(--text-green); }
+    .brand-row .logo-wrap { flex: 0 0 92px; width: 92px; height: 92px; margin: 0; order: 2; display: grid; place-items: center; }
     .logo { width: 88%; height: 88%; object-fit: contain; }
-    .alpha-logo-wrap {
-      width: 130px; height: 130px; margin: 6px auto 0;
-      display: grid; place-items: center;
-    }
+    .alpha-logo-wrap { width: 130px; height: 130px; margin: 6px auto 0; display: grid; place-items: center; }
     .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
-
     main { padding: 8px 0 42px; }
     .section { margin-top: 16px; padding: 21px 0; }
-    .section-title {
-      display: flex; align-items: center; gap: 10px;
-      margin: 0 0 16px; font-size: 1.05rem;
-      color: var(--purple) !important;
-    }
-    .section-title::before {
-      content: ""; width: 4px; height: 24px;
-      border-radius: 4px; background: var(--gold);
-    }
-
+    .section-title { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 1.05rem; color: var(--purple) !important; }
+    .section-title::before { content: ""; width: 4px; height: 24px; border-radius: 4px; background: var(--gold); }
     .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .gallery-item { margin: 0; overflow: hidden; border-radius: 18px; }
     .gallery-item img { display: block; width: 100%; height: clamp(120px, 35vw, 240px); object-fit: contain; }
     .gallery-item > a { display: block; height: 100%; }
-    .gallery-item figcaption {
-      padding: 0 4px 10px; color: var(--text-silver);
-      font-size: .95rem; font-weight: 800; text-align: center;
-    }
-    .gallery-item figcaption a {
-      display: block; padding: 10px 4px 8px;
-      color: var(--text-green) !important;
-    }
+    .gallery-item figcaption { padding: 0 4px 10px; color: var(--text-silver); font-size: .95rem; font-weight: 800; text-align: center; }
+    .gallery-item figcaption a { display: block; padding: 10px 4px 8px; color: var(--text-green) !important; }
     .gallery-item figcaption a:hover { color: var(--gold) !important; text-decoration: underline; }
-
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
-
-    .btn {
-      min-height: 64px; display: flex; align-items: center;
-      padding: 14px 18px; border-radius: 16px;
-      font-weight: 700; font-size: .94rem;
-      transition: .2s ease; cursor: pointer; text-align: right;
-      color: var(--text-green);
-    }
-    .btn.gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      box-shadow: 0 4px 12px rgba(201,154,61,.25);
-    }
+    .btn { min-height: 64px; display: flex; align-items: center; padding: 14px 18px; border-radius: 16px; font-weight: 700; font-size: .94rem; transition: .2s ease; cursor: pointer; text-align: right; color: var(--text-green); }
+    .btn.gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 4px 12px rgba(201,154,61,.25); }
     .btn.gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201,154,61,.35); }
     .btn-text { flex-grow: 1; }
     .btn-text small { display: block; font-weight: 500; font-size: .78rem; color: var(--text-purple); margin-top: 3px; }
-
-    .accordion {
-      grid-column: 1 / -1;
-      background: rgba(198,161,91,.14);
-      border: 1px solid rgba(198,161,91,.50);
-      border-radius: 18px; overflow: hidden;
-    }
+    .accordion { grid-column: 1 / -1; background: rgba(198,161,91,.14); border: 1px solid rgba(198,161,91,.50); border-radius: 18px; overflow: hidden; }
     .accordion[open] { background: rgba(198,161,91,.18); border-color: rgba(198,161,91,.70); }
-    .accordion summary {
-      list-style: none; cursor: pointer; padding: 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; min-height: 64px; font-weight: 700; font-size: .94rem;
-      color: var(--text-green);
-    }
+    .accordion summary { list-style: none; cursor: pointer; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; font-weight: 700; font-size: .94rem; color: var(--text-green); }
     .accordion summary::-webkit-details-marker { display: none; }
-    .accordion summary::after {
-      content: "▾"; font-size: 1.7rem; font-weight: 900;
-      color: var(--text-purple); transition: transform .25s ease;
-    }
+    .accordion summary::after { content: "▾"; font-size: 1.7rem; font-weight: 900; color: var(--text-purple); transition: transform .25s ease; }
     .accordion[open] summary::after { transform: rotate(180deg); }
-    .accordion-content {
-      padding: 14px 18px 18px;
-      border-top: 1px solid rgba(198,161,91,.30);
-      color: var(--text-purple); font-weight: 500; font-size: .9rem; line-height: 2;
-    }
-
+    .accordion-content { padding: 14px 18px 18px; border-top: 1px solid rgba(198,161,91,.30); color: var(--text-purple); font-weight: 500; font-size: .9rem; line-height: 2; }
     .address-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
     .address-pin { flex-shrink: 0; font-size: 1.15rem; line-height: 1.6; }
-
     .map-buttons { display: flex; gap: 8px; margin-top: 14px; }
-    .map-buttons a {
-      flex: 1; text-align: center; padding: 10px 8px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      border-radius: 10px; font-size: .82rem; font-weight: 700;
-      color: var(--text-purple); box-shadow: 0 3px 8px rgba(201,154,61,.22);
-    }
-
+    .map-buttons a { flex: 1; text-align: center; padding: 10px 8px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-radius: 10px; font-size: .82rem; font-weight: 700; color: var(--text-purple); box-shadow: 0 3px 8px rgba(201,154,61,.22); }
     .consult-form { display: grid; gap: 12px; }
     .form-field { display: grid; gap: 6px; }
     .form-field label { font-weight: 700; font-size: .85rem; color: var(--text-green); }
-    .form-field input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1.5px solid rgba(198,161,91,.55);
-      background: rgba(255,255,255,.72);
-      font-family: inherit; font-size: .95rem;
-      color: var(--text-green); outline: none;
-    }
+    .form-field input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(198,161,91,.55); background: rgba(255,255,255,.72); font-family: inherit; font-size: .95rem; color: var(--text-green); outline: none; }
     .form-field input::placeholder { color: #9a9aa6; font-size: .88rem; }
     .form-field input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
-
-    .form-submit {
-      width: 100%; min-height: 52px; margin-top: 4px; padding: 12px;
-      border: 0; border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--text-purple); font-family: inherit;
-      font-weight: 800; font-size: .95rem; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(201,154,61,.28);
-    }
+    .form-submit { width: 100%; min-height: 52px; margin-top: 4px; padding: 12px; border: 0; border-radius: 12px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--text-purple); font-family: inherit; font-weight: 800; font-size: .95rem; cursor: pointer; box-shadow: 0 4px 12px rgba(201,154,61,.28); }
     .form-submit:disabled { opacity: .65; cursor: not-allowed; }
-    .form-message {
-      margin: 4px 0 0; padding: 10px 12px; border-radius: 10px;
-      font-size: .85rem; font-weight: 600; text-align: center; display: none;
-    }
-    .form-message.success {
-      display: block; background: rgba(23,107,67,.10);
-      border: 1px solid rgba(23,107,67,.35); color: var(--text-green);
-    }
-    .form-message.error {
-      display: block; background: rgba(198,40,40,.08);
-      border: 1px solid rgba(198,40,40,.30); color: #b71c1c;
-    }
-
+    .form-message { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; font-size: .85rem; font-weight: 600; text-align: center; display: none; }
+    .form-message.success { display: block; background: rgba(23,107,67,.10); border: 1px solid rgba(23,107,67,.35); color: var(--text-green); }
+    .form-message.error { display: block; background: rgba(198,40,40,.08); border: 1px solid rgba(198,40,40,.30); color: #b71c1c; }
     footer { text-align: center; color: var(--text-silver); font-size: .78rem; padding: 4px 0 30px; }
   </style>
 </head>
@@ -266,29 +105,19 @@
 
     <section class="section">
       <h2 class="section-title">فرصت سرمایه‌گذاری</h2>
-
       <div class="gallery">
-
         <figure class="gallery-item">
-          <figcaption>
-            <a href="../zendegi/index.html">طلا و نقره</a>
-          </figcaption>
-
+          <figcaption><a href="../zendegi/index.html">طلا و نقره</a></figcaption>
           <a href="../zendegi/index.html" aria-label="مشاهده طرح طلا و نقره">
             <img src="../gands.png" alt="طرح سرمایه‌گذاری طلا و نقره">
           </a>
         </figure>
-
         <figure class="gallery-item">
-          <figcaption>
-            <a href="../count/index.html">کانتر</a>
-          </figcaption>
-
+          <figcaption><a href="../count/index.html">کانتر</a></figcaption>
           <a href="../count/index.html" aria-label="مشاهده طرح بیمه کانتر">
             <img src="../gallery-1.png" alt="طرح بیمه کانتر">
           </a>
         </figure>
-
       </div>
     </section>
 
@@ -314,21 +143,17 @@
           <p style="margin:0 0 12px; font-size:.88rem;">
             لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مشاوره با شما تماس بگیرند.
           </p>
-
           <form class="consult-form" id="consultationForm" novalidate>
             <div class="form-field">
               <label for="consultFullName">نام و نام‌خانوادگی</label>
               <input type="text" id="consultFullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
             </div>
-
             <div class="form-field">
               <label for="consultPhone">شماره تماس</label>
               <input type="tel" id="consultPhone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
             </div>
-
             <button type="submit" class="form-submit" id="consultSubmitBtn">ثبت درخواست</button>
           </form>
-
           <p class="form-message" id="consultFormMessage" role="status" aria-live="polite"></p>
         </div>
       </details>
@@ -350,7 +175,6 @@
               روبرو پارکینگ، ساختمان عمارت احمدیه
             </span>
           </p>
-
           <div class="map-buttons">
             <a href="https://nshn.ir/Qb_b3J_GLGoy" target="_blank" rel="noopener noreferrer">نشان</a>
             <a href="https://balad.ir/location?latitude=31.888943&amp;longitude=54.355751&amp;zoom=16.500000" target="_blank" rel="noopener noreferrer">بلد</a>
@@ -369,31 +193,20 @@
       var form = document.getElementById('consultationForm');
       var msg = document.getElementById('consultFormMessage');
       var btn = document.getElementById('consultSubmitBtn');
-      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyDbKpH1Lwer8nmL2izEsoFFK62XkVyu8xlY14VCapY1kFCDdncqkGJdAD_NSKsvm1jQ/exec';
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById('consultFullName').value.trim();
         var phone = document.getElementById('consultPhone').value.trim();
 
-        if (!name || name.length < 3) {
-          showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
-          return;
-        }
+        if (!name || name.length < 3) { showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error'); return; }
 
-        var normalized = phone.replace(/[۰-۹]/g, function (d) {
-          return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);
-        }).replace(/[٠-٩]/g, function (d) {
-          return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
-        }).replace(/[^0-9]/g, '');
+        var normalized = phone.replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^0-9]/g, '');
 
-        if (normalized.length < 10) {
-          showMessage('شماره تماس معتبر نیست. لطفاً شماره را کامل وارد کنید.', 'error');
-          return;
-        }
+        if (normalized.length < 10) { showMessage('شماره تماس معتبر نیست. لطفاً شماره را کامل وارد کنید.', 'error'); return; }
 
-        btn.disabled = true;
-        btn.textContent = 'در حال ثبت...';
+        btn.disabled = true; btn.textContent = 'در حال ثبت...';
 
         fetch(SCRIPT_URL, {
           method: 'POST',
@@ -401,22 +214,17 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }
         })
         .then(function () {
-          btn.disabled = false;
-          btn.textContent = 'ثبت درخواست';
+          btn.disabled = false; btn.textContent = 'ثبت درخواست';
           showMessage('درخواست شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم. ✅', 'success');
           form.reset();
         })
         .catch(function () {
-          btn.disabled = false;
-          btn.textContent = 'ثبت درخواست';
+          btn.disabled = false; btn.textContent = 'ثبت درخواست';
           showMessage('خطا در ثبت. لطفاً دوباره تلاش کنید.', 'error');
         });
       });
 
-      function showMessage(text, type) {
-        msg.textContent = text;
-        msg.className = 'form-message ' + type;
-      }
+      function showMessage(text, type) { msg.textContent = text; msg.className = 'form-message ' + type; }
     })();
   </script>
 </body>
