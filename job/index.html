@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="پنل اختصاصی مشتریان | مشاوران بیمه مویرگ">
+  <meta name="description" content="پنل اختصاصی جویندگان کار | مشاوران بیمه مویرگ">
   <meta name="theme-color" content="#c8c8cc">
-  <title>مشاوران بیمه مویرگ | پنل مشتریان</title>
-
-  <link rel="icon" type="image/png" href="../alphalotus.png">
-  <link rel="shortcut icon" type="image/png" href="../alphalotus.png">
-  <link rel="apple-touch-icon" href="../alphalotus.png">
+  <title>مشاوران بیمه مویرگ | جویاکار</title>
 
   <style>
     :root {
@@ -63,7 +59,7 @@
 
     @keyframes softShine {
       from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to { transform: translate3d(1%, 1%, 0); opacity: 1; }
+      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
     }
 
     a { text-decoration: none; color: inherit; }
@@ -108,7 +104,7 @@
     }
     .brand-row .logo-wrap {
       flex: 0 0 92px; width: 92px; height: 92px;
-      margin: 0; order: 2; display: grid; place-items: center;
+      order: 2; display: grid; place-items: center;
     }
     .logo { width: 88%; height: 88%; object-fit: contain; }
     .alpha-logo-wrap {
@@ -118,31 +114,6 @@
     .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
 
     main { padding: 8px 0 42px; }
-    .section { margin-top: 16px; padding: 21px 0; }
-    .section-title {
-      display: flex; align-items: center; gap: 10px;
-      margin: 0 0 16px; font-size: 1.05rem;
-      color: var(--purple) !important;
-    }
-    .section-title::before {
-      content: ""; width: 4px; height: 24px;
-      border-radius: 4px; background: var(--gold);
-    }
-
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .gallery-item { margin: 0; overflow: hidden; border-radius: 18px; }
-    .gallery-item img { display: block; width: 100%; height: clamp(120px, 35vw, 240px); object-fit: contain; }
-    .gallery-item > a { display: block; height: 100%; }
-    .gallery-item figcaption {
-      padding: 0 4px 10px; color: var(--text-silver);
-      font-size: .95rem; font-weight: 800; text-align: center;
-    }
-    .gallery-item figcaption a {
-      display: block; padding: 10px 4px 8px;
-      color: var(--text-green) !important;
-    }
-    .gallery-item figcaption a:hover { color: var(--gold) !important; text-decoration: underline; }
-
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
 
@@ -197,7 +168,7 @@
       color: var(--text-purple); box-shadow: 0 3px 8px rgba(201,154,61,.22);
     }
 
-    .consult-form { display: grid; gap: 12px; }
+    .interview-form { display: grid; gap: 12px; }
     .form-field { display: grid; gap: 6px; }
     .form-field label { font-weight: 700; font-size: .85rem; color: var(--text-green); }
     .form-field input {
@@ -241,8 +212,8 @@
     <div class="container">
       <ul class="nav-list">
         <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
-        <li><a class="nav-link active" href="index.html">باشگاه مشتریان</a></li>
-        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link active" href="index.html">فرصت شغلی</a></li>
         <li><a class="nav-link" href="../team/index.html">همکاران</a></li>
       </ul>
     </div>
@@ -263,80 +234,44 @@
   </header>
 
   <main class="container">
-
-    <section class="section">
-      <h2 class="section-title">فرصت سرمایه‌گذاری</h2>
-
-      <div class="gallery">
-
-        <figure class="gallery-item">
-          <figcaption>
-            <a href="../zendegi/index.html">طلا و نقره</a>
-          </figcaption>
-
-          <a href="../zendegi/index.html" aria-label="مشاهده طرح طلا و نقره">
-            <img src="../gands.png" alt="طرح سرمایه‌گذاری طلا و نقره">
-          </a>
-        </figure>
-
-        <figure class="gallery-item">
-          <figcaption>
-            <a href="../count/index.html">کانتر</a>
-          </figcaption>
-
-          <a href="../count/index.html" aria-label="مشاهده طرح بیمه کانتر">
-            <img src="../gallery-1.png" alt="طرح بیمه کانتر">
-          </a>
-        </figure>
-
-      </div>
-    </section>
-
     <div class="grid">
 
-      <a href="../insurance/" class="btn gold">
+      <a href="../infojob/index.html" class="btn gold">
         <div class="btn-text">
-          محصولات و خدمات بیمه‌ای
-          <small>مشاهده انواع بیمه‌ها و ثبت درخواست</small>
-        </div>
-      </a>
-
-      <a href="../form/index.html" class="btn gold">
-        <div class="btn-text">
-          تکمیل فرم بیمه
-          <small>ثبت بیمه‌های فعلی و دریافت هدیه 🎁</small>
+          فرصت شغلی
+          <small>توضیحات کامل شغل</small>
         </div>
       </a>
 
       <details class="accordion">
-        <summary>درخواست مشاوره</summary>
+        <summary>درخواست مصاحبه</summary>
         <div class="accordion-content">
           <p style="margin:0 0 12px; font-size:.88rem;">
-            لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مشاوره با شما تماس بگیرند.
+            لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مصاحبه با شما تماس بگیرند.
           </p>
 
-          <form class="consult-form" id="consultationForm" novalidate>
+          <form class="interview-form" id="interviewForm" novalidate>
             <div class="form-field">
-              <label for="consultFullName">نام و نام‌خانوادگی</label>
-              <input type="text" id="consultFullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
+              <label for="fullName">نام و نام‌خانوادگی</label>
+              <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
             </div>
 
             <div class="form-field">
-              <label for="consultPhone">شماره تماس</label>
-              <input type="tel" id="consultPhone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
+              <label for="phone">شماره تماس</label>
+              <input type="tel" id="phone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
             </div>
 
-            <button type="submit" class="form-submit" id="consultSubmitBtn">ثبت درخواست</button>
+            <button type="submit" class="form-submit" id="submitBtn">ثبت درخواست</button>
           </form>
 
-          <p class="form-message" id="consultFormMessage" role="status" aria-live="polite"></p>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
         </div>
       </details>
 
-      <a href="https://meet.google.com/ghy-noom-fzy" class="btn gold" target="_blank" rel="noopener noreferrer">
+      <a href="https://meet.google.com/mru-siwy-nzj" class="btn gold" target="_blank" rel="noopener noreferrer">
         <div class="btn-text">
-          جلسه مشاوره
-          <small>لینک مشاوره آنلاین | Google Meet</small>
+          جلسه مصاحبه
+          <small>لینک مصاحبه آنلاین | Google Meet</small>
         </div>
       </a>
 
@@ -366,15 +301,15 @@
 
   <script>
     (function () {
-      var form = document.getElementById('consultationForm');
-      var msg = document.getElementById('consultFormMessage');
-      var btn = document.getElementById('consultSubmitBtn');
+      var form = document.getElementById('interviewForm');
+      var msg = document.getElementById('formMessage');
+      var btn = document.getElementById('submitBtn');
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = document.getElementById('consultFullName').value.trim();
-        var phone = document.getElementById('consultPhone').value.trim();
+        var name = document.getElementById('fullName').value.trim();
+        var phone = document.getElementById('phone').value.trim();
 
         if (!name || name.length < 3) {
           showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
@@ -397,7 +332,7 @@
 
         fetch(SCRIPT_URL, {
           method: 'POST',
-          body: JSON.stringify({ fullName: name, phone: phone, type: 'consultation' }),
+          body: JSON.stringify({ fullName: name, phone: phone, type: 'interview' }),
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }
         })
         .then(function () {
