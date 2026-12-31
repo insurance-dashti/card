@@ -6,162 +6,56 @@
   <title>مدیریت کاربران همکاران | مشاوران بیمه مویرگ</title>
   <style>
     :root {
-      --green: #176b43;
-      --green-light: #23865a;
-      --purple: #6d3f88;
-      --gold: #c99a3d;
-      --gold-light: #e2bd65;
-      --text-green: #185f3e;
-      --text-purple: #69417f;
-      --text-silver: #686872;
+      --green: #176b43; --green-light: #23865a; --purple: #6d3f88;
+      --gold: #c99a3d; --gold-light: #e2bd65;
+      --text-green: #185f3e; --text-purple: #69417f; --text-silver: #686872;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; min-height: 100vh;
-      font-family: Tahoma, Arial, sans-serif;
+      margin: 0; min-height: 100vh; font-family: Tahoma, Arial, sans-serif;
       color: var(--text-green);
       background: linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
-      background-attachment: fixed;
-      padding: 20px 12px;
+      background-attachment: fixed; padding: 20px 12px;
     }
     .container { width: min(100% - 20px, 1300px); margin: auto; }
     header { text-align: center; margin-bottom: 20px; }
     h1 { color: var(--green); font-size: 1.4rem; margin: 0 0 6px; }
     .sub { color: var(--purple); font-size: .86rem; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .btn {
-      padding: 11px 18px; border: 0; border-radius: 12px;
-      font-family: inherit; font-weight: 800; font-size: .9rem;
-      cursor: pointer; transition: .2s ease;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--text-purple);
-      box-shadow: 0 4px 12px rgba(201,154,61,.3);
-    }
+    .btn { padding: 11px 18px; border: 0; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: .9rem; cursor: pointer; transition: .2s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--text-purple); box-shadow: 0 4px 12px rgba(201,154,61,.3); }
     .btn-primary:hover { transform: translateY(-2px); }
-    .btn-test {
-      background: rgba(255,255,255,.7);
-      border: 1.5px solid rgba(198,161,91,.6);
-      color: var(--green);
-    }
     .status-msg { flex: 1; font-size: .82rem; font-weight: 700; color: var(--purple); text-align: left; min-height: 20px; }
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
-
     .table-scroll { width: 100%; overflow-x: auto; border-radius: 14px; }
-    table {
-      width: 100%; min-width: 1100px; border-collapse: collapse;
-      background: rgba(255,255,255,.55);
-      border-radius: 14px; overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,.08);
-    }
-    thead th {
-      background: linear-gradient(135deg, var(--green), var(--green-light));
-      color: #fff; padding: 12px 8px;
-      font-size: .9rem; font-weight: 800; text-align: center; white-space: nowrap;
-    }
-    tbody td {
-      padding: 10px 8px; text-align: center; font-size: .9rem;
-      border-bottom: 1px solid rgba(198,161,91,.3); vertical-align: middle;
-    }
+    table { width: 100%; min-width: 1100px; border-collapse: collapse; background: rgba(255,255,255,.55); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    thead th { background: linear-gradient(135deg, var(--green), var(--green-light)); color: #fff; padding: 12px 8px; font-size: .9rem; font-weight: 800; text-align: center; white-space: nowrap; }
+    tbody td { padding: 10px 8px; text-align: center; font-size: .9rem; border-bottom: 1px solid rgba(198,161,91,.3); vertical-align: middle; }
     tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
-
-    input.cell-input {
-      width: 100%; min-width: 0; padding: 9px 10px; font-size: .88rem;
-      border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px;
-      background: #fff; color: var(--text-green); font-family: inherit; outline: none;
-    }
+    input.cell-input { width: 100%; min-width: 0; padding: 9px 10px; font-size: .88rem; border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px; background: #fff; color: var(--text-green); font-family: inherit; outline: none; }
     input.cell-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,154,61,.2); }
-
     .actions-cell { white-space: nowrap; }
-    .actions-cell button {
-      width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
-      font-size: 1rem; margin: 0 2px; transition: .15s;
-      display: inline-grid; place-items: center; font-family: inherit;
-    }
+    .actions-cell button { width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1rem; margin: 0 2px; transition: .15s; display: inline-grid; place-items: center; font-family: inherit; }
     .btn-save { background: rgba(23,107,67,.15); color: var(--green); }
     .btn-save:hover { background: rgba(23,107,67,.35); }
     .btn-edit { background: rgba(201,154,61,.2); color: #8a6316; }
     .btn-edit:hover { background: rgba(201,154,61,.4); }
     .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
     .btn-del:hover { background: rgba(198,40,40,.3); }
-
     .access-cell-wrap { position: relative; }
-    .access-toggle {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 9px;
-      border: 1.5px dashed var(--gold);
-      background: rgba(201,154,61,.15); color: var(--purple);
-      font-size: .84rem; font-weight: 700; cursor: pointer; font-family: inherit;
-      white-space: nowrap;
-    }
+    .access-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1.5px dashed var(--gold); background: rgba(201,154,61,.15); color: var(--purple); font-size: .84rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
     .access-toggle:hover { background: rgba(201,154,61,.28); }
-
-    .access-panel {
-      position: fixed; z-index: 99999;
-      padding: 12px; background: #fff;
-      border: 1.5px solid rgba(198,161,91,.7);
-      border-radius: 14px;
-      box-shadow: 0 14px 40px rgba(0,0,0,.25);
-      display: grid; gap: 6px;
-      width: 300px; max-height: 65vh; overflow-y: auto;
-    }
+    .access-panel { position: fixed; z-index: 99999; padding: 12px; background: #fff; border: 1.5px solid rgba(198,161,91,.7); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.25); display: grid; gap: 6px; width: 300px; max-height: 65vh; overflow-y: auto; }
     .access-panel[hidden] { display: none; }
-
-    .access-option {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 8px;
-      background: #f8f8f8; border: 1px solid #e0e0e0;
-      font-size: .86rem; cursor: pointer; user-select: none; text-align: right;
-    }
+    .access-option { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f8f8f8; border: 1px solid #e0e0e0; font-size: .86rem; cursor: pointer; user-select: none; text-align: right; }
     .access-option:hover { background: #f0f0f0; }
-    .access-option.selected {
-      background: rgba(201,154,61,.22); border-color: var(--gold); font-weight: 700;
-    }
-    .access-option .indicator {
-      width: 18px; height: 18px; border: 2px solid #aaa; border-radius: 4px;
-      display: grid; place-items: center; font-size: .72rem; color: transparent; flex-shrink: 0;
-    }
-    .access-option.selected .indicator {
-      background: var(--gold); border-color: var(--gold); color: #fff;
-    }
+    .access-option.selected { background: rgba(201,154,61,.22); border-color: var(--gold); font-weight: 700; }
+    .access-option .indicator { width: 18px; height: 18px; border: 2px solid #aaa; border-radius: 4px; display: grid; place-items: center; font-size: .72rem; color: transparent; flex-shrink: 0; }
+    .access-option.selected .indicator { background: var(--gold); border-color: var(--gold); color: #fff; }
     .access-option.selected .indicator::after { content: "✓"; font-weight: 900; }
-
-    .access-summary {
-      font-size: .78rem; color: var(--purple);
-      margin-top: 6px; line-height: 1.6; text-align: right;
-      max-height: 60px; overflow: hidden;
-    }
-
+    .access-summary { font-size: .78rem; color: var(--purple); margin-top: 6px; line-height: 1.6; text-align: right; max-height: 60px; overflow: hidden; }
     .empty-row td { color: var(--text-silver); font-style: italic; padding: 20px; text-align: center; }
-
-    /* نوار دیباگ: نمایش آخرین پاسخ سرور */
-    .debug-bar {
-      margin-top: 20px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #1c1f25;
-      color: #c8f7d0;
-      font-family: Consolas, monospace;
-      font-size: .78rem;
-      direction: ltr;
-      text-align: left;
-      white-space: pre-wrap;
-      max-height: 240px;
-      overflow-y: auto;
-      border: 1px solid #2e6b34;
-    }
-    .debug-bar .err { color: #ff8080; }
-    .debug-bar .ok { color: #7ee88e; }
-    .debug-title {
-      font-weight: 800;
-      color: #e2bd65;
-      margin: 20px 0 6px;
-      font-size: .86rem;
-      direction: rtl;
-      text-align: right;
-    }
   </style>
 </head>
 <body>
@@ -173,7 +67,6 @@
 
     <div class="toolbar">
       <button class="btn btn-primary" id="addUserBtn">+ افزودن کاربر</button>
-      <button class="btn btn-test" id="testBtn">تست اتصال به سرور</button>
       <div class="status-msg" id="statusMsg"></div>
     </div>
 
@@ -194,13 +87,10 @@
         </tbody>
       </table>
     </div>
-
-    <div class="debug-title">لاگ پاسخ‌های سرور (برای عیب‌یابی):</div>
-    <div class="debug-bar" id="debugBar">هنوز درخواستی ارسال نشده است.</div>
   </div>
 
   <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyDbKpH1Lwer8nmL2izEsoFFK62XkVyu8xlY14VCapY1kFCDdncqkGJdAD_NSKsvm1jQ/exec';
 
     const ACCESS_LIST = [
       { key: 'files', label: 'فایل‌های عمومی' },
@@ -243,43 +133,19 @@
     const PASSWORD_REGEX = /^\d{6,}$/;
 
     const $ = id => document.getElementById(id);
-    const debugEl = $('debugBar');
-    function logDebug(msg, isError) {
-      const time = new Date().toLocaleTimeString('fa-IR');
-      const line = `[${time}] ${msg}\n`;
-      debugEl.innerHTML += `<span class="${isError ? 'err' : 'ok'}">${line.replace(/\n/g, '<br>')}</span>`;
-      debugEl.scrollTop = debugEl.scrollHeight;
-    }
-
     function showStatus(text, type) {
       const el = $('statusMsg');
       el.textContent = text;
       el.className = 'status-msg' + (type ? ' ' + type : '');
-      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 8000);
-      logDebug(text, type === 'error');
+      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 5000);
     }
 
-    async function api(action, data = {}) {
-      const payload = { action, ...data };
-      logDebug('→ ارسال: ' + JSON.stringify(payload));
-      try {
-        const res = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify(payload),
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-        });
-        const text = await res.text();
-        logDebug('← پاسخ خام: ' + text);
-        let json;
-        try { json = JSON.parse(text); }
-        catch (e) {
-          throw new Error('پاسخ سرور JSON نیست: ' + text.substring(0, 200));
-        }
-        return json;
-      } catch (e) {
-        logDebug('خطا در fetch: ' + e.message, true);
-        throw e;
-      }
+    function api(action, data = {}) {
+      return fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action, ...data }),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+      }).then(r => r.json());
     }
 
     let users = [];
@@ -291,7 +157,6 @@
         if (!res.ok) throw new Error(res.error || 'خطا');
         users = res.users || [];
         renderUsers();
-        logDebug(`✓ ${users.length} کاربر بارگذاری شد`);
       } catch (e) {
         $('usersBody').innerHTML = '<tr class="empty-row"><td colspan="6">خطا در بارگذاری</td></tr>';
         showStatus('خطا در بارگذاری: ' + e.message, 'error');
@@ -361,11 +226,8 @@
       document.body.appendChild(panel);
 
       function updateSummary() {
-        if (state.access.size === 0) {
-          summary.textContent = 'بدون دسترسی';
-        } else {
-          summary.textContent = Array.from(state.access).map(k => ACCESS_MAP[k] || k).join(' ، ');
-        }
+        if (state.access.size === 0) summary.textContent = 'بدون دسترسی';
+        else summary.textContent = Array.from(state.access).map(k => ACCESS_MAP[k] || k).join(' ، ');
       }
       updateSummary();
 
@@ -397,32 +259,19 @@
         const username = tr.querySelector('[data-field="username"]').value.trim();
         const password = tr.querySelector('[data-field="password"]').value.trim();
 
-        logDebug(`کلیک ذخیره: isNew=${isNew} username=${username} passwordLen=${password.length}`);
-
-        if (!username || !password) {
-          showStatus('کدکاربر و رمز عبور الزامی است.', 'error');
-          return;
-        }
-        if (!USERNAME_REGEX.test(username)) {
-          showStatus('کدکاربر باید بین ۴ تا ۶ رقم باشد.', 'error');
-          return;
-        }
-        if (!PASSWORD_REGEX.test(password)) {
-          showStatus('رمز عبور باید حداقل ۶ رقم باشد.', 'error');
-          return;
-        }
+        if (!username || !password) { showStatus('کدکاربر و رمز عبور الزامی است.', 'error'); return; }
+        if (!USERNAME_REGEX.test(username)) { showStatus('کدکاربر باید بین ۴ تا ۶ رقم باشد.', 'error'); return; }
+        if (!PASSWORD_REGEX.test(password)) { showStatus('رمز عبور باید حداقل ۶ رقم باشد.', 'error'); return; }
 
         const payload = { firstName, lastName, username, password, access: Array.from(state.access) };
 
         try {
           if (isNew) {
             const res = await api('addUser', payload);
-            logDebug('پاسخ addUser: ' + JSON.stringify(res));
             if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
             showStatus('کاربر جدید ثبت شد ✅', 'success');
           } else {
             const res = await api('updateUser', { row: tr.dataset.row, ...payload });
-            logDebug('پاسخ updateUser: ' + JSON.stringify(res));
             if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
             showStatus('تغییرات ذخیره شد ✅', 'success');
           }
@@ -441,12 +290,7 @@
       tr.querySelector('.btn-del').addEventListener('click', async () => {
         if (!confirm('این کاربر حذف شود؟')) return;
         try {
-          if (isNew) {
-            panel.remove();
-            tr.remove();
-            showStatus('ردیف جدید حذف شد.');
-            return;
-          }
+          if (isNew) { panel.remove(); tr.remove(); showStatus('ردیف جدید حذف شد.'); return; }
           const res = await api('deleteUser', { row: tr.dataset.row });
           if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
           showStatus('کاربر حذف شد.', 'success');
@@ -466,16 +310,6 @@
       const newRow = buildRow({ firstName: '', lastName: '', username: '', password: '', access: [] });
       $('usersBody').appendChild(newRow);
       newRow.querySelector('[data-field="firstName"]').focus();
-    });
-
-    $('testBtn').addEventListener('click', async () => {
-      logDebug('=== تست اتصال ===');
-      try {
-        const res = await api('listUsers');
-        logDebug('نتیجه تست: ' + JSON.stringify(res).substring(0, 300));
-      } catch (e) {
-        logDebug('تست ناموفق: ' + e.message, true);
-      }
     });
 
     loadUsers();
