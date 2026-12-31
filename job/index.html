@@ -3,9 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="پنل اختصاصی جویندگان کار | مشاوران بیمه مویرگ">
+  <meta name="description" content="پنل اختصاصی مشتریان | مشاوران بیمه مویرگ">
   <meta name="theme-color" content="#c8c8cc">
-  <title>مشاوران بیمه مویرگ | جویاکار</title>
+  <title>مشاوران بیمه مویرگ | پنل مشتریان</title>
+
+  <link rel="icon" type="image/png" href="../alphalotus.png">
+  <link rel="shortcut icon" type="image/png" href="../alphalotus.png">
+  <link rel="apple-touch-icon" href="../alphalotus.png">
 
   <style>
     :root {
@@ -59,15 +63,11 @@
 
     @keyframes softShine {
       from { transform: translate3d(-1%, -1%, 0); opacity: .72; }
-      to   { transform: translate3d(1%, 1%, 0);  opacity: 1; }
+      to { transform: translate3d(1%, 1%, 0); opacity: 1; }
     }
 
     a { text-decoration: none; color: inherit; }
-
-    .container {
-      width: min(100% - 28px, 720px);
-      margin: auto;
-    }
+    .container { width: min(100% - 28px, 720px); margin: auto; }
 
     .top-nav {
       position: sticky;
@@ -79,392 +79,160 @@
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      align-items: stretch;
-      gap: 4px;
-    }
-
+    .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 4px; }
     .nav-list li { flex: 1; display: flex; }
 
     .nav-link {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 11px 4px;
-      font-size: .84rem;
-      font-weight: 700;
-      color: var(--text-green);
-      border-radius: 12px;
-      line-height: 1.5;
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 11px 4px; font-size: .84rem;
+      font-weight: 700; color: var(--text-green);
+      border-radius: 12px; line-height: 1.5;
       transition: background .2s ease, color .2s ease;
     }
-
     .nav-link:hover { background: rgba(198,161,91,.22); }
-
     .nav-link.active {
-      color: var(--gold);
-      font-weight: 800;
-      background: rgba(198,161,91,.22);
-      box-shadow: inset 0 -3px 0 var(--gold);
+      color: var(--gold); font-weight: 800;
+      background: rgba(198,161,91,.22); box-shadow: inset 0 -3px 0 var(--gold);
     }
 
-    @media (max-width: 430px) {
-      .nav-link { font-size: .76rem; padding: 10px 2px; }
-    }
+    @media (max-width: 430px) { .nav-link { font-size: .76rem; padding: 10px 2px; } }
 
     header { padding: 22px 0 14px; }
-
     .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin: 0 auto 10px;
-      direction: ltr;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; margin: 0 auto 10px; direction: ltr;
     }
-
     .brand-company {
-      flex: 1;
-      text-align: left;
-      direction: rtl;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--text-green);
-      letter-spacing: -.4px;
+      flex: 1; text-align: left; direction: rtl;
+      font-size: 1.35rem; font-weight: 800; color: var(--text-green);
     }
-
     .brand-row .logo-wrap {
-      flex: 0 0 92px;
-      width: 92px;
-      height: 92px;
-      margin: 0;
-      order: 2;
-      display: grid;
-      place-items: center;
-      background: transparent;
+      flex: 0 0 92px; width: 92px; height: 92px;
+      margin: 0; order: 2; display: grid; place-items: center;
     }
-
     .logo { width: 88%; height: 88%; object-fit: contain; }
-
     .alpha-logo-wrap {
-      width: 130px;
-      height: 130px;
-      margin: 6px auto 0;
-      display: grid;
-      place-items: center;
-      background: transparent;
+      width: 130px; height: 130px; margin: 6px auto 0;
+      display: grid; place-items: center;
     }
-
     .alpha-logo { width: 92%; height: 92%; object-fit: contain; }
 
     main { padding: 8px 0 42px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .section { margin-top: 16px; padding: 21px 0; }
+    .section-title {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 16px; font-size: 1.05rem;
+      color: var(--purple) !important;
+    }
+    .section-title::before {
+      content: ""; width: 4px; height: 24px;
+      border-radius: 4px; background: var(--gold);
     }
 
-    @media (min-width: 620px) {
-      .grid { grid-template-columns: 1fr 1fr; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .gallery-item { margin: 0; overflow: hidden; border-radius: 18px; }
+    .gallery-item img { display: block; width: 100%; height: clamp(120px, 35vw, 240px); object-fit: contain; }
+    .gallery-item > a { display: block; height: 100%; }
+    .gallery-item figcaption {
+      padding: 0 4px 10px; color: var(--text-silver);
+      font-size: .95rem; font-weight: 800; text-align: center;
     }
+    .gallery-item figcaption a {
+      display: block; padding: 10px 4px 8px;
+      color: var(--text-green) !important;
+    }
+    .gallery-item figcaption a:hover { color: var(--gold) !important; text-decoration: underline; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
 
     .btn {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      padding: 14px 18px;
-      border-radius: 16px;
-      font-weight: 700;
-      font-size: .94rem;
-      transition: .2s ease;
-      cursor: pointer;
-      text-align: right;
+      min-height: 64px; display: flex; align-items: center;
+      padding: 14px 18px; border-radius: 16px;
+      font-weight: 700; font-size: .94rem;
+      transition: .2s ease; cursor: pointer; text-align: right;
       color: var(--text-green);
     }
-
-    .btn.full { grid-column: 1 / -1; }
-
     .btn.gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      border: 1px solid transparent;
       box-shadow: 0 4px 12px rgba(201,154,61,.25);
-      color: var(--text-green);
     }
-
-    .btn.gold:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255,255,255,.55);
-      box-shadow: 0 10px 24px rgba(201,154,61,.35);
-    }
-
-    .btn-text { flex-grow: 1; color: var(--text-green); }
-
-    .btn-text small {
-      display: block;
-      font-weight: 500;
-      font-size: .78rem;
-      color: var(--text-purple);
-      margin-top: 3px;
-    }
-
-    .btn.gold .btn-text small { color: var(--text-purple); }
+    .btn.gold:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201,154,61,.35); }
+    .btn-text { flex-grow: 1; }
+    .btn-text small { display: block; font-weight: 500; font-size: .78rem; color: var(--text-purple); margin-top: 3px; }
 
     .accordion {
       grid-column: 1 / -1;
       background: rgba(198,161,91,.14);
       border: 1px solid rgba(198,161,91,.50);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: background .2s ease, border-color .2s ease;
+      border-radius: 18px; overflow: hidden;
     }
-
-    .accordion[open] {
-      background: rgba(198,161,91,.18);
-      border-color: rgba(198,161,91,.70);
-    }
-
+    .accordion[open] { background: rgba(198,161,91,.18); border-color: rgba(198,161,91,.70); }
     .accordion summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 64px;
-      box-sizing: border-box;
-      font-weight: 700;
-      font-size: .94rem;
+      list-style: none; cursor: pointer; padding: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 64px; font-weight: 700; font-size: .94rem;
       color: var(--text-green);
-      transition: background .2s ease;
     }
-
-    .accordion summary:hover { background: rgba(198,161,91,.10); }
-
     .accordion summary::-webkit-details-marker { display: none; }
-    .accordion summary::marker { display: none; content: ""; }
-
     .accordion summary::after {
-      content: "▾";
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--text-purple);
-      transition: transform .25s ease;
-      flex-shrink: 0;
-      line-height: 1;
+      content: "▾"; font-size: 1.7rem; font-weight: 900;
+      color: var(--text-purple); transition: transform .25s ease;
     }
-
     .accordion[open] summary::after { transform: rotate(180deg); }
-
     .accordion-content {
       padding: 14px 18px 18px;
       border-top: 1px solid rgba(198,161,91,.30);
-      color: var(--text-purple);
-      font-weight: 500;
-      font-size: .9rem;
-      line-height: 2;
-      animation: slideDown .25s ease;
-    }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+      color: var(--text-purple); font-weight: 500; font-size: .9rem; line-height: 2;
     }
 
     .address-line { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
     .address-pin { flex-shrink: 0; font-size: 1.15rem; line-height: 1.6; }
-    .address-text { flex: 1; }
 
     .map-buttons { display: flex; gap: 8px; margin-top: 14px; }
-
     .map-buttons a {
-      flex: 1;
-      text-align: center;
-      padding: 10px 8px;
+      flex: 1; text-align: center; padding: 10px 8px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      border: 1px solid transparent;
-      border-radius: 10px;
-      font-size: .82rem;
-      font-weight: 700;
-      color: var(--text-purple);
-      transition: .2s ease;
-      box-shadow: 0 3px 8px rgba(201,154,61,.22);
+      border-radius: 10px; font-size: .82rem; font-weight: 700;
+      color: var(--text-purple); box-shadow: 0 3px 8px rgba(201,154,61,.22);
     }
 
-    .map-buttons a:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(201,154,61,.38);
-    }
-
-    .interview-form { display: grid; gap: 12px; }
+    .consult-form { display: grid; gap: 12px; }
     .form-field { display: grid; gap: 6px; }
-
-    .form-field label {
-      font-weight: 700;
-      font-size: .85rem;
-      color: var(--text-green);
-    }
-
+    .form-field label { font-weight: 700; font-size: .85rem; color: var(--text-green); }
     .form-field input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
       border: 1.5px solid rgba(198,161,91,.55);
       background: rgba(255,255,255,.72);
-      font-family: inherit;
-      font-size: .95rem;
-      color: var(--text-green);
-      outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      font-family: inherit; font-size: .95rem;
+      color: var(--text-green); outline: none;
     }
-
     .form-field input::placeholder { color: #9a9aa6; font-size: .88rem; }
     .form-field input:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
 
     .form-submit {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 4px;
-      padding: 12px;
-      border: 0;
-      border-radius: 12px;
+      width: 100%; min-height: 52px; margin-top: 4px; padding: 12px;
+      border: 0; border-radius: 12px;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--text-purple);
-      font-family: inherit;
-      font-weight: 800;
-      font-size: .95rem;
-      cursor: pointer;
-      transition: .2s ease;
+      color: var(--text-purple); font-family: inherit;
+      font-weight: 800; font-size: .95rem; cursor: pointer;
       box-shadow: 0 4px 12px rgba(201,154,61,.28);
     }
-
-    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
-    .form-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
-
+    .form-submit:disabled { opacity: .65; cursor: not-allowed; }
     .form-message {
-      margin: 4px 0 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: .85rem;
-      font-weight: 600;
-      text-align: center;
-      display: none;
+      margin: 4px 0 0; padding: 10px 12px; border-radius: 10px;
+      font-size: .85rem; font-weight: 600; text-align: center; display: none;
     }
-
     .form-message.success {
-      display: block;
-      background: rgba(23,107,67,.10);
-      border: 1px solid rgba(23,107,67,.35);
-      color: var(--text-green);
+      display: block; background: rgba(23,107,67,.10);
+      border: 1px solid rgba(23,107,67,.35); color: var(--text-green);
     }
-
     .form-message.error {
-      display: block;
-      background: rgba(198,40,40,.08);
-      border: 1px solid rgba(198,40,40,.30);
-      color: #b71c1c;
+      display: block; background: rgba(198,40,40,.08);
+      border: 1px solid rgba(198,40,40,.30); color: #b71c1c;
     }
 
-    footer {
-      text-align: center;
-      color: var(--text-silver);
-      font-size: .78rem;
-      padding: 4px 0 30px;
-    }
-
-    .pwd-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(20,20,25,.55);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-
-    .pwd-overlay[hidden] { display: none; }
-
-    .pwd-box {
-      width: min(100%, 360px);
-      background: linear-gradient(160deg, #f7f7f9, #ececf0);
-      border: 1.5px solid rgba(198,161,91,.65);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 18px 45px rgba(0,0,0,.30);
-      text-align: center;
-      animation: pwdPop .22s ease;
-    }
-
-    @keyframes pwdPop {
-      from { opacity: 0; transform: translateY(10px) scale(.97); }
-      to   { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .pwd-box h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 800; color: var(--text-green); }
-
-    .pwd-box .pwd-desc {
-      margin: 0 0 14px;
-      font-size: .84rem;
-      line-height: 1.9;
-      color: var(--text-purple);
-    }
-
-    .pwd-box input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(198,161,91,.55);
-      background: #fff;
-      font-family: inherit;
-      font-size: .95rem;
-      color: var(--text-green);
-      text-align: center;
-      outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .pwd-box input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,154,61,.20); }
-
-    .pwd-actions { display: flex; gap: 10px; margin-top: 14px; }
-
-    .pwd-actions button {
-      flex: 1;
-      min-height: 46px;
-      border-radius: 12px;
-      border: 0;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .pwd-actions button[type="submit"] {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: var(--text-purple);
-      box-shadow: 0 4px 12px rgba(201,154,61,.30);
-    }
-
-    .pwd-actions button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(201,154,61,.40); }
-
-    #teamPwdCancel {
-      background: rgba(198,161,91,.14);
-      border: 1px solid rgba(198,161,91,.50);
-      color: var(--text-green);
-    }
-
-    #teamPwdCancel:hover { background: rgba(198,161,91,.25); }
-
-    .pwd-error { margin: 10px 0 0; font-size: .8rem; font-weight: 700; color: #b71c1c; }
+    footer { text-align: center; color: var(--text-silver); font-size: .78rem; padding: 4px 0 30px; }
   </style>
 </head>
 <body>
@@ -473,9 +241,9 @@
     <div class="container">
       <ul class="nav-list">
         <li><a class="nav-link" href="../index.html">مشاور بیمه</a></li>
-        <li><a class="nav-link" href="../moshtari/index.html">باشگاه مشتریان</a></li>
-        <li><a class="nav-link active" href="index.html">فرصت شغلی</a></li>
-        <li><a class="nav-link" href="#" id="teamLink">همکاران</a></li>
+        <li><a class="nav-link active" href="index.html">باشگاه مشتریان</a></li>
+        <li><a class="nav-link" href="../job/index.html">فرصت شغلی</a></li>
+        <li><a class="nav-link" href="../team/index.html">همکاران</a></li>
       </ul>
     </div>
   </nav>
@@ -495,44 +263,80 @@
   </header>
 
   <main class="container">
+
+    <section class="section">
+      <h2 class="section-title">فرصت سرمایه‌گذاری</h2>
+
+      <div class="gallery">
+
+        <figure class="gallery-item">
+          <figcaption>
+            <a href="../zendegi/index.html">طلا و نقره</a>
+          </figcaption>
+
+          <a href="../zendegi/index.html" aria-label="مشاهده طرح طلا و نقره">
+            <img src="../gands.png" alt="طرح سرمایه‌گذاری طلا و نقره">
+          </a>
+        </figure>
+
+        <figure class="gallery-item">
+          <figcaption>
+            <a href="../count/index.html">کانتر</a>
+          </figcaption>
+
+          <a href="../count/index.html" aria-label="مشاهده طرح بیمه کانتر">
+            <img src="../gallery-1.png" alt="طرح بیمه کانتر">
+          </a>
+        </figure>
+
+      </div>
+    </section>
+
     <div class="grid">
 
-      <a href="../infojob/index.html" class="btn gold">
+      <a href="../insurance/" class="btn gold">
         <div class="btn-text">
-          فرصت شغلی
-          <small>توضیحات کامل شغل</small>
+          محصولات و خدمات بیمه‌ای
+          <small>مشاهده انواع بیمه‌ها و ثبت درخواست</small>
+        </div>
+      </a>
+
+      <a href="../form/index.html" class="btn gold">
+        <div class="btn-text">
+          تکمیل فرم بیمه
+          <small>ثبت بیمه‌های فعلی و دریافت هدیه 🎁</small>
         </div>
       </a>
 
       <details class="accordion">
-        <summary>درخواست مصاحبه</summary>
+        <summary>درخواست مشاوره</summary>
         <div class="accordion-content">
           <p style="margin:0 0 12px; font-size:.88rem;">
-            لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مصاحبه با شما تماس بگیرند.
+            لطفاً اطلاعات خود را وارد کنید تا کارشناسان ما برای هماهنگی زمان مشاوره با شما تماس بگیرند.
           </p>
 
-          <form class="interview-form" id="interviewForm" novalidate>
+          <form class="consult-form" id="consultationForm" novalidate>
             <div class="form-field">
-              <label for="fullName">نام و نام‌خانوادگی</label>
-              <input type="text" id="fullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
+              <label for="consultFullName">نام و نام‌خانوادگی</label>
+              <input type="text" id="consultFullName" name="fullName" placeholder="مثلاً: مصطفی دشتی" autocomplete="name" required>
             </div>
 
             <div class="form-field">
-              <label for="phone">شماره تماس</label>
-              <input type="tel" id="phone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
+              <label for="consultPhone">شماره تماس</label>
+              <input type="tel" id="consultPhone" name="phone" placeholder="مثلاً: 09131527153" inputmode="tel" autocomplete="tel" required>
             </div>
 
-            <button type="submit" class="form-submit" id="submitBtn">ثبت درخواست</button>
+            <button type="submit" class="form-submit" id="consultSubmitBtn">ثبت درخواست</button>
           </form>
 
-          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          <p class="form-message" id="consultFormMessage" role="status" aria-live="polite"></p>
         </div>
       </details>
 
-      <a href="https://meet.google.com/mru-siwy-nzj" class="btn gold" target="_blank" rel="noopener noreferrer">
+      <a href="https://meet.google.com/ghy-noom-fzy" class="btn gold" target="_blank" rel="noopener noreferrer">
         <div class="btn-text">
-          جلسه مصاحبه
-          <small>لینک مصاحبه آنلاین | Google Meet</small>
+          جلسه مشاوره
+          <small>لینک مشاوره آنلاین | Google Meet</small>
         </div>
       </a>
 
@@ -560,32 +364,17 @@
 
   <footer>© مصطفی دشتی — ۱۹۳۱۰</footer>
 
-  <div class="pwd-overlay" id="teamModal" hidden>
-    <div class="pwd-box" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-      <h3 id="teamModalTitle">ورود به پنل همکاران</h3>
-      <p class="pwd-desc">برای دسترسی به این بخش، رمز عبور را وارد کنید.</p>
-      <form id="teamPwdForm" novalidate>
-        <input type="password" id="teamPwdInput" placeholder="رمز عبور" autocomplete="off" required>
-        <div class="pwd-actions">
-          <button type="submit">ورود</button>
-          <button type="button" id="teamPwdCancel">انصراف</button>
-        </div>
-        <p class="pwd-error" id="teamPwdError" hidden>رمز عبور نادرست است.</p>
-      </form>
-    </div>
-  </div>
-
   <script>
     (function () {
-      var form = document.getElementById('interviewForm');
-      var msg = document.getElementById('formMessage');
-      var btn = document.getElementById('submitBtn');
+      var form = document.getElementById('consultationForm');
+      var msg = document.getElementById('consultFormMessage');
+      var btn = document.getElementById('consultSubmitBtn');
       var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = document.getElementById('fullName').value.trim();
-        var phone = document.getElementById('phone').value.trim();
+        var name = document.getElementById('consultFullName').value.trim();
+        var phone = document.getElementById('consultPhone').value.trim();
 
         if (!name || name.length < 3) {
           showMessage('لطفاً نام و نام‌خانوادگی خود را کامل وارد کنید.', 'error');
@@ -608,7 +397,7 @@
 
         fetch(SCRIPT_URL, {
           method: 'POST',
-          body: JSON.stringify({ fullName: name, phone: phone, type: 'interview' }),
+          body: JSON.stringify({ fullName: name, phone: phone, type: 'consultation' }),
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }
         })
         .then(function () {
@@ -628,44 +417,6 @@
         msg.textContent = text;
         msg.className = 'form-message ' + type;
       }
-    })();
-
-    (function () {
-      var TEAM_PASSWORD = 'imo';
-      var TEAM_URL = '../team/index.html';
-      var teamLink = document.getElementById('teamLink');
-      var overlay = document.getElementById('teamModal');
-      var form = document.getElementById('teamPwdForm');
-      var input = document.getElementById('teamPwdInput');
-      var cancel = document.getElementById('teamPwdCancel');
-      var error = document.getElementById('teamPwdError');
-      if (!teamLink || !overlay || !form) return;
-
-      function openModal(e) {
-        if (e) e.preventDefault();
-        error.hidden = true;
-        input.value = '';
-        overlay.hidden = false;
-        setTimeout(function () { input.focus(); }, 60);
-      }
-      function closeModal() {
-        overlay.hidden = true;
-        input.value = '';
-        error.hidden = true;
-      }
-      teamLink.addEventListener('click', openModal);
-      cancel.addEventListener('click', closeModal);
-      overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (input.value.trim().toLowerCase() === TEAM_PASSWORD) {
-          window.location.href = TEAM_URL;
-        } else {
-          error.hidden = false;
-          input.select();
-        }
-      });
     })();
   </script>
 </body>
