@@ -17,12 +17,10 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: Tahoma, Arial, sans-serif;
       color: var(--text-green);
-      background:
-        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background: linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
       background-attachment: fixed;
       padding: 20px 12px;
     }
@@ -30,10 +28,7 @@
     header { text-align: center; margin-bottom: 20px; }
     h1 { color: var(--green); font-size: 1.4rem; margin: 0 0 6px; }
     .sub { color: var(--purple); font-size: .86rem; }
-    .toolbar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-      margin-bottom: 14px;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
     .btn {
       padding: 11px 18px; border: 0; border-radius: 12px;
       font-family: inherit; font-weight: 800; font-size: .9rem;
@@ -49,10 +44,7 @@
       background: rgba(255,255,255,.6); color: var(--green);
       border: 1.5px solid rgba(198,161,91,.55);
     }
-    .status-msg {
-      flex: 1; font-size: .82rem; font-weight: 700;
-      color: var(--purple); text-align: left; min-height: 20px;
-    }
+    .status-msg { flex: 1; font-size: .82rem; font-weight: 700; color: var(--purple); text-align: left; min-height: 20px; }
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
 
@@ -73,7 +65,7 @@
       vertical-align: middle;
     }
     tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
-    input.cell-input, input[type="password"].cell-input {
+    input.cell-input {
       width: 100%; padding: 7px 8px; font-size: .82rem;
       border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px;
       background: #fff; color: var(--text-green);
@@ -96,7 +88,6 @@
     .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
     .btn-del:hover { background: rgba(198,40,40,.3); }
 
-    /* دسترسی‌ها: کپی‌شده از فایل فرم، ولی multi-select */
     .access-toggle {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 12px; border-radius: 9px;
@@ -139,16 +130,10 @@
 
     .access-summary {
       font-size: .74rem; color: var(--purple);
-      margin-top: 4px; line-height: 1.5;
-      text-align: right;
+      margin-top: 4px; line-height: 1.5; text-align: right;
     }
-
     .access-cell-wrap { position: relative; }
-
-    .empty-row td {
-      color: var(--text-silver); font-style: italic;
-      padding: 20px; text-align: center;
-    }
+    .empty-row td { color: var(--text-silver); font-style: italic; padding: 20px; text-align: center; }
   </style>
 </head>
 <body>
@@ -167,11 +152,11 @@
     <table>
       <thead>
         <tr>
-          <th style="width:14%">نام</th>
-          <th style="width:14%">نام خانوادگی</th>
-          <th style="width:14%">کد پرسنلی</th>
-          <th style="width:20%">رمز عبور (کد ملی)</th>
-          <th style="width:28%">دسترسی‌ها</th>
+          <th style="width:13%">نام</th>
+          <th style="width:13%">نام خانوادگی</th>
+          <th style="width:13%">کد پرسنلی</th>
+          <th style="width:18%">رمز عبور (کد ملی)</th>
+          <th style="width:33%">دسترسی‌ها</th>
           <th style="width:10%">عملیات</th>
         </tr>
       </thead>
@@ -185,27 +170,46 @@
     // ================== تنظیمات ==================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
-    // لیست دسترسی‌ها (کلید: عنوان فارسی)
+    // لیست کامل دسترسی‌ها (۱۵ آموزش + ۱۵ آزمون + فایل‌های عمومی)
     const ACCESS_LIST = [
       { key: 'files', label: 'فایل‌های عمومی' },
-      { key: 't0', label: 'آموزش پایه' },
-      { key: 't1', label: 'آموزش مشاور فروش' },
-      { key: 't2', label: 'آموزش مدیر جذب' },
-      { key: 't3', label: 'آموزش مدیر فروش سوم' },
-      { key: 't4', label: 'آموزش مدیر فروش دوم' },
-      { key: 't5', label: 'آموزش مدیر فروش اول' },
-      { key: 'q0', label: 'آزمون پایه' },
-      { key: 'q1', label: 'آزمون مشاور فروش' },
-      { key: 'q2', label: 'آزمون مدیر جذب' },
-      { key: 'q3', label: 'آزمون مدیر فروش سوم' },
-      { key: 'q4', label: 'آزمون مدیر فروش دوم' },
-      { key: 'q5', label: 'آزمون مدیر فروش اول' }
+
+      { key: 't0',  label: 'آموزش پایه' },
+      { key: 't1',  label: 'آموزش مشاور فروش' },
+      { key: 't2',  label: 'آموزش مدیر جذب' },
+      { key: 't3',  label: 'آموزش مدیر فروش سوم' },
+      { key: 't4',  label: 'آموزش مدیر فروش دوم' },
+      { key: 't5',  label: 'آموزش مدیر فروش اول' },
+      { key: 't6',  label: 'آموزش مدیر آموزش سوم' },
+      { key: 't7',  label: 'آموزش مدیر آموزش دوم' },
+      { key: 't8',  label: 'آموزش مدیر آموزش اول' },
+      { key: 't9',  label: 'آموزش معاون منطقه سوم' },
+      { key: 't10', label: 'آموزش معاون منطقه دوم' },
+      { key: 't11', label: 'آموزش معاون منطقه اول' },
+      { key: 't12', label: 'آموزش مدیر ارشد سوم' },
+      { key: 't13', label: 'آموزش مدیر ارشد دوم' },
+      { key: 't14', label: 'آموزش مدیر ارشد اول' },
+
+      { key: 'q0',  label: 'آزمون پایه' },
+      { key: 'q1',  label: 'آزمون مشاور فروش' },
+      { key: 'q2',  label: 'آزمون مدیر جذب' },
+      { key: 'q3',  label: 'آزمون مدیر فروش سوم' },
+      { key: 'q4',  label: 'آزمون مدیر فروش دوم' },
+      { key: 'q5',  label: 'آزمون مدیر فروش اول' },
+      { key: 'q6',  label: 'آزمون مدیر آموزش سوم' },
+      { key: 'q7',  label: 'آزمون مدیر آموزش دوم' },
+      { key: 'q8',  label: 'آزمون مدیر آموزش اول' },
+      { key: 'q9',  label: 'آزمون معاون منطقه سوم' },
+      { key: 'q10', label: 'آزمون معاون منطقه دوم' },
+      { key: 'q11', label: 'آزمون معاون منطقه اول' },
+      { key: 'q12', label: 'آزمون مدیر ارشد سوم' },
+      { key: 'q13', label: 'آزمون مدیر ارشد دوم' },
+      { key: 'q14', label: 'آزمون مدیر ارشد اول' }
     ];
 
     const ACCESS_MAP = {};
     ACCESS_LIST.forEach(a => ACCESS_MAP[a.key] = a.label);
 
-    // ================== ابزارها ==================
     const $ = id => document.getElementById(id);
     function showStatus(text, type) {
       const el = $('statusMsg');
@@ -222,7 +226,6 @@
       }).then(r => r.json());
     }
 
-    // ================== رندر جدول ==================
     let users = [];
 
     async function loadUsers() {
@@ -273,14 +276,11 @@
         </td>
       `;
 
-      // وضعیت انتخاب‌ها
       const state = { access: new Set(user.access || []) };
-
       const toggle = tr.querySelector('.access-toggle');
       const panel = tr.querySelector('.access-panel');
       const summary = tr.querySelector('.access-summary');
 
-      // ساخت پنل انتخاب
       ACCESS_LIST.forEach(a => {
         const item = document.createElement('div');
         item.className = 'access-option';
@@ -310,7 +310,6 @@
       }
       updateSummary();
 
-      // باز/بسته کردن پنل
       toggle.addEventListener('click', e => {
         e.stopPropagation();
         document.querySelectorAll('.access-panel').forEach(p => {
@@ -320,7 +319,6 @@
       });
       document.addEventListener('click', () => panel.hidden = true);
 
-      // دکمه‌های عملیات
       tr.querySelector('.btn-save').addEventListener('click', async () => {
         const firstName = tr.querySelector('[data-field="firstName"]').value.trim();
         const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
@@ -340,10 +338,7 @@
           return;
         }
 
-        const payload = {
-          firstName, lastName, username, password,
-          access: Array.from(state.access)
-        };
+        const payload = { firstName, lastName, username, password, access: Array.from(state.access) };
 
         try {
           if (isNew) {
@@ -362,7 +357,6 @@
       });
 
       tr.querySelector('.btn-edit').addEventListener('click', () => {
-        // فوکوس روی اولین فیلد برای ویرایش
         tr.querySelector('[data-field="firstName"]').focus();
         showStatus('می‌توانید اطلاعات را ویرایش و سپس ✔️ را بزنید.');
       });
@@ -370,11 +364,7 @@
       tr.querySelector('.btn-del').addEventListener('click', async () => {
         if (!confirm('این کاربر حذف شود؟')) return;
         try {
-          if (isNew) {
-            tr.remove();
-            showStatus('ردیف جدید حذف شد.');
-            return;
-          }
+          if (isNew) { tr.remove(); showStatus('ردیف جدید حذف شد.'); return; }
           const res = await api('deleteUser', { row: tr.dataset.row });
           if (!res.ok) throw new Error(res.error);
           showStatus('کاربر حذف شد.', 'success');
@@ -387,15 +377,10 @@
       return tr;
     }
 
-    // ================== افزودن ردیف جدید ==================
     $('addUserBtn').addEventListener('click', () => {
-      // حذف ردیف خالی قبلی اگر هست
       const emptyRow = $('usersBody').querySelector('.empty-row');
       if (emptyRow) emptyRow.remove();
-
-      const newRow = buildRow({
-        firstName: '', lastName: '', username: '', password: '', access: []
-      });
+      const newRow = buildRow({ firstName: '', lastName: '', username: '', password: '', access: [] });
       $('usersBody').appendChild(newRow);
       newRow.querySelector('[data-field="firstName"]').focus();
     });
@@ -405,7 +390,6 @@
       showStatus('بارگذاری مجدد...');
     });
 
-    // ================== شروع ==================
     loadUsers();
   </script>
 </body>
