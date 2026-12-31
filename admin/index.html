@@ -40,10 +40,6 @@
       box-shadow: 0 4px 12px rgba(201,154,61,.3);
     }
     .btn-primary:hover { transform: translateY(-2px); }
-    .btn-ghost {
-      background: rgba(255,255,255,.6); color: var(--green);
-      border: 1.5px solid rgba(198,161,91,.55);
-    }
     .status-msg { flex: 1; font-size: .82rem; font-weight: 700; color: var(--purple); text-align: left; min-height: 20px; }
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
@@ -124,10 +120,10 @@
     }
     .access-toggle:hover { background: rgba(201,154,61,.28); }
 
-    /* پنل انتخاب: fixed تا از overflow جدول بیرون بزند */
+    /* پنل انتخاب: fixed و روی همه چیز */
     .access-panel {
       position: fixed;
-      z-index: 9999;
+      z-index: 99999;
       padding: 12px;
       background: #fff;
       border: 1.5px solid rgba(198,161,91,.7);
@@ -136,7 +132,7 @@
       display: grid;
       gap: 6px;
       width: 300px;
-      max-height: 400px;
+      max-height: 65vh;
       overflow-y: auto;
     }
     .access-panel[hidden] { display: none; }
@@ -183,7 +179,6 @@
 
     <div class="toolbar">
       <button class="btn btn-primary" id="addUserBtn">+ افزودن کاربر</button>
-      <button class="btn btn-ghost" id="refreshBtn">↻ بارگذاری مجدد</button>
       <div class="status-msg" id="statusMsg"></div>
     </div>
 
@@ -207,13 +202,10 @@
   </div>
 
   <script>
-    // ================== تنظیمات ==================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
-    // لیست کامل دسترسی‌ها (همه ۳۰ مورد + فایل‌های عمومی)
     const ACCESS_LIST = [
       { key: 'files', label: 'فایل‌های عمومی' },
-
       { key: 't0',  label: 'آموزش پایه' },
       { key: 't1',  label: 'آموزش مشاور فروش' },
       { key: 't2',  label: 'آموزش مدیر جذب' },
@@ -229,7 +221,6 @@
       { key: 't12', label: 'آموزش مدیر ارشد سوم' },
       { key: 't13', label: 'آموزش مدیر ارشد دوم' },
       { key: 't14', label: 'آموزش مدیر ارشد اول' },
-
       { key: 'q0',  label: 'آزمون پایه' },
       { key: 'q1',  label: 'آزمون مشاور فروش' },
       { key: 'q2',  label: 'آزمون مدیر جذب' },
@@ -250,7 +241,6 @@
     const ACCESS_MAP = {};
     ACCESS_LIST.forEach(a => ACCESS_MAP[a.key] = a.label);
 
-    // اعتبارسنجی: کدکاربر ۴ تا ۶ رقم، رمز عبور حداقل ۶ کاراکتر
     const USERNAME_REGEX = /^\d{4,6}$/;
     const PASSWORD_REGEX = /^\d{6,}$/;
 
@@ -259,7 +249,7 @@
       const el = $('statusMsg');
       el.textContent = text;
       el.className = 'status-msg' + (type ? ' ' + type : '');
-      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 4500);
+      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 5000);
     }
 
     function api(action, data = {}) {
@@ -295,7 +285,6 @@
       users.forEach(u => body.appendChild(buildRow(u)));
     }
 
-    // ================== ساخت ردیف کاربر ==================
     function buildRow(user) {
       const tr = document.createElement('tr');
       tr.dataset.row = user.row || '';
@@ -323,7 +312,6 @@
       const toggle = tr.querySelector('.access-toggle');
       const summary = tr.querySelector('.access-summary');
 
-      // ساخت پنل انتخاب به‌صورت fixed و افزودن به body
       const panel = document.createElement('div');
       panel.className = 'access-panel';
       panel.hidden = true;
@@ -359,49 +347,29 @@
       }
       updateSummary();
 
-      // باز کردن پنل زیر دکمه با موقعیت fixed
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        // بستن بقیه پنل‌ها
         document.querySelectorAll('.access-panel').forEach(p => {
           if (p !== panel) p.hidden = true;
         });
-        if (!panel.hidden) {
-          panel.hidden = true;
-          return;
-        }
+        if (!panel.hidden) { panel.hidden = true; return; }
         const rect = toggle.getBoundingClientRect();
         panel.hidden = false;
-        // موقعیت‌دهی
         const panelWidth = 300;
         let left = rect.left;
-        if (left + panelWidth > window.innerWidth - 10) {
-          left = window.innerWidth - panelWidth - 10;
-        }
+        if (left + panelWidth > window.innerWidth - 10) left = window.innerWidth - panelWidth - 10;
         if (left < 10) left = 10;
-
         let top = rect.bottom + 6;
-        // اگر فضای کافی زیر نیست، بالا باز شود
-        if (top + 400 > window.innerHeight) {
-          top = Math.max(10, window.innerHeight - 410);
-        }
+        if (top + 300 > window.innerHeight) top = Math.max(10, window.innerHeight - 380);
         panel.style.left = left + 'px';
         panel.style.top = top + 'px';
       });
 
-      // جلوگیری از بستن پنل با کلیک روی خود پنل
       panel.addEventListener('click', (e) => e.stopPropagation());
+      panel.addEventListener('scroll', (e) => e.stopPropagation());
 
-      // بستن پنل با کلیک بیرون
-      document.addEventListener('click', () => {
-        panel.hidden = true;
-      });
+      document.addEventListener('click', () => { panel.hidden = true; });
 
-      // اسکرول/تغییر اندازه: بستن پنل برای جلوگیری از جا شدن در جای غلط
-      window.addEventListener('scroll', () => { panel.hidden = true; }, true);
-      window.addEventListener('resize', () => { panel.hidden = true; });
-
-      // دکمه ذخیره
       tr.querySelector('.btn-save').addEventListener('click', async () => {
         const firstName = tr.querySelector('[data-field="firstName"]').value.trim();
         const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
@@ -467,20 +435,12 @@
       return tr;
     }
 
-    // ================== دکمه‌های بالای صفحه ==================
     $('addUserBtn').addEventListener('click', () => {
       const emptyRow = $('usersBody').querySelector('.empty-row');
       if (emptyRow) emptyRow.remove();
       const newRow = buildRow({ firstName: '', lastName: '', username: '', password: '', access: [] });
       $('usersBody').appendChild(newRow);
       newRow.querySelector('[data-field="firstName"]').focus();
-    });
-
-    $('refreshBtn').addEventListener('click', () => {
-      // پاک کردن پنل‌های باز قبلی
-      document.querySelectorAll('.access-panel').forEach(p => p.remove());
-      loadUsers();
-      showStatus('بارگذاری مجدد...');
     });
 
     loadUsers();
