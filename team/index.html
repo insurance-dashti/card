@@ -226,15 +226,15 @@
     <section id="loginSection">
       <div class="login-wrap">
         <h2>ورود به پنل همکاران</h2>
-        <p>لطفاً کد پرسنلی و کد ملی خود را وارد کنید.</p>
+        <p>لطفاً نام‌کاربری و رمز عبور خود را وارد کنید.</p>
         <form id="loginForm" novalidate>
           <div class="login-field">
-            <label for="loginUser">کد پرسنلی (۵ رقمی)</label>
-            <input type="text" id="loginUser" inputmode="numeric" placeholder="مثلاً 19310" autocomplete="username">
+            <label for="loginUser">نام‌کاربری</label>
+            <input type="text" id="loginUser" inputmode="numeric" placeholder="19310" autocomplete="username">
           </div>
           <div class="login-field">
-            <label for="loginPass">کد ملی (۱۰ رقمی)</label>
-            <input type="password" id="loginPass" inputmode="numeric" placeholder="۱۰ رقم" autocomplete="current-password">
+            <label for="loginPass">رمز عبور</label>
+            <input type="password" id="loginPass" inputmode="numeric" placeholder="۱۰رقم" autocomplete="current-password">
           </div>
           <button type="submit" class="login-btn" id="loginBtn">ورود</button>
           <p class="login-msg" id="loginMsg"></p>
@@ -317,7 +317,6 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
-    // ================== دسته‌بندی آموزش‌ها ==================
     const TRAINING_CATEGORIES = [
       {
         key: 't0',
@@ -360,7 +359,6 @@
       { key: 't14', title: 'آموزش مدیر ارشد اول', items: [] }
     ];
 
-    // ================== دسته‌بندی آزمون‌ها ==================
     const QUIZ_CATEGORIES = [
       { key: 'q0', title: 'آزمون پایه', items: [] },
       { key: 'q1', title: 'آزمون مشاور فروش', items: [] },
@@ -438,14 +436,14 @@
       msg.className = 'login-msg';
       msg.textContent = '';
 
-      if (!/^\d{5}$/.test(username)) {
+      if (!/^\d{4,6}$/.test(username)) {
         msg.className = 'login-msg error';
-        msg.textContent = 'کد پرسنلی باید ۵ رقمی باشد.';
+        msg.textContent = 'نام‌کاربری باید ۴ تا ۶ رقم باشد.';
         return;
       }
-      if (!/^\d{10}$/.test(password)) {
+      if (!/^\d{6,}$/.test(password)) {
         msg.className = 'login-msg error';
-        msg.textContent = 'کد ملی باید ۱۰ رقمی باشد.';
+        msg.textContent = 'رمز عبور باید حداقل ۶ رقم باشد.';
         return;
       }
 
