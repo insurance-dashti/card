@@ -57,12 +57,6 @@
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
 
-    .btn { min-height: 64px; display: flex; align-items: center; padding: 14px 18px; border-radius: 16px; font-weight: 700; font-size: .94rem; transition: .2s ease; cursor: pointer; text-align: right; color: var(--text-green); }
-    .btn.gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 4px 12px rgba(201,154,61,.25); }
-    .btn.gold:hover { transform: translateY(-2px); }
-    .btn-text { flex-grow: 1; }
-    .btn-text small { display: block; font-weight: 500; font-size: .78rem; color: var(--text-purple); margin-top: 3px; }
-
     .accordion { grid-column: 1 / -1; background: rgba(198,161,91,.14); border: 1px solid rgba(198,161,91,.50); border-radius: 18px; overflow: hidden; }
     .accordion[open] { background: rgba(198,161,91,.18); border-color: rgba(198,161,91,.70); }
     .accordion summary { list-style: none; cursor: pointer; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; min-height: 60px; font-weight: 800; font-size: .96rem; color: var(--green); }
@@ -80,13 +74,6 @@
     .badge:hover { transform: translateY(-2px); }
     .training-item { margin-bottom: 10px; }
     .training-item:last-child { margin-bottom: 0; }
-    .drive-unlocked { display: none; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.58); border: 1px dashed rgba(198,161,91,.55); }
-    .drive-unlocked.show { display: block; }
-    .drive-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .drive-link { flex: 1; min-width: 110px; text-align: center; padding: 9px 10px; border-radius: 10px; font-size: .82rem; font-weight: 800; }
-    .drive-link.view { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--text-purple); }
-    .drive-link.download { background: linear-gradient(135deg, var(--green-light), var(--green)); color: #fff; }
-    .drive-link:hover { transform: translateY(-2px); }
 
     .empty-note { margin: 0; font-size: .86rem; color: var(--text-purple); font-weight: 600; text-align: center; padding: 8px 0; }
     footer { text-align: center; color: var(--text-silver); font-size: .78rem; padding: 4px 0 30px; }
@@ -135,12 +122,10 @@
         <p>لطفاً نام‌کاربری و رمز عبور خود را وارد کنید.</p>
         <form id="loginForm" novalidate>
           <div class="login-field">
-            <label for="loginUser">نام‌کاربری</label>
-            <input type="text" id="loginUser" inputmode="numeric" placeholder="19310" autocomplete="username">
+            <input type="text" id="loginUser" inputmode="numeric" placeholder="نام‌کاربری" autocomplete="username">
           </div>
           <div class="login-field">
-            <label for="loginPass">رمز عبور</label>
-            <input type="password" id="loginPass" inputmode="numeric" placeholder="۱۰رقم" autocomplete="current-password">
+            <input type="password" id="loginPass" inputmode="numeric" placeholder="رمزعبور" autocomplete="current-password">
           </div>
           <button type="submit" class="login-btn" id="loginBtn">ورود</button>
           <p class="login-msg" id="loginMsg"></p>
@@ -168,31 +153,6 @@
           </div>
         </details>
 
-        <a href="../insurance/index.html" class="btn gold">
-          <div class="btn-text">
-            محصولات و خدمات بیمه‌ای
-            <small>مشاهده انواع بیمه‌ها و تمام شرکت‌ها</small>
-          </div>
-        </a>
-
-        <details class="accordion">
-          <summary>آدرس دفتر</summary>
-          <div class="accordion-content">
-            <p class="address-line">
-              <span class="address-pin">📍</span>
-              <span>
-                یزد، میدان آزادی (باغ ملی)، خیابان مطهری، کوچه بکایی<br>
-                روبرو پارکینگ، ساختمان عمارت احمدیه
-              </span>
-            </p>
-            <div class="map-buttons">
-              <a href="https://nshn.ir/Qb_b3J_GLGoy" target="_blank" rel="noopener noreferrer">نشان</a>
-              <a href="https://balad.ir/location?latitude=31.888943&longitude=54.355751&zoom=16.500000" target="_blank" rel="noopener noreferrer">بلد</a>
-              <a href="https://maps.me/link/ge0/8zLZmnSyY4/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C_%D9%85%D9%88%DB%8C%D8%B1%DA%AF" target="_blank" rel="noopener noreferrer">maps</a>
-            </div>
-          </div>
-        </details>
-
         <details class="accordion" id="filesAccordion">
           <summary>فایل‌ها</summary>
           <div class="accordion-content">
@@ -211,6 +171,24 @@
           <summary>آزمون‌ها</summary>
           <div class="accordion-content">
             <div id="quizzesRoot"></div>
+          </div>
+        </details>
+
+        <details class="accordion">
+          <summary>آدرس دفتر</summary>
+          <div class="accordion-content">
+            <p class="address-line">
+              <span class="address-pin">📍</span>
+              <span>
+                یزد، میدان آزادی (باغ ملی)، خیابان مطهری، کوچه بکایی<br>
+                روبرو پارکینگ، ساختمان عمارت احمدیه
+              </span>
+            </p>
+            <div class="map-buttons">
+              <a href="https://nshn.ir/Qb_b3J_GLGoy" target="_blank" rel="noopener noreferrer">نشان</a>
+              <a href="https://balad.ir/location?latitude=31.888943&longitude=54.355751&zoom=16.500000" target="_blank" rel="noopener noreferrer">بلد</a>
+              <a href="https://maps.me/link/ge0/8zLZmnSyY4/%DA%A9%D8%A7%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1%DB%8C_%D9%85%D9%88%DB%8C%D8%B1%DA%AF" target="_blank" rel="noopener noreferrer">maps</a>
+            </div>
           </div>
         </details>
       </div>
@@ -308,12 +286,6 @@
     ];
 
     const $ = id => document.getElementById(id);
-    function getDriveId(url) {
-      let m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (m) return m[1];
-      m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? m[1] : null;
-    }
 
     const SESSION_KEY = 'moyreg_team_user';
     function saveSession(user) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(user)); }
@@ -375,6 +347,7 @@
 
     function renderAllowedContent(accessList) {
       const accessSet = new Set(accessList);
+
       const filesRoot = $('filesRoot');
       if (accessSet.has('files')) {
         filesRoot.innerHTML = PUBLIC_FILES.map(f => `<a class="badge" href="${f.link}" target="_blank" rel="noopener noreferrer">${f.title}</a>`).join('');
@@ -382,11 +355,12 @@
       } else {
         $('filesAccordion').hidden = true;
       }
+
       renderCategories($('trainingsRoot'), TRAINING_CATEGORIES, accessSet);
       $('trainingsAccordion').hidden = TRAINING_CATEGORIES.filter(c => accessSet.has(c.key)).length === 0;
+
       renderCategories($('quizzesRoot'), QUIZ_CATEGORIES, accessSet);
       $('quizzesAccordion').hidden = QUIZ_CATEGORIES.filter(c => accessSet.has(c.key)).length === 0;
-      attachTrainingClickHandlers();
     }
 
     function renderCategories(root, categories, accessSet) {
@@ -394,19 +368,11 @@
       if (allowed.length === 0) { root.innerHTML = ''; return; }
       let html = '';
       allowed.forEach((cat, ci) => {
-        const catId = 'c' + ci + '_' + cat.key;
         html += `<details class="sub-accordion"><summary>${cat.title}</summary><div class="accordion-content">`;
         if (cat.items && cat.items.length > 0) {
-          cat.items.forEach((item, ii) => {
-            const itemId = catId + 'i' + ii;
+          cat.items.forEach((item) => {
             html += `<div class="training-item">
-              <button type="button" class="badge training-btn" data-target="${itemId}">${item.title}</button>
-              <div class="drive-unlocked" id="${itemId}">
-                <div class="drive-actions">
-                  <a href="${item.link}" class="drive-link view" target="_blank" rel="noopener noreferrer">مشاهده آنلاین</a>
-                  <a href="${item.link}" class="drive-link download" target="_blank" rel="noopener noreferrer">دانلود فایل</a>
-                </div>
-              </div>
+              <a class="badge" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
             </div>`;
           });
         } else {
@@ -415,25 +381,6 @@
         html += `</div></details>`;
       });
       root.innerHTML = html;
-    }
-
-    function attachTrainingClickHandlers() {
-      document.querySelectorAll('.training-btn').forEach(btn => {
-        const targetId = btn.getAttribute('data-target');
-        const box = document.getElementById(targetId);
-        if (!box) return;
-        const viewLink = box.querySelector('.drive-link.view');
-        const downloadLink = box.querySelector('.drive-link.download');
-        if (viewLink && downloadLink) {
-          const id = getDriveId(viewLink.href);
-          if (id) downloadLink.href = 'https://drive.google.com/uc?export=download&id=' + id;
-        }
-        btn.addEventListener('click', () => {
-          const isOpen = box.classList.contains('show');
-          document.querySelectorAll('.drive-unlocked.show').forEach(b => { if (b !== box) b.classList.remove('show'); });
-          box.classList.toggle('show', !isOpen);
-        });
-      });
     }
 
     (function init() {
