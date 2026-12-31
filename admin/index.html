@@ -24,7 +24,7 @@
       background-attachment: fixed;
       padding: 20px 12px;
     }
-    .container { width: min(100% - 20px, 1100px); margin: auto; }
+    .container { width: min(100% - 20px, 1300px); margin: auto; }
     header { text-align: center; margin-bottom: 20px; }
     h1 { color: var(--green); font-size: 1.4rem; margin: 0 0 6px; }
     .sub { color: var(--purple); font-size: .86rem; }
@@ -48,36 +48,57 @@
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
 
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+    }
+
     table {
-      width: 100%; border-collapse: collapse;
+      width: 100%;
+      min-width: 1100px;
+      border-collapse: collapse;
       background: rgba(255,255,255,.55);
-      border-radius: 14px; overflow: hidden;
+      border-radius: 14px;
+      overflow: hidden;
       box-shadow: 0 6px 20px rgba(0,0,0,.08);
     }
     thead th {
       background: linear-gradient(135deg, var(--green), var(--green-light));
-      color: #fff; padding: 12px 8px; font-size: .86rem;
-      font-weight: 800; text-align: center;
+      color: #fff; padding: 12px 8px;
+      font-size: .9rem; font-weight: 800; text-align: center;
+      white-space: nowrap;
     }
     tbody td {
-      padding: 9px 8px; text-align: center; font-size: .86rem;
+      padding: 10px 8px;
+      text-align: center; font-size: .9rem;
       border-bottom: 1px solid rgba(198,161,91,.3);
       vertical-align: middle;
     }
     tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
+
     input.cell-input {
-      width: 100%; padding: 7px 8px; font-size: .82rem;
-      border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px;
-      background: #fff; color: var(--text-green);
-      font-family: inherit; outline: none;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      font-size: .88rem;
+      border: 1.5px solid rgba(198,161,91,.55);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-green);
+      font-family: inherit;
+      outline: none;
     }
-    input.cell-input:focus { border-color: var(--gold); }
+    input.cell-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,154,61,.2); }
 
     .actions-cell { white-space: nowrap; }
     .actions-cell button {
-      width: 32px; height: 32px; border-radius: 50%;
-      border: 0; cursor: pointer; font-size: 1rem;
-      margin: 0 2px; transition: .15s;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 0; cursor: pointer;
+      font-size: 1rem;
+      margin: 0 2px;
+      transition: .15s;
       display: inline-grid; place-items: center;
       font-family: inherit;
     }
@@ -88,29 +109,44 @@
     .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
     .btn-del:hover { background: rgba(198,40,40,.3); }
 
+    .access-cell-wrap { position: relative; }
+
     .access-toggle {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 9px;
       border: 1.5px dashed var(--gold);
-      background: rgba(201,154,61,.15); color: var(--purple);
-      font-size: .78rem; font-weight: 700; cursor: pointer;
-      font-family: inherit;
+      background: rgba(201,154,61,.15);
+      color: var(--purple);
+      font-size: .84rem; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+      white-space: nowrap;
     }
     .access-toggle:hover { background: rgba(201,154,61,.28); }
+
+    /* پنل انتخاب: fixed تا از overflow جدول بیرون بزند */
     .access-panel {
-      position: absolute; z-index: 50; top: 100%; right: 0;
-      margin-top: 6px; padding: 10px;
-      background: #fff; border: 1px solid rgba(198,161,91,.6);
-      border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15);
-      display: grid; gap: 6px; min-width: 240px; max-height: 320px;
+      position: fixed;
+      z-index: 9999;
+      padding: 12px;
+      background: #fff;
+      border: 1.5px solid rgba(198,161,91,.7);
+      border-radius: 14px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+      display: grid;
+      gap: 6px;
+      width: 300px;
+      max-height: 400px;
       overflow-y: auto;
     }
     .access-panel[hidden] { display: none; }
+
     .access-option {
       display: flex; align-items: center; gap: 8px;
-      padding: 7px 10px; border-radius: 8px;
-      background: #f8f8f8; border: 1px solid #e0e0e0;
-      font-size: .82rem; cursor: pointer;
+      padding: 8px 10px; border-radius: 8px;
+      background: #f8f8f8;
+      border: 1px solid #e0e0e0;
+      font-size: .86rem; cursor: pointer;
       user-select: none; text-align: right;
     }
     .access-option:hover { background: #f0f0f0; }
@@ -119,9 +155,10 @@
       border-color: var(--gold); font-weight: 700;
     }
     .access-option .indicator {
-      width: 16px; height: 16px; border: 2px solid #aaa;
-      border-radius: 4px; display: grid; place-items: center;
-      font-size: .7rem; color: transparent; flex-shrink: 0;
+      width: 18px; height: 18px;
+      border: 2px solid #aaa; border-radius: 4px;
+      display: grid; place-items: center;
+      font-size: .72rem; color: transparent; flex-shrink: 0;
     }
     .access-option.selected .indicator {
       background: var(--gold); border-color: var(--gold); color: #fff;
@@ -129,10 +166,11 @@
     .access-option.selected .indicator::after { content: "✓"; font-weight: 900; }
 
     .access-summary {
-      font-size: .74rem; color: var(--purple);
-      margin-top: 4px; line-height: 1.5; text-align: right;
+      font-size: .78rem; color: var(--purple);
+      margin-top: 6px; line-height: 1.6; text-align: right;
+      max-height: 60px; overflow: hidden;
     }
-    .access-cell-wrap { position: relative; }
+
     .empty-row td { color: var(--text-silver); font-style: italic; padding: 20px; text-align: center; }
   </style>
 </head>
@@ -149,28 +187,30 @@
       <div class="status-msg" id="statusMsg"></div>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th style="width:13%">نام</th>
-          <th style="width:13%">نام خانوادگی</th>
-          <th style="width:13%">کد پرسنلی</th>
-          <th style="width:18%">رمز عبور (کد ملی)</th>
-          <th style="width:33%">دسترسی‌ها</th>
-          <th style="width:10%">عملیات</th>
-        </tr>
-      </thead>
-      <tbody id="usersBody">
-        <tr class="empty-row"><td colspan="6">در حال بارگذاری...</td></tr>
-      </tbody>
-    </table>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">نام</th>
+            <th style="width:16%">نام‌خانوادگی</th>
+            <th style="width:14%">کدکاربر</th>
+            <th style="width:16%">رمز عبور</th>
+            <th style="width:24%">دسترسی‌ها</th>
+            <th style="width:16%">عملیات</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody">
+          <tr class="empty-row"><td colspan="6">در حال بارگذاری...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
   <script>
     // ================== تنظیمات ==================
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
 
-    // لیست کامل دسترسی‌ها (۱۵ آموزش + ۱۵ آزمون + فایل‌های عمومی)
+    // لیست کامل دسترسی‌ها (همه ۳۰ مورد + فایل‌های عمومی)
     const ACCESS_LIST = [
       { key: 'files', label: 'فایل‌های عمومی' },
 
@@ -209,6 +249,10 @@
 
     const ACCESS_MAP = {};
     ACCESS_LIST.forEach(a => ACCESS_MAP[a.key] = a.label);
+
+    // اعتبارسنجی: کدکاربر ۴ تا ۶ رقم، رمز عبور حداقل ۶ کاراکتر
+    const USERNAME_REGEX = /^\d{4,6}$/;
+    const PASSWORD_REGEX = /^\d{6,}$/;
 
     const $ = id => document.getElementById(id);
     function showStatus(text, type) {
@@ -251,6 +295,7 @@
       users.forEach(u => body.appendChild(buildRow(u)));
     }
 
+    // ================== ساخت ردیف کاربر ==================
     function buildRow(user) {
       const tr = document.createElement('tr');
       tr.dataset.row = user.row || '';
@@ -258,15 +303,13 @@
 
       tr.innerHTML = `
         <td><input class="cell-input" data-field="firstName" value="${user.firstName || ''}" placeholder="نام"></td>
-        <td><input class="cell-input" data-field="lastName" value="${user.lastName || ''}" placeholder="نام خانوادگی"></td>
-        <td><input class="cell-input" data-field="username" value="${user.username || ''}" placeholder="کد پرسنلی"></td>
-        <td><input class="cell-input" data-field="password" value="${user.password || ''}" placeholder="کد ملی"></td>
+        <td><input class="cell-input" data-field="lastName" value="${user.lastName || ''}" placeholder="نام‌خانوادگی"></td>
+        <td><input class="cell-input" data-field="username" value="${user.username || ''}" placeholder="کدکاربر"></td>
+        <td><input class="cell-input" data-field="password" value="${user.password || ''}" placeholder="رمز عبور"></td>
         <td class="access-cell-wrap">
           <button type="button" class="access-toggle">
-            <span class="toggle-text">انتخاب دسترسی‌ها</span>
-            <span>▾</span>
+            <span class="toggle-text">انتخاب دسترسی‌ها ▾</span>
           </button>
-          <div class="access-panel" hidden></div>
           <div class="access-summary"></div>
         </td>
         <td class="actions-cell">
@@ -278,8 +321,12 @@
 
       const state = { access: new Set(user.access || []) };
       const toggle = tr.querySelector('.access-toggle');
-      const panel = tr.querySelector('.access-panel');
       const summary = tr.querySelector('.access-summary');
+
+      // ساخت پنل انتخاب به‌صورت fixed و افزودن به body
+      const panel = document.createElement('div');
+      panel.className = 'access-panel';
+      panel.hidden = true;
 
       ACCESS_LIST.forEach(a => {
         const item = document.createElement('div');
@@ -287,7 +334,8 @@
         item.dataset.key = a.key;
         item.innerHTML = `<span class="indicator"></span><span>${a.label}</span>`;
         if (state.access.has(a.key)) item.classList.add('selected');
-        item.addEventListener('click', () => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (state.access.has(a.key)) {
             state.access.delete(a.key);
             item.classList.remove('selected');
@@ -299,6 +347,7 @@
         });
         panel.appendChild(item);
       });
+      document.body.appendChild(panel);
 
       function updateSummary() {
         if (state.access.size === 0) {
@@ -310,15 +359,49 @@
       }
       updateSummary();
 
-      toggle.addEventListener('click', e => {
+      // باز کردن پنل زیر دکمه با موقعیت fixed
+      toggle.addEventListener('click', (e) => {
         e.stopPropagation();
+        // بستن بقیه پنل‌ها
         document.querySelectorAll('.access-panel').forEach(p => {
           if (p !== panel) p.hidden = true;
         });
-        panel.hidden = !panel.hidden;
-      });
-      document.addEventListener('click', () => panel.hidden = true);
+        if (!panel.hidden) {
+          panel.hidden = true;
+          return;
+        }
+        const rect = toggle.getBoundingClientRect();
+        panel.hidden = false;
+        // موقعیت‌دهی
+        const panelWidth = 300;
+        let left = rect.left;
+        if (left + panelWidth > window.innerWidth - 10) {
+          left = window.innerWidth - panelWidth - 10;
+        }
+        if (left < 10) left = 10;
 
+        let top = rect.bottom + 6;
+        // اگر فضای کافی زیر نیست، بالا باز شود
+        if (top + 400 > window.innerHeight) {
+          top = Math.max(10, window.innerHeight - 410);
+        }
+        panel.style.left = left + 'px';
+        panel.style.top = top + 'px';
+      });
+
+      // جلوگیری از بستن پنل با کلیک روی خود پنل
+      panel.addEventListener('click', (e) => e.stopPropagation());
+
+      // بستن پنل با کلیک بیرون
+      document.addEventListener('click', () => {
+        panel.hidden = true;
+      });
+
+      // اسکرول/تغییر اندازه: بستن پنل برای جلوگیری از جا شدن در جای غلط
+      window.addEventListener('scroll', () => { panel.hidden = true; }, true);
+      window.addEventListener('resize', () => { panel.hidden = true; });
+
+      // دکمه ذخیره
       tr.querySelector('.btn-save').addEventListener('click', async () => {
         const firstName = tr.querySelector('[data-field="firstName"]').value.trim();
         const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
@@ -326,15 +409,15 @@
         const password = tr.querySelector('[data-field="password"]').value.trim();
 
         if (!username || !password) {
-          showStatus('کد پرسنلی و رمز عبور الزامی است.', 'error');
+          showStatus('کدکاربر و رمز عبور الزامی است.', 'error');
           return;
         }
-        if (!/^\d{5}$/.test(username)) {
-          showStatus('کد پرسنلی باید ۵ رقمی باشد.', 'error');
+        if (!USERNAME_REGEX.test(username)) {
+          showStatus('کدکاربر باید بین ۴ تا ۶ رقم باشد.', 'error');
           return;
         }
-        if (!/^\d{10}$/.test(password)) {
-          showStatus('رمز عبور باید کد ملی ۱۰ رقمی باشد.', 'error');
+        if (!PASSWORD_REGEX.test(password)) {
+          showStatus('رمز عبور باید حداقل ۶ رقم باشد.', 'error');
           return;
         }
 
@@ -350,6 +433,7 @@
             if (!res.ok) throw new Error(res.error);
             showStatus('تغییرات ذخیره شد ✅', 'success');
           }
+          panel.remove();
           await loadUsers();
         } catch (e) {
           showStatus('خطا: ' + e.message, 'error');
@@ -364,10 +448,16 @@
       tr.querySelector('.btn-del').addEventListener('click', async () => {
         if (!confirm('این کاربر حذف شود؟')) return;
         try {
-          if (isNew) { tr.remove(); showStatus('ردیف جدید حذف شد.'); return; }
+          if (isNew) {
+            panel.remove();
+            tr.remove();
+            showStatus('ردیف جدید حذف شد.');
+            return;
+          }
           const res = await api('deleteUser', { row: tr.dataset.row });
           if (!res.ok) throw new Error(res.error);
           showStatus('کاربر حذف شد.', 'success');
+          panel.remove();
           await loadUsers();
         } catch (e) {
           showStatus('خطا: ' + e.message, 'error');
@@ -377,6 +467,7 @@
       return tr;
     }
 
+    // ================== دکمه‌های بالای صفحه ==================
     $('addUserBtn').addEventListener('click', () => {
       const emptyRow = $('usersBody').querySelector('.empty-row');
       if (emptyRow) emptyRow.remove();
@@ -386,6 +477,8 @@
     });
 
     $('refreshBtn').addEventListener('click', () => {
+      // پاک کردن پنل‌های باز قبلی
+      document.querySelectorAll('.access-panel').forEach(p => p.remove());
       loadUsers();
       showStatus('بارگذاری مجدد...');
     });
