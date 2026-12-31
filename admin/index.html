@@ -44,59 +44,36 @@
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
 
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 14px;
-    }
-
+    .table-scroll { width: 100%; overflow-x: auto; border-radius: 14px; }
     table {
-      width: 100%;
-      min-width: 1100px;
-      border-collapse: collapse;
+      width: 100%; min-width: 1100px; border-collapse: collapse;
       background: rgba(255,255,255,.55);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: 14px; overflow: hidden;
       box-shadow: 0 6px 20px rgba(0,0,0,.08);
     }
     thead th {
       background: linear-gradient(135deg, var(--green), var(--green-light));
       color: #fff; padding: 12px 8px;
-      font-size: .9rem; font-weight: 800; text-align: center;
-      white-space: nowrap;
+      font-size: .9rem; font-weight: 800; text-align: center; white-space: nowrap;
     }
     tbody td {
-      padding: 10px 8px;
-      text-align: center; font-size: .9rem;
-      border-bottom: 1px solid rgba(198,161,91,.3);
-      vertical-align: middle;
+      padding: 10px 8px; text-align: center; font-size: .9rem;
+      border-bottom: 1px solid rgba(198,161,91,.3); vertical-align: middle;
     }
     tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
 
     input.cell-input {
-      width: 100%;
-      min-width: 0;
-      padding: 9px 10px;
-      font-size: .88rem;
-      border: 1.5px solid rgba(198,161,91,.55);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--text-green);
-      font-family: inherit;
-      outline: none;
+      width: 100%; min-width: 0; padding: 9px 10px; font-size: .88rem;
+      border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px;
+      background: #fff; color: var(--text-green); font-family: inherit; outline: none;
     }
     input.cell-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,154,61,.2); }
 
     .actions-cell { white-space: nowrap; }
     .actions-cell button {
-      width: 34px; height: 34px;
-      border-radius: 50%;
-      border: 0; cursor: pointer;
-      font-size: 1rem;
-      margin: 0 2px;
-      transition: .15s;
-      display: inline-grid; place-items: center;
-      font-family: inherit;
+      width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+      font-size: 1rem; margin: 0 2px; transition: .15s;
+      display: inline-grid; place-items: center; font-family: inherit;
     }
     .btn-save { background: rgba(23,107,67,.15); color: var(--green); }
     .btn-save:hover { background: rgba(23,107,67,.35); }
@@ -106,55 +83,40 @@
     .btn-del:hover { background: rgba(198,40,40,.3); }
 
     .access-cell-wrap { position: relative; }
-
     .access-toggle {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px;
-      border-radius: 9px;
+      padding: 8px 14px; border-radius: 9px;
       border: 1.5px dashed var(--gold);
-      background: rgba(201,154,61,.15);
-      color: var(--purple);
-      font-size: .84rem; font-weight: 700;
-      cursor: pointer; font-family: inherit;
+      background: rgba(201,154,61,.15); color: var(--purple);
+      font-size: .84rem; font-weight: 700; cursor: pointer; font-family: inherit;
       white-space: nowrap;
     }
     .access-toggle:hover { background: rgba(201,154,61,.28); }
 
-    /* پنل انتخاب: fixed و روی همه چیز */
     .access-panel {
-      position: fixed;
-      z-index: 99999;
-      padding: 12px;
-      background: #fff;
+      position: fixed; z-index: 99999;
+      padding: 12px; background: #fff;
       border: 1.5px solid rgba(198,161,91,.7);
       border-radius: 14px;
       box-shadow: 0 14px 40px rgba(0,0,0,.25);
-      display: grid;
-      gap: 6px;
-      width: 300px;
-      max-height: 65vh;
-      overflow-y: auto;
+      display: grid; gap: 6px;
+      width: 300px; max-height: 65vh; overflow-y: auto;
     }
     .access-panel[hidden] { display: none; }
 
     .access-option {
       display: flex; align-items: center; gap: 8px;
       padding: 8px 10px; border-radius: 8px;
-      background: #f8f8f8;
-      border: 1px solid #e0e0e0;
-      font-size: .86rem; cursor: pointer;
-      user-select: none; text-align: right;
+      background: #f8f8f8; border: 1px solid #e0e0e0;
+      font-size: .86rem; cursor: pointer; user-select: none; text-align: right;
     }
     .access-option:hover { background: #f0f0f0; }
     .access-option.selected {
-      background: rgba(201,154,61,.22);
-      border-color: var(--gold); font-weight: 700;
+      background: rgba(201,154,61,.22); border-color: var(--gold); font-weight: 700;
     }
     .access-option .indicator {
-      width: 18px; height: 18px;
-      border: 2px solid #aaa; border-radius: 4px;
-      display: grid; place-items: center;
-      font-size: .72rem; color: transparent; flex-shrink: 0;
+      width: 18px; height: 18px; border: 2px solid #aaa; border-radius: 4px;
+      display: grid; place-items: center; font-size: .72rem; color: transparent; flex-shrink: 0;
     }
     .access-option.selected .indicator {
       background: var(--gold); border-color: var(--gold); color: #fff;
