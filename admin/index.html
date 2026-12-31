@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت کاربران همکاران | مشاوران بیمه مویرگ</title>
+  <style>
+    :root {
+      --green: #176b43;
+      --green-light: #23865a;
+      --purple: #6d3f88;
+      --gold: #c99a3d;
+      --gold-light: #e2bd65;
+      --text-green: #185f3e;
+      --text-purple: #69417f;
+      --text-silver: #686872;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--text-green);
+      background:
+        linear-gradient(135deg, #b5b5ba 0%, #e2e2e5 27%, #bdbdc3 51%, #ededf0 73%, #b2b2b8 100%);
+      background-attachment: fixed;
+      padding: 20px 12px;
+    }
+    .container { width: min(100% - 20px, 1100px); margin: auto; }
+    header { text-align: center; margin-bottom: 20px; }
+    h1 { color: var(--green); font-size: 1.4rem; margin: 0 0 6px; }
+    .sub { color: var(--purple); font-size: .86rem; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn {
+      padding: 11px 18px; border: 0; border-radius: 12px;
+      font-family: inherit; font-weight: 800; font-size: .9rem;
+      cursor: pointer; transition: .2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--text-purple);
+      box-shadow: 0 4px 12px rgba(201,154,61,.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: rgba(255,255,255,.6); color: var(--green);
+      border: 1.5px solid rgba(198,161,91,.55);
+    }
+    .status-msg {
+      flex: 1; font-size: .82rem; font-weight: 700;
+      color: var(--purple); text-align: left; min-height: 20px;
+    }
+    .status-msg.error { color: #b71c1c; }
+    .status-msg.success { color: var(--green); }
+
+    table {
+      width: 100%; border-collapse: collapse;
+      background: rgba(255,255,255,.55);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,.08);
+    }
+    thead th {
+      background: linear-gradient(135deg, var(--green), var(--green-light));
+      color: #fff; padding: 12px 8px; font-size: .86rem;
+      font-weight: 800; text-align: center;
+    }
+    tbody td {
+      padding: 9px 8px; text-align: center; font-size: .86rem;
+      border-bottom: 1px solid rgba(198,161,91,.3);
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
+    input.cell-input, input[type="password"].cell-input {
+      width: 100%; padding: 7px 8px; font-size: .82rem;
+      border: 1.5px solid rgba(198,161,91,.55); border-radius: 8px;
+      background: #fff; color: var(--text-green);
+      font-family: inherit; outline: none;
+    }
+    input.cell-input:focus { border-color: var(--gold); }
+
+    .actions-cell { white-space: nowrap; }
+    .actions-cell button {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 0; cursor: pointer; font-size: 1rem;
+      margin: 0 2px; transition: .15s;
+      display: inline-grid; place-items: center;
+      font-family: inherit;
+    }
+    .btn-save { background: rgba(23,107,67,.15); color: var(--green); }
+    .btn-save:hover { background: rgba(23,107,67,.35); }
+    .btn-edit { background: rgba(201,154,61,.2); color: #8a6316; }
+    .btn-edit:hover { background: rgba(201,154,61,.4); }
+    .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
+    .btn-del:hover { background: rgba(198,40,40,.3); }
+
+    /* دسترسی‌ها: کپی‌شده از فایل فرم، ولی multi-select */
+    .access-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9px;
+      border: 1.5px dashed var(--gold);
+      background: rgba(201,154,61,.15); color: var(--purple);
+      font-size: .78rem; font-weight: 700; cursor: pointer;
+      font-family: inherit;
+    }
+    .access-toggle:hover { background: rgba(201,154,61,.28); }
+    .access-panel {
+      position: absolute; z-index: 50; top: 100%; right: 0;
+      margin-top: 6px; padding: 10px;
+      background: #fff; border: 1px solid rgba(198,161,91,.6);
+      border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15);
+      display: grid; gap: 6px; min-width: 240px; max-height: 320px;
+      overflow-y: auto;
+    }
+    .access-panel[hidden] { display: none; }
+    .access-option {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 8px;
+      background: #f8f8f8; border: 1px solid #e0e0e0;
+      font-size: .82rem; cursor: pointer;
+      user-select: none; text-align: right;
+    }
+    .access-option:hover { background: #f0f0f0; }
+    .access-option.selected {
+      background: rgba(201,154,61,.22);
+      border-color: var(--gold); font-weight: 700;
+    }
+    .access-option .indicator {
+      width: 16px; height: 16px; border: 2px solid #aaa;
+      border-radius: 4px; display: grid; place-items: center;
+      font-size: .7rem; color: transparent; flex-shrink: 0;
+    }
+    .access-option.selected .indicator {
+      background: var(--gold); border-color: var(--gold); color: #fff;
+    }
+    .access-option.selected .indicator::after { content: "✓"; font-weight: 900; }
+
+    .access-summary {
+      font-size: .74rem; color: var(--purple);
+      margin-top: 4px; line-height: 1.5;
+      text-align: right;
+    }
+
+    .access-cell-wrap { position: relative; }
+
+    .empty-row td {
+      color: var(--text-silver); font-style: italic;
+      padding: 20px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>مدیریت کاربران همکاران</h1>
+      <p class="sub">افزودن، ویرایش، حذف کاربران و تعیین دسترسی‌ها</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="btn btn-primary" id="addUserBtn">+ افزودن کاربر</button>
+      <button class="btn btn-ghost" id="refreshBtn">↻ بارگذاری مجدد</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%">نام</th>
+          <th style="width:14%">نام خانوادگی</th>
+          <th style="width:14%">کد پرسنلی</th>
+          <th style="width:20%">رمز عبور (کد ملی)</th>
+          <th style="width:28%">دسترسی‌ها</th>
+          <th style="width:10%">عملیات</th>
+        </tr>
+      </thead>
+      <tbody id="usersBody">
+        <tr class="empty-row"><td colspan="6">در حال بارگذاری...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // ================== تنظیمات ==================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYp7SGRz9l2Fmhegvj6OeNdjavitOtczHMHznaKb__UX4SlMlprCSrq6uIFDyAc3HozQ/exec';
+
+    // لیست دسترسی‌ها (کلید: عنوان فارسی)
+    const ACCESS_LIST = [
+      { key: 'files', label: 'فایل‌های عمومی' },
+      { key: 't0', label: 'آموزش پایه' },
+      { key: 't1', label: 'آموزش مشاور فروش' },
+      { key: 't2', label: 'آموزش مدیر جذب' },
+      { key: 't3', label: 'آموزش مدیر فروش سوم' },
+      { key: 't4', label: 'آموزش مدیر فروش دوم' },
+      { key: 't5', label: 'آموزش مدیر فروش اول' },
+      { key: 'q0', label: 'آزمون پایه' },
+      { key: 'q1', label: 'آزمون مشاور فروش' },
+      { key: 'q2', label: 'آزمون مدیر جذب' },
+      { key: 'q3', label: 'آزمون مدیر فروش سوم' },
+      { key: 'q4', label: 'آزمون مدیر فروش دوم' },
+      { key: 'q5', label: 'آزمون مدیر فروش اول' }
+    ];
+
+    const ACCESS_MAP = {};
+    ACCESS_LIST.forEach(a => ACCESS_MAP[a.key] = a.label);
+
+    // ================== ابزارها ==================
+    const $ = id => document.getElementById(id);
+    function showStatus(text, type) {
+      const el = $('statusMsg');
+      el.textContent = text;
+      el.className = 'status-msg' + (type ? ' ' + type : '');
+      if (text) setTimeout(() => { if (el.textContent === text) el.textContent = ''; }, 4500);
+    }
+
+    function api(action, data = {}) {
+      return fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action, ...data }),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+      }).then(r => r.json());
+    }
+
+    // ================== رندر جدول ==================
+    let users = [];
+
+    async function loadUsers() {
+      $('usersBody').innerHTML = '<tr class="empty-row"><td colspan="6">در حال بارگذاری...</td></tr>';
+      try {
+        const res = await api('listUsers');
+        if (!res.ok) throw new Error(res.error || 'خطا');
+        users = res.users || [];
+        renderUsers();
+      } catch (e) {
+        $('usersBody').innerHTML = '<tr class="empty-row"><td colspan="6">خطا در بارگذاری</td></tr>';
+        showStatus('خطا در بارگذاری: ' + e.message, 'error');
+      }
+    }
+
+    function renderUsers() {
+      const body = $('usersBody');
+      body.innerHTML = '';
+      if (users.length === 0) {
+        body.innerHTML = '<tr class="empty-row"><td colspan="6">هنوز کاربری ثبت نشده. روی «افزودن کاربر» بزنید.</td></tr>';
+        return;
+      }
+      users.forEach(u => body.appendChild(buildRow(u)));
+    }
+
+    function buildRow(user) {
+      const tr = document.createElement('tr');
+      tr.dataset.row = user.row || '';
+      const isNew = !user.row;
+
+      tr.innerHTML = `
+        <td><input class="cell-input" data-field="firstName" value="${user.firstName || ''}" placeholder="نام"></td>
+        <td><input class="cell-input" data-field="lastName" value="${user.lastName || ''}" placeholder="نام خانوادگی"></td>
+        <td><input class="cell-input" data-field="username" value="${user.username || ''}" placeholder="کد پرسنلی"></td>
+        <td><input class="cell-input" data-field="password" value="${user.password || ''}" placeholder="کد ملی"></td>
+        <td class="access-cell-wrap">
+          <button type="button" class="access-toggle">
+            <span class="toggle-text">انتخاب دسترسی‌ها</span>
+            <span>▾</span>
+          </button>
+          <div class="access-panel" hidden></div>
+          <div class="access-summary"></div>
+        </td>
+        <td class="actions-cell">
+          <button type="button" class="btn-save" title="ثبت">✔️</button>
+          <button type="button" class="btn-edit" title="ویرایش">✏️</button>
+          <button type="button" class="btn-del" title="حذف">❌</button>
+        </td>
+      `;
+
+      // وضعیت انتخاب‌ها
+      const state = { access: new Set(user.access || []) };
+
+      const toggle = tr.querySelector('.access-toggle');
+      const panel = tr.querySelector('.access-panel');
+      const summary = tr.querySelector('.access-summary');
+
+      // ساخت پنل انتخاب
+      ACCESS_LIST.forEach(a => {
+        const item = document.createElement('div');
+        item.className = 'access-option';
+        item.dataset.key = a.key;
+        item.innerHTML = `<span class="indicator"></span><span>${a.label}</span>`;
+        if (state.access.has(a.key)) item.classList.add('selected');
+        item.addEventListener('click', () => {
+          if (state.access.has(a.key)) {
+            state.access.delete(a.key);
+            item.classList.remove('selected');
+          } else {
+            state.access.add(a.key);
+            item.classList.add('selected');
+          }
+          updateSummary();
+        });
+        panel.appendChild(item);
+      });
+
+      function updateSummary() {
+        if (state.access.size === 0) {
+          summary.textContent = 'بدون دسترسی';
+        } else {
+          const names = Array.from(state.access).map(k => ACCESS_MAP[k] || k).join(' ، ');
+          summary.textContent = names;
+        }
+      }
+      updateSummary();
+
+      // باز/بسته کردن پنل
+      toggle.addEventListener('click', e => {
+        e.stopPropagation();
+        document.querySelectorAll('.access-panel').forEach(p => {
+          if (p !== panel) p.hidden = true;
+        });
+        panel.hidden = !panel.hidden;
+      });
+      document.addEventListener('click', () => panel.hidden = true);
+
+      // دکمه‌های عملیات
+      tr.querySelector('.btn-save').addEventListener('click', async () => {
+        const firstName = tr.querySelector('[data-field="firstName"]').value.trim();
+        const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
+        const username = tr.querySelector('[data-field="username"]').value.trim();
+        const password = tr.querySelector('[data-field="password"]').value.trim();
+
+        if (!username || !password) {
+          showStatus('کد پرسنلی و رمز عبور الزامی است.', 'error');
+          return;
+        }
+        if (!/^\d{5}$/.test(username)) {
+          showStatus('کد پرسنلی باید ۵ رقمی باشد.', 'error');
+          return;
+        }
+        if (!/^\d{10}$/.test(password)) {
+          showStatus('رمز عبور باید کد ملی ۱۰ رقمی باشد.', 'error');
+          return;
+        }
+
+        const payload = {
+          firstName, lastName, username, password,
+          access: Array.from(state.access)
+        };
+
+        try {
+          if (isNew) {
+            const res = await api('addUser', payload);
+            if (!res.ok) throw new Error(res.error);
+            showStatus('کاربر جدید ثبت شد ✅', 'success');
+          } else {
+            const res = await api('updateUser', { row: tr.dataset.row, ...payload });
+            if (!res.ok) throw new Error(res.error);
+            showStatus('تغییرات ذخیره شد ✅', 'success');
+          }
+          await loadUsers();
+        } catch (e) {
+          showStatus('خطا: ' + e.message, 'error');
+        }
+      });
+
+      tr.querySelector('.btn-edit').addEventListener('click', () => {
+        // فوکوس روی اولین فیلد برای ویرایش
+        tr.querySelector('[data-field="firstName"]').focus();
+        showStatus('می‌توانید اطلاعات را ویرایش و سپس ✔️ را بزنید.');
+      });
+
+      tr.querySelector('.btn-del').addEventListener('click', async () => {
+        if (!confirm('این کاربر حذف شود؟')) return;
+        try {
+          if (isNew) {
+            tr.remove();
+            showStatus('ردیف جدید حذف شد.');
+            return;
+          }
+          const res = await api('deleteUser', { row: tr.dataset.row });
+          if (!res.ok) throw new Error(res.error);
+          showStatus('کاربر حذف شد.', 'success');
+          await loadUsers();
+        } catch (e) {
+          showStatus('خطا: ' + e.message, 'error');
+        }
+      });
+
+      return tr;
+    }
+
+    // ================== افزودن ردیف جدید ==================
+    $('addUserBtn').addEventListener('click', () => {
+      // حذف ردیف خالی قبلی اگر هست
+      const emptyRow = $('usersBody').querySelector('.empty-row');
+      if (emptyRow) emptyRow.remove();
+
+      const newRow = buildRow({
+        firstName: '', lastName: '', username: '', password: '', access: []
+      });
+      $('usersBody').appendChild(newRow);
+      newRow.querySelector('[data-field="firstName"]').focus();
+    });
+
+    $('refreshBtn').addEventListener('click', () => {
+      loadUsers();
+      showStatus('بارگذاری مجدد...');
+    });
+
+    // ================== شروع ==================
+    loadUsers();
+  </script>
+</body>
+</html>
