@@ -41,7 +41,6 @@
     .login-wrap h2 { margin: 0 0 6px; color: var(--green); font-size: 1.15rem; }
     .login-wrap p { margin: 0 0 18px; color: var(--purple); font-size: .86rem; font-weight: 600; }
     .login-field { display: grid; gap: 6px; margin-bottom: 12px; text-align: right; }
-    .login-field label { font-weight: 700; font-size: .85rem; color: var(--green); }
     .login-field input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid rgba(198,161,91,.55); background: #fff; font-family: inherit; font-size: .95rem; color: var(--text-green); outline: none; text-align: center; }
     .login-field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,154,61,.2); }
     .login-btn { width: 100%; min-height: 50px; padding: 12px; margin-top: 6px; border: 0; border-radius: 12px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--text-purple); font-family: inherit; font-weight: 800; font-size: .95rem; cursor: pointer; box-shadow: 0 4px 12px rgba(201,154,61,.3); }
@@ -116,6 +115,7 @@
 
   <main class="container">
 
+    <!-- مرحله ۱: ورود -->
     <section id="loginSection">
       <div class="login-wrap">
         <h2>ورود به پنل همکاران</h2>
@@ -133,6 +133,25 @@
       </div>
     </section>
 
+    <!-- مرحله ۲: تغییر رمز در اولین ورود -->
+    <section id="changePasswordSection" hidden>
+      <div class="login-wrap">
+        <h2>تعیین رمز عبور جدید</h2>
+        <p>این اولین ورود شما است. لطفاً رمز عبور جدیدی برای خود انتخاب کنید (۴ تا ۱۲ کاراکتر).</p>
+        <form id="changePwForm" novalidate>
+          <div class="login-field">
+            <input type="password" id="newPw" placeholder="رمز عبور جدید" autocomplete="new-password">
+          </div>
+          <div class="login-field">
+            <input type="password" id="newPw2" placeholder="تکرار رمز عبور جدید" autocomplete="new-password">
+          </div>
+          <button type="submit" class="login-btn" id="changePwBtn">ثبت رمز عبور</button>
+          <p class="login-msg" id="changePwMsg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- مرحله ۳: محتوای پنل همکار -->
     <section id="teamContent" hidden>
       <div class="user-bar">
         <span id="welcomeText">خوش آمدید</span>
@@ -200,6 +219,7 @@
 
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyDbKpH1Lwer8nmL2izEsoFFK62XkVyu8xlY14VCapY1kFCDdncqkGJdAD_NSKsvm1jQ/exec';
+    const DEFAULT_PASSWORD = '1234';
 
     const TRAINING_CATEGORIES = [
       {
@@ -288,21 +308,39 @@
     const $ = id => document.getElementById(id);
 
     const SESSION_KEY = 'moyreg_team_user';
+    let pendingUser = null; // کاربری که در مرحله تغییر رمز است
+
     function saveSession(user) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(user)); }
     function readSession() {
       try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
     }
     function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
 
-    function showLogin() { $('loginSection').hidden = false; $('teamContent').hidden = true; }
+    function showLogin() {
+      $('loginSection').hidden = false;
+      $('changePasswordSection').hidden = true;
+      $('teamContent').hidden = true;
+    }
+    function showChangePassword() {
+      $('loginSection').hidden = true;
+      $('changePasswordSection').hidden = false;
+      $('teamContent').hidden = true;
+      $('newPw').value = '';
+      $('newPw2').value = '';
+      $('changePwMsg').textContent = '';
+      $('changePwMsg').className = 'login-msg';
+      setTimeout(() => $('newPw').focus(), 50);
+    }
     function showContent(user) {
       $('loginSection').hidden = true;
+      $('changePasswordSection').hidden = true;
       $('teamContent').hidden = false;
       const name = ((user.firstName || '') + ' ' + (user.lastName || '')).trim();
       $('welcomeText').textContent = 'خوش آمدید ' + (name || user.username);
       renderAllowedContent(user.access || []);
     }
 
+    // ============ ورود ============
     $('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const username = $('loginUser').value.trim();
@@ -310,8 +348,16 @@
       const msg = $('loginMsg');
       msg.className = 'login-msg'; msg.textContent = '';
 
-      if (!/^\d{4,6}$/.test(username)) { msg.className = 'login-msg error'; msg.textContent = 'نام‌کاربری باید ۴ تا ۶ رقم باشد.'; return; }
-      if (!/^\d{6,}$/.test(password)) { msg.className = 'login-msg error'; msg.textContent = 'رمز عبور باید حداقل ۶ رقم باشد.'; return; }
+      if (!/^\d{5}$/.test(username)) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'نام‌کاربری باید ۵ رقمی باشد.';
+        return;
+      }
+      if (!password) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'رمز عبور را وارد کنید.';
+        return;
+      }
 
       $('loginBtn').disabled = true;
       $('loginBtn').textContent = 'در حال بررسی...';
@@ -325,10 +371,18 @@
 
         if (!res.ok) throw new Error(res.error || 'نام کاربری یا رمز عبور نادرست است.');
 
-        saveSession(res.user);
-        msg.className = 'login-msg success';
-        msg.textContent = 'ورود موفق ✅';
-        setTimeout(() => showContent(res.user), 350);
+        if (res.mustChangePassword) {
+          // اولین ورود: باید رمز را تغییر دهد
+          pendingUser = res.user;
+          msg.className = 'login-msg';
+          msg.textContent = '';
+          showChangePassword();
+        } else {
+          saveSession(res.user);
+          msg.className = 'login-msg success';
+          msg.textContent = 'ورود موفق ✅';
+          setTimeout(() => showContent(res.user), 350);
+        }
       } catch (err) {
         msg.className = 'login-msg error';
         msg.textContent = err.message;
@@ -338,13 +392,77 @@
       }
     });
 
+    // ============ تغییر رمز در اولین ورود ============
+    $('changePwForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const pw1 = $('newPw').value;
+      const pw2 = $('newPw2').value;
+      const msg = $('changePwMsg');
+      msg.className = 'login-msg'; msg.textContent = '';
+
+      if (!pendingUser) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'خطا: کاربر مشخص نیست. دوباره وارد شوید.';
+        showLogin();
+        return;
+      }
+      if (pw1 === DEFAULT_PASSWORD) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'رمز عبور جدید نمی‌تواند ۱۲۳۴ باشد.';
+        return;
+      }
+      if (pw1.length < 4 || pw1.length > 12) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'طول رمز عبور باید بین ۴ تا ۱۲ کاراکتر باشد.';
+        return;
+      }
+      if (pw1 !== pw2) {
+        msg.className = 'login-msg error';
+        msg.textContent = 'دو رمز عبور یکسان نیستند.';
+        return;
+      }
+
+      $('changePwBtn').disabled = true;
+      $('changePwBtn').textContent = 'در حال ذخیره...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'changePassword',
+            username: pendingUser.username,
+            newPassword: pw1
+          }),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        }).then(r => r.json());
+
+        if (!res.ok) throw new Error(res.error || 'خطا در ذخیره رمز');
+
+        msg.className = 'login-msg success';
+        msg.textContent = 'رمز عبور با موفقیت ثبت شد ✅';
+        saveSession(pendingUser);
+        const user = pendingUser;
+        pendingUser = null;
+        setTimeout(() => showContent(user), 500);
+      } catch (err) {
+        msg.className = 'login-msg error';
+        msg.textContent = err.message;
+      } finally {
+        $('changePwBtn').disabled = false;
+        $('changePwBtn').textContent = 'ثبت رمز عبور';
+      }
+    });
+
+    // ============ خروج ============
     $('logoutBtn').addEventListener('click', () => {
       clearSession();
       $('loginUser').value = '';
       $('loginPass').value = '';
+      pendingUser = null;
       showLogin();
     });
 
+    // ============ نمایش محتوای مجاز ============
     function renderAllowedContent(accessList) {
       const accessSet = new Set(accessList);
 
@@ -367,13 +485,11 @@
       const allowed = categories.filter(c => accessSet.has(c.key));
       if (allowed.length === 0) { root.innerHTML = ''; return; }
       let html = '';
-      allowed.forEach((cat, ci) => {
+      allowed.forEach((cat) => {
         html += `<details class="sub-accordion"><summary>${cat.title}</summary><div class="accordion-content">`;
         if (cat.items && cat.items.length > 0) {
           cat.items.forEach((item) => {
-            html += `<div class="training-item">
-              <a class="badge" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-            </div>`;
+            html += `<div class="training-item"><a class="badge" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a></div>`;
           });
         } else {
           html += `<p class="empty-note">به‌زودی در این بخش محتوا اضافه می‌شود.</p>`;
@@ -383,6 +499,7 @@
       root.innerHTML = html;
     }
 
+    // ============ شروع ============
     (function init() {
       const user = readSession();
       if (user && user.username) showContent(user);
