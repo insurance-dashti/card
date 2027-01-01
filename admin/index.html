@@ -29,7 +29,7 @@
     .status-msg.error { color: #b71c1c; }
     .status-msg.success { color: var(--green); }
     .table-scroll { width: 100%; overflow-x: auto; border-radius: 14px; }
-    table { width: 100%; min-width: 1100px; border-collapse: collapse; background: rgba(255,255,255,.55); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    table { width: 100%; min-width: 1050px; border-collapse: collapse; background: rgba(255,255,255,.55); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
     thead th { background: linear-gradient(135deg, var(--green), var(--green-light)); color: #fff; padding: 12px 8px; font-size: .9rem; font-weight: 800; text-align: center; white-space: nowrap; }
     tbody td { padding: 10px 8px; text-align: center; font-size: .9rem; border-bottom: 1px solid rgba(198,161,91,.3); vertical-align: middle; }
     tbody tr:nth-child(even) { background: rgba(198,161,91,.08); }
@@ -43,6 +43,9 @@
     .btn-edit:hover { background: rgba(201,154,61,.4); }
     .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
     .btn-del:hover { background: rgba(198,40,40,.3); }
+    .btn-reset { background: rgba(109,63,136,.15); color: var(--purple); font-size: .82rem; width: auto !important; border-radius: 8px !important; padding: 6px 10px; height: auto !important; }
+    .btn-reset:hover { background: rgba(109,63,136,.3); }
+
     .access-cell-wrap { position: relative; }
     .access-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1.5px dashed var(--gold); background: rgba(201,154,61,.15); color: var(--purple); font-size: .84rem; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; }
     .access-toggle:hover { background: rgba(201,154,61,.28); }
@@ -56,6 +59,7 @@
     .access-option.selected .indicator::after { content: "✓"; font-weight: 900; }
     .access-summary { font-size: .78rem; color: var(--purple); margin-top: 6px; line-height: 1.6; text-align: right; max-height: 60px; overflow: hidden; }
     .empty-row td { color: var(--text-silver); font-style: italic; padding: 20px; text-align: center; }
+    .pw-cell { font-family: monospace; font-size: .86rem; color: var(--purple); white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -76,9 +80,9 @@
           <tr>
             <th style="width:14%">نام</th>
             <th style="width:16%">نام‌خانوادگی</th>
-            <th style="width:14%">کدکاربر</th>
-            <th style="width:16%">رمز عبور</th>
-            <th style="width:24%">دسترسی‌ها</th>
+            <th style="width:12%">کدکاربر</th>
+            <th style="width:14%">رمز فعلی</th>
+            <th style="width:28%">دسترسی‌ها</th>
             <th style="width:16%">عملیات</th>
           </tr>
         </thead>
@@ -129,8 +133,7 @@
     const ACCESS_MAP = {};
     ACCESS_LIST.forEach(a => ACCESS_MAP[a.key] = a.label);
 
-    const USERNAME_REGEX = /^\d{4,6}$/;
-    const PASSWORD_REGEX = /^\d{6,}$/;
+    const USERNAME_REGEX = /^\d{5}$/;
 
     const $ = id => document.getElementById(id);
     function showStatus(text, type) {
@@ -182,7 +185,7 @@
         <td><input class="cell-input" data-field="firstName" value="${user.firstName || ''}" placeholder="نام"></td>
         <td><input class="cell-input" data-field="lastName" value="${user.lastName || ''}" placeholder="نام‌خانوادگی"></td>
         <td><input class="cell-input" data-field="username" value="${user.username || ''}" placeholder="کدکاربر"></td>
-        <td><input class="cell-input" data-field="password" value="${user.password || ''}" placeholder="رمز عبور"></td>
+        <td class="pw-cell">${isNew ? '1234' : (user.password || '')}</td>
         <td class="access-cell-wrap">
           <button type="button" class="access-toggle">
             <span class="toggle-text">انتخاب دسترسی‌ها ▾</span>
@@ -192,6 +195,7 @@
         <td class="actions-cell">
           <button type="button" class="btn-save" title="ثبت">✔️</button>
           <button type="button" class="btn-edit" title="ویرایش">✏️</button>
+          <button type="button" class="btn-reset" title="ریست رمز به ۱۲۳۴">ریست رمز</button>
           <button type="button" class="btn-del" title="حذف">❌</button>
         </td>
       `;
@@ -233,9 +237,7 @@
 
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        document.querySelectorAll('.access-panel').forEach(p => {
-          if (p !== panel) p.hidden = true;
-        });
+        document.querySelectorAll('.access-panel').forEach(p => { if (p !== panel) p.hidden = true; });
         if (!panel.hidden) { panel.hidden = true; return; }
         const rect = toggle.getBoundingClientRect();
         panel.hidden = false;
@@ -257,21 +259,24 @@
         const firstName = tr.querySelector('[data-field="firstName"]').value.trim();
         const lastName = tr.querySelector('[data-field="lastName"]').value.trim();
         const username = tr.querySelector('[data-field="username"]').value.trim();
-        const password = tr.querySelector('[data-field="password"]').value.trim();
 
-        if (!username || !password) { showStatus('کدکاربر و رمز عبور الزامی است.', 'error'); return; }
-        if (!USERNAME_REGEX.test(username)) { showStatus('کدکاربر باید بین ۴ تا ۶ رقم باشد.', 'error'); return; }
-        if (!PASSWORD_REGEX.test(password)) { showStatus('رمز عبور باید حداقل ۶ رقم باشد.', 'error'); return; }
-
-        const payload = { firstName, lastName, username, password, access: Array.from(state.access) };
+        if (!username) { showStatus('کدکاربر الزامی است.', 'error'); return; }
+        if (!USERNAME_REGEX.test(username)) { showStatus('کدکاربر باید دقیقاً ۵ رقمی باشد.', 'error'); return; }
 
         try {
           if (isNew) {
+            const payload = { firstName, lastName, username, access: Array.from(state.access) };
             const res = await api('addUser', payload);
             if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
-            showStatus('کاربر جدید ثبت شد ✅', 'success');
+            showStatus('کاربر جدید ثبت شد ✅ (رمز اولیه: 1234)', 'success');
           } else {
-            const res = await api('updateUser', { row: tr.dataset.row, ...payload });
+            const payload = {
+              row: tr.dataset.row,
+              firstName, lastName, username,
+              password: user.password, // رمز فعلی را دست نمی‌زنیم
+              access: Array.from(state.access)
+            };
+            const res = await api('updateUser', payload);
             if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
             showStatus('تغییرات ذخیره شد ✅', 'success');
           }
@@ -285,6 +290,19 @@
       tr.querySelector('.btn-edit').addEventListener('click', () => {
         tr.querySelector('[data-field="firstName"]').focus();
         showStatus('می‌توانید اطلاعات را ویرایش و سپس ✔️ را بزنید.');
+      });
+
+      tr.querySelector('.btn-reset').addEventListener('click', async () => {
+        if (isNew) { showStatus('ابتدا کاربر را ثبت کنید.', 'error'); return; }
+        if (!confirm('رمز این کاربر به 1234 ریست شود؟ بعد از آن در اولین ورود باید رمز جدید تعیین کند.')) return;
+        try {
+          const res = await api('resetPassword', { row: tr.dataset.row });
+          if (!res.ok) throw new Error(res.error || 'خطای ناشناخته');
+          showStatus('رمز به 1234 ریست شد ✅', 'success');
+          await loadUsers();
+        } catch (e) {
+          showStatus('خطا: ' + e.message, 'error');
+        }
       });
 
       tr.querySelector('.btn-del').addEventListener('click', async () => {
