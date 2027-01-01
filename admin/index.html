@@ -43,7 +43,7 @@
     .btn-edit:hover { background: rgba(201,154,61,.4); }
     .btn-del { background: rgba(198,40,40,.12); color: #b71c1c; }
     .btn-del:hover { background: rgba(198,40,40,.3); }
-    .btn-reset { background: rgba(109,63,136,.15); color: var(--purple); font-size: .82rem; width: auto !important; border-radius: 8px !important; padding: 6px 10px; height: auto !important; }
+    .btn-reset { background: rgba(109,63,136,.15); color: var(--purple); }
     .btn-reset:hover { background: rgba(109,63,136,.3); }
 
     .access-cell-wrap { position: relative; }
@@ -82,8 +82,8 @@
             <th style="width:16%">نام‌خانوادگی</th>
             <th style="width:12%">کدکاربر</th>
             <th style="width:14%">رمز فعلی</th>
-            <th style="width:28%">دسترسی‌ها</th>
-            <th style="width:16%">عملیات</th>
+            <th style="width:26%">دسترسی‌ها</th>
+            <th style="width:18%">عملیات</th>
           </tr>
         </thead>
         <tbody id="usersBody">
@@ -195,7 +195,7 @@
         <td class="actions-cell">
           <button type="button" class="btn-save" title="ثبت">✔️</button>
           <button type="button" class="btn-edit" title="ویرایش">✏️</button>
-          <button type="button" class="btn-reset" title="ریست رمز به ۱۲۳۴">ریست رمز</button>
+          <button type="button" class="btn-reset" title="ریست رمز به ۱۲۳۴">🔁</button>
           <button type="button" class="btn-del" title="حذف">❌</button>
         </td>
       `;
@@ -273,7 +273,7 @@
             const payload = {
               row: tr.dataset.row,
               firstName, lastName, username,
-              password: user.password, // رمز فعلی را دست نمی‌زنیم
+              password: user.password,
               access: Array.from(state.access)
             };
             const res = await api('updateUser', payload);
